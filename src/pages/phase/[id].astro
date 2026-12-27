@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Checklist from "../../components/Checklist.astro";
 import Bar from "../../components/ProgressBar.astro";
-import { phases, path, base } from "../../data/course";
+import { phases, path, base, steps } from "../../data/course";
 export function getStaticPaths() {
   return phases.map((p, i) => ({ params: { id: p.id }, props: { p, i } }));
 }
@@ -10,37 +10,51 @@ const { p, i } = Astro.props;
 ---
 
 <Base title={p.title} description={p.goal}>
-  <article>
-    <a href={base + "/roadmap/"}>← All phases</a>
-    <br />
-    <br />
-    <b>
-      PHASE 0{i} · WEEK{i ? "S" : ""} {p.weeks}
-    </b>
-    <h1>{p.title}</h1>
-    <p>{p.goal}</p>
-    <Bar list={[p]} />
-    <p class="hint">
-      Open a topic for the lesson and exercise. Tick its box once you can solve
-      the exercise independently.
-    </p>
-    <p class="reminder">
-      Phase complete! <a href={base + "/progress/"}>Export your backup →</a>
-    </p>
-    {p.modules.map((m) => (
-      <Checklist module={m} />
-    ))}
-    <section>
-      <h2>Learn from</h2>
-      {p.resources.map((r) => (
-        <p>
-          <a href={r.url}>{r.title} ↗</a>
-        </p>
+  <div class="trail">
+    <a href={base + "/roadmap/"}>Roadmap</a> / <a href={path(p)}>Phase 0{i}</a>{" "}
+    / {p.title}
+  </div>
+  <div class="reader">
+    <div class="syllabus">
+      <b>COURSE CONTENT</b>
+      <Bar list={[p]} />
+      <p class="reminder">
+        Phase complete! <a href={base + "/progress/"}>Export a backup</a>
+      </p>
+      <div class="outline">
+        {p.modules.map((m) => (
+          <div>
+            <h3>{m.title}</h3>
+            {m.steps.map((s) => (
+              <a data-topic={s.id} href={path(p) + "#" + s.id}>
+                {s.text}
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+      <select aria-label="Choose lesson" id="jump">
+        {steps(p).map((s) => (
+          <option value={s.id}>{s.text}</option>
+        ))}
+      </select>
+    </div>
+    <article class="book">
+      {p.modules.map((m) => (
+        <Checklist module={m} phase={p} />
       ))}
-    </section>
-    <nav>
-      {i > 0 && <a href={path(phases[i - 1])}>← Previous phase</a>}
-      {i < 9 && <a href={path(phases[i + 1])}>Next phase →</a>}
-    </nav>
-  </article>
+      <details class="sources">
+        <summary>Phase resources</summary>
+        {p.resources.map((r) => (
+          <p>
+            <a href={r.url}>{r.title} ↗</a>
+          </p>
+        ))}
+      </details>
+      <nav>
+        {i > 0 && <a href={path(phases[i - 1])}>← Previous phase</a>}
+        {i < 9 && <a href={path(phases[i + 1])}>Next phase →</a>}
+      </nav>
+    </article>
+  </div>
 </Base>

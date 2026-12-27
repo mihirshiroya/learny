@@ -81,7 +81,7 @@ window.addEventListener("pageshow", () => {
   render();
 });
 const file = document.querySelector("input[type=file]"),
-  dialog = document.querySelector("dialog");
+  dialog = document.querySelector("dialog:not(#finder)");
 document.querySelector("#export")?.addEventListener("click", () => {
   const a = document.createElement("a");
   a.download = "aiml-progress.json";
@@ -198,14 +198,46 @@ selectors.forEach(
     }),
 );
 render();
-// Deep links from search, the phase rail and Continue open the corresponding guide.
-function revealLesson() {
-  const box = document.getElementById(location.hash.slice(1));
-  if (!box?.matches("[data-step]")) return;
+// The standalone bundle sends the outer hash to the embedded document.
+function revealLesson(id = location.hash.slice(1)) {
+  const jump = document.querySelector("#jump");
+  if (!jump) return;
+  const requested = document.getElementById(id);
+  const box = requested?.matches("[data-step]")
+    ? requested
+    : document.querySelector("[data-step]");
+  const active = box.id;
+  jump.value = active;
+  document
+    .querySelectorAll("[data-guide]")
+    .forEach((el) => (el.hidden = el.dataset.guide !== active));
+  document
+    .querySelectorAll(".chapter")
+    .forEach(
+      (el) => (el.hidden = !el.querySelector("[data-guide]:not([hidden])")),
+    );
+  document
+    .querySelectorAll(".outline a")
+    .forEach((el) =>
+      el.setAttribute(
+        "aria-current",
+        el.dataset.topic === active ? "page" : "false",
+      ),
+    );
+  const item = document.querySelector(".outline [aria-current=page]");
+  const outline = document.querySelector(".outline");
+  if (item) outline.scrollTop = item.offsetTop - outline.clientHeight / 2;
   box.nextElementSibling.open = true;
-  box.scrollIntoView({ block: "start" });
+  document.title = item.textContent + " | Learny";
+  window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", revealLesson);
+document.querySelector("#jump")?.addEventListener("change", (event) => {
+  document
+    .querySelector('.outline [data-topic="' + event.target.value + '"]')
+    .click();
+});
+window.addEventListener("hashchange", () => revealLesson());
+window.addEventListener("learny-topic", (e) => revealLesson(e.detail));
 revealLesson();
 document.querySelectorAll("[data-copy]").forEach((button) => {
   button.onclick = async () => {
@@ -232,4 +264,8 @@ expand?.addEventListener("click", () => {
   document
     .querySelectorAll(".station details")
     .forEach((el) => (el.open = open));
+});
+document.querySelectorAll("[data-article=full]>summary").forEach((summary) => {
+  summary.tabIndex = -1;
+  summary.onclick = (e) => e.preventDefault();
 });

@@ -1,0 +1,410 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: Outfit;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2")
+    format("woff2");
+}
+:root {
+  --ink: light-dark(#243b40, #f0f0f0);
+  --muted: light-dark(#536b70, #b0b0b0);
+  --line: light-dark(#dce8ea, #303638);
+  --accent: light-dark(#356a73, #a3d4da);
+  --card: light-dark(#fff, #121516);
+  --bg: light-dark(#f5f9fa, #0d0f10);
+  --soft: light-dark(#ddedef, #203336);
+}
+body {
+  width: min(1216px, 93%);
+  font-size: 15px;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: Outfit, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+header {
+  gap: 18px;
+  padding: 16px 0;
+  margin-bottom: 28px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 27px;
+}
+header nav {
+  gap: 4px;
+  margin-right: auto;
+}
+header nav a {
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 550;
+}
+header nav a:is(:hover, [aria-current]) {
+  background: var(--soft);
+  text-decoration: none;
+}
+.find,
+#theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  height: 38px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+#theme {
+  font-size: 22px;
+}
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+dialog {
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  width: min(600px, 82vw);
+  box-shadow: 0 24px 80px #071a2040;
+}
+dialog::backdrop {
+  background: #152b3190;
+  backdrop-filter: blur(3px);
+}
+#finder form {
+  display: flex;
+  gap: 8px;
+}
+#finder input {
+  flex: 1;
+  min-width: 0;
+}
+.results {
+  margin-top: 12px;
+  overflow: auto;
+  height: 52vh;
+}
+.results a {
+  display: block;
+  color: var(--ink);
+  padding: 12px;
+  border-radius: 10px;
+}
+.results a:hover,
+.results a:focus-visible {
+  background: var(--soft);
+  text-decoration: none;
+}
+.results small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.cta,
+.rail [aria-pressed="true"] span,
+.rail [data-status="done"] span,
+.station .number {
+  background: #326973;
+  color: white;
+}
+.cta:hover {
+  background: #244f57;
+}
+.trail {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  align-items: center;
+  color: var(--muted);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.reader {
+  display: grid;
+  grid-template-columns: minmax(255px, 28%) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.syllabus,
+.book {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.syllabus {
+  position: sticky;
+  top: 16px;
+}
+.syllabus b,
+.metadata,
+.book nav,
+.sources {
+  font-size: 13px;
+  color: var(--muted);
+}
+.syllabus [data-ids] {
+  font-size: 13px;
+}
+.outline {
+  max-height: calc(100dvh - 200px);
+  overflow: auto;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.outline h3 {
+  font:
+    650 14px/1.5 Inter,
+    sans-serif;
+  margin: 22px 0 6px;
+}
+.outline a {
+  display: flex;
+  gap: 9px;
+  font-size: 13.5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: 450;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.outline a:before {
+  content: "○";
+  flex: none;
+}
+.outline a.finished:before {
+  content: "✓";
+  color: var(--accent);
+}
+.outline a:is(:hover, [aria-current="page"]) {
+  background: var(--soft);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+#jump {
+  display: none;
+}
+.book {
+  padding: clamp(18px, 3.5vw, 50px);
+  width: 100%;
+  max-width: none;
+}
+.book .chapter {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.book .chapter h2 {
+  font:
+    600 13px/1.5 Inter,
+    sans-serif;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.book .lesson {
+  display: block;
+  border: none;
+  position: relative;
+  padding: 0;
+}
+.book .lesson > input {
+  position: absolute;
+  right: 0;
+  top: 0;
+  margin: 8px 0;
+  width: 23px;
+  height: 23px;
+}
+.book .lesson > details > summary {
+  font:
+    600 clamp(26px, 3.2vw, 40px)/1.15 Outfit,
+    sans-serif;
+  color: var(--ink);
+  background: transparent;
+  letter-spacing: -0.03em;
+  padding: 0 40px 0 0;
+}
+.book .lesson > details > summary :is(small, em),
+.book .lesson > details > summary:after {
+  display: none;
+}
+.book .reading {
+  padding: 0;
+  margin: 0;
+}
+.metadata,
+.turn,
+.related {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.metadata {
+  margin: 16px 0 24px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.metadata span:nth-of-type(2),
+.related a {
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.metadata a {
+  margin-left: auto;
+}
+.reading > b {
+  display: block;
+  margin: 28px 0 10px;
+  font-size: 13px;
+}
+.reading .exercise {
+  margin: 24px 0;
+  background: var(--bg);
+  border-color: var(--accent);
+  padding: 18px 22px;
+}
+.reading .solution summary {
+  background: none;
+  padding: 8px 0;
+}
+.reading .solution:not([open]) summary:after {
+  content: "+";
+}
+.turn {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 26px;
+  font-size: 14px;
+}
+.turn label {
+  margin-right: auto;
+  background: var(--soft);
+  padding: 10px;
+  border-radius: 9px;
+}
+.lesson:has(input:checked) .incomplete,
+.lesson:has(input:not(:checked)) .complete {
+  display: none;
+}
+.sources {
+  margin: 25px 0 15px;
+}
+.sources summary {
+  background: var(--bg);
+  font-weight: 600;
+}
+.book nav {
+  justify-content: space-between;
+}
+footer {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 1040px) {
+  header {
+    gap: 8px;
+  }
+  header nav a {
+    padding: 7px;
+  }
+  .find span,
+  kbd {
+    display: none;
+  }
+}
+@media (max-width: 880px) {
+  header nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .reader {
+    display: block;
+  }
+  .syllabus {
+    position: static;
+    margin-bottom: 14px;
+    padding: 14px;
+  }
+  .outline {
+    display: none;
+  }
+  #jump {
+    display: block;
+    width: 100%;
+    font-size: 14px;
+  }
+  .syllabus b {
+    display: none;
+  }
+  .syllabus [data-ids] {
+    padding: 0 0 8px;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    margin-bottom: 16px;
+  }
+  header nav {
+    gap: 4px;
+  }
+  header nav a {
+    font-size: 13px;
+  }
+  .turn .cta {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .reading .exercise {
+    padding: 14px;
+  }
+  .metadata {
+    gap: 6px;
+  }
+  .trail {
+    font-size: 12px;
+  }
+}
+.book .lesson > details > summary {
+  cursor: default;
+}
+.outline a[aria-current="page"]:before {
+  content: "●";
+}
+.outline a.finished:before {
+  content: "✓";
+}
+.book .reading .exercise .solution summary {
+  background: none;
+}
+.book .chapter .reading .solution[open] summary:after {
+  content: "−";
+}

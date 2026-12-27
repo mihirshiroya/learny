@@ -5,6 +5,19 @@ const icon =
   "data:image/svg+xml;base64," +
   readFileSync("dist/favicon.svg").toString("base64");
 const pages = {};
+const fonts = {};
+function styles(file) {
+  return read(file).replace(
+    /url\(["']?\/learny\/(_astro\/[^"')]+\.woff2)["']?\)/g,
+    (_, font) => {
+      const token = "__FONT_" + font.split("/").pop() + "__";
+      fonts[token] =
+        "data:font/woff2;base64," +
+        readFileSync("dist/" + font).toString("base64");
+      return "url(" + token + ")";
+    },
+  );
+}
 for (const name of readdirSync("dist", { recursive: true }).filter((name) =>
   name.endsWith("index.html"),
 )) {
@@ -12,7 +25,7 @@ for (const name of readdirSync("dist", { recursive: true }).filter((name) =>
   const html = read(name)
     .replace(
       /<link rel="stylesheet" href="\/learny\/([^"]+)">/g,
-      (_, file) => "<style>" + read(file) + "</style>",
+      (_, file) => "<style>" + styles(file) + "</style>",
     )
     .replace(
       /<script type="module" src="\/learny\/([^"]+)"><\/script>/g,
@@ -25,19 +38,18 @@ for (const name of readdirSync("dist", { recursive: true }).filter((name) =>
   pages[route] = html;
 }
 if (!pages["/learny/"]) throw new Error("Missing built homepage");
-function navigate(pages) {
+function navigate(pages, fonts) {
   const frame = document.querySelector("iframe");
   function show() {
     const [path, id] = location.hash.slice(1).split("#");
     frame.onload = () => {
       const doc = frame.contentDocument;
       document.title = doc.title;
-      const box = id && doc.getElementById(id);
-      if (box && box.matches("[data-step]")) {
-        box.nextElementSibling.open = true;
-        box.focus();
-        box.scrollIntoView({ block: "start" });
-      }
+      if (id)
+        frame.contentWindow.dispatchEvent(
+          new CustomEvent("learny-topic", { detail: id }),
+        );
+      document.title = doc.title;
       doc.addEventListener("click", (event) => {
         const anchor = event.target.closest("a");
         if (!anchor) return;
@@ -52,7 +64,10 @@ function navigate(pages) {
         }
       });
     };
-    frame.srcdoc = Object.hasOwn(pages, path) ? pages[path] : pages["/learny/"];
+    let html = Object.hasOwn(pages, path) ? pages[path] : pages["/learny/"];
+    for (const [key, value] of Object.entries(fonts))
+      html = html.replaceAll(key, value);
+    frame.srcdoc = html;
   }
   window.onhashchange = show;
   show();
@@ -64,5 +79,7 @@ writeFileSync(
     navigate.toString() +
     ")(" +
     data +
+    "," +
+    JSON.stringify(fonts) +
     ")</script></html>",
 );

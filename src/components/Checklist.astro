@@ -1,26 +1,52 @@
 ---
 import { lesson } from "../data/lessons";
-const { module: m } = Astro.props;
+import { phases, path, steps } from "../data/course";
+import { tools } from "../data/library";
+const { module: m, phase } = Astro.props;
+const list = phase ? steps(phase) : m.steps;
 ---
 
 <section class="chapter">
   <h2>{m.title}</h2>
   {m.steps.map((s) => {
-    const note = lesson(s.id);
+    const note = lesson(s.id),
+      num = list.findIndex((item) => item.id === s.id);
+    const related = tools.filter((t) => t.step === s.id);
+    const next =
+      list[num + 1] || phases[Number(phase?.id) + 1]?.modules[0].steps[0];
+    const prev = list[num - 1];
     return (
-      <div class="lesson">
+      <div class="lesson" data-guide={s.id}>
         <input
           type="checkbox"
           id={s.id}
           data-step
           aria-label={"Complete " + s.text}
         />
-        <details>
+        <details open={!!phase} data-article={phase ? "full" : "compact"}>
           <summary>
-            {s.text} <small>✓ Done</small>
+            {s.text}
+            <small>✓ Done</small>
             {note.code && <em>Python</em>}
           </summary>
           <div class="reading">
+            {phase && (
+              <div class="metadata">
+                Lesson {num + 1} of {list.length} <span>·</span> {note.minutes}{" "}
+                min read {note.code && <span>Python lab</span>}
+                <a
+                  href={
+                    "https://github.com/mihirshiroya/learny/blob/main/topics/" +
+                    s.id +
+                    "/README.md"
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  README ↗
+                </a>
+              </div>
+            )}
             <div set:html={note.concept} />
             <b>WORKED EXAMPLE</b>
             <div set:html={note.example} />
@@ -32,7 +58,34 @@ const { module: m } = Astro.props;
                 <div set:html={note.answer} />
               </details>
             </div>
-            <label for={s.id}>Toggle completion</label>
+            {related.length > 0 && (
+              <div class="related">
+                {related.map((t) => (
+                  <a href={t.url} target="_blank" rel="noopener noreferrer">
+                    {t.name} docs ↗
+                  </a>
+                ))}
+              </div>
+            )}
+            <div class="turn">
+              <label for={s.id}>
+                <span class="incomplete">Mark complete</span>
+                <span class="complete">✓ Completed</span>
+              </label>
+              {phase && prev && (
+                <a href={path(phase) + "#" + prev.id}>← Previous</a>
+              )}
+              {phase && next && (
+                <a
+                  class="cta"
+                  href={
+                    path(phases[Number(next.id.slice(1, 2))]) + "#" + next.id
+                  }
+                >
+                  Next lesson →
+                </a>
+              )}
+            </div>
           </div>
         </details>
       </div>
