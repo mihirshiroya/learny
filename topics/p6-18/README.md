@@ -6,6 +6,17 @@ Phase 6 · Project: Plant disease image classifier
 
 A pretrained backbone can improve sample efficiency. Hold the split and evaluation transforms constant to attribute gains to transfer.
 
+### Isolate the gain from pretraining
+
+A useful comparison controls image resolution, data splits and evaluation budget. Changing all of them at once prevents a clear explanation of the improvement.
+
+1. Train the small baseline and store predictions for every validation image, including its plant ID.
+2. Train the replacement head on frozen pretrained features under the same evaluation protocol. Compare per-class recall for both models.
+3. Fine-tune the last block and test whether the extra compute improves difficult classes. Report uncertainty across runs or held-out plants.
+
+> [!WARNING]
+> Freezing gradients does not automatically freeze running statistics. Check the mode of normalization layers when comparing feature extractors.
+
 ## Worked example
 
 Replace the final classifier of a pretrained ResNet with one output per disease class. Compare frozen and fine-tuned variants.

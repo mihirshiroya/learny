@@ -6,7 +6,25 @@ Phase 6 · Project: Plant disease image classifier
 
 A CNN baseline establishes what the dataset supports before expensive changes. Split by plant or collection session to reduce near-duplicate leakage.
 
+### Check the CNN before collecting metrics
+
+The synthetic minibatch tests the wiring from RGB pixels to a classification loss. Separate shape errors from data and optimization errors before launching a full experiment.
+
+1. Four 32×32 RGB images pass through eight 3×3 filters. Without padding the spatial dimensions shrink to 30×30.
+2. Adaptive average pooling turns each feature map into one value, giving eight features per image. Flattening preserves the batch dimension.
+3. The linear layer returns two logits per image. Cross-entropy consumes integer class indices and backpropagation computes gradients before Adam updates parameters.
+
+> [!WARNING]
+> A finite loss on random images only verifies that the update executes. It says nothing about disease classification performance.
+
 ## Worked example
+
+| Operation | Output shape | Trainable parameters |
+|---|---|---:|
+| 3×3 convolution | (4,8,30,30) | 224 |
+| ReLU and average pool | (4,8,1,1) | 0 |
+| Flatten | (4,8) | 0 |
+| Linear | (4,2) | 18 |
 
 Stack two convolutions, nonlinearities and pooling before a classifier. First try to overfit a tiny balanced batch.
 
@@ -25,6 +43,12 @@ loss.backward()
 optimizer.step()
 print(loss.item())  # Synthetic shape check, not a quality estimate
 ~~~
+
+~~~output
+0.7008634805679321
+~~~
+
+Small numerical differences can occur across package versions and hardware.
 
 ## Try it
 

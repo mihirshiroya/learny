@@ -6,6 +6,17 @@ Phase 6 · Week 21: PyTorch and training
 
 Dropout masks activations during training. Batch normalization uses batch statistics in training and typically running estimates during evaluation. Early stopping selects a validation checkpoint.
 
+### Compare training with inference
+
+A validation pass should simulate the deployed model. Some layers change behavior depending on the mode flag, independently of whether gradients are recorded.
+
+1. At dropout probability 0.5, surviving activations are typically scaled by two during training. Repeated masks produce different subnetworks.
+2. At evaluation, dropout passes values through. Standard BatchNorm uses stored running statistics instead of recomputing them from this batch.
+3. Track validation loss after each epoch. Save a copy of the best parameters and restore that copy after the patience limit.
+
+> [!WARNING]
+> Keeping a mutable reference to the current weights can overwrite the best checkpoint during later epochs. Persist a snapshot or deep copy.
+
 ## Worked example
 
 Repeated evaluation with training mode active may change predictions. Call model.eval() and disable gradient recording separately.

@@ -6,6 +6,17 @@ Phase 6 · Exit test
 
 Compare training and validation curves on matching metrics. Jointly flat losses suggest optimization or input issues. A widening gap suggests overfitting or distribution shift.
 
+### Use small experiments to localize a failure
+
+A validation loss curve combines model fit, evaluation code and data quality. Test these causes separately before increasing model size.
+
+1. Freeze one tiny batch and repeat updates. If the model cannot fit it, check class labels, parameter registration and gradient flow.
+2. If the tiny batch succeeds, compare losses on training and validation data in the same evaluation mode. Remove random augmentation for that comparison.
+3. Split validation errors by collection date or device. A concentrated failure may indicate a shifted population instead of ordinary overfitting.
+
+> [!WARNING]
+> Training loss can exceed validation loss when dropout or heavy augmentation is active. Compare equivalent conditions before diagnosing the model.
+
 ## Worked example
 
 If loss never beats random guessing, check target indexing and try fitting eight examples before adding regularization.

@@ -6,6 +6,17 @@ Phase 7 · Project: Mini-GPT from scratch
 
 Temperature divides logits before softmax. Lower positive temperatures favor dominant tokens. Top-k limits candidate count and nucleus sampling limits cumulative mass.
 
+### Compare sampling distributions numerically
+
+A language model returns raw scores. Sampling controls how strongly those scores influence the chosen next token, independently of the trained parameters.
+
+1. For scores [2,1], dividing by temperature 0.5 gives [4,2]. The score difference is now 2.
+2. At temperature 2 the same scores become [1,0.5]. The smaller gap gives the lower-ranked token more chance.
+3. Repeat generation with a fixed prefix across several seeds. Record how often high-probability loops occur and how many continuations stay coherent.
+
+> [!WARNING]
+> Ordinary softmax temperature must be positive. Implement greedy decoding with an explicit maximum operation instead of dividing by zero.
+
 ## Worked example
 
 For logits [2,1], temperature 0.5 doubles the gap to 2 and increases the leading probability.
@@ -16,6 +27,12 @@ for t in [.5, 1., 2.]:
     logits = np.array([2., 1.]) / t
     p = np.exp(logits - logits.max())
     print(t, p / p.sum())
+~~~
+
+~~~output
+0.5 [0.88079708 0.11920292]
+1.0 [0.73105858 0.26894142]
+2.0 [0.62245933 0.37754067]
 ~~~
 
 ## Try it

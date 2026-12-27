@@ -6,6 +6,17 @@ Phase 6 · Week 21: PyTorch and training
 
 Repeated multiplication by small derivatives attenuates gradients in early layers. Initialization aims to preserve signal scale across depth.
 
+### Watch signal size through depth
+
+A long product of local derivatives can become tiny or enormous. The activation distribution and the fan-in of each layer affect the scale of that product.
+
+1. For a layer receiving 100 independent unit-variance features, a sum with independent unit-variance weights would have variance near 100.
+2. A He-style initializer instead uses weight variance about 2/100 for ReLU. It compensates for part of the signal being removed by the activation.
+3. Log the spread of activations and the norm of gradients at several depths. Compare the first and last layer before changing the training schedule.
+
+> [!WARNING]
+> Even a well-scaled initializer cannot fix an accidentally detached tensor or inputs several orders of magnitude outside the expected range.
+
 ## Worked example
 
 The sigmoid derivative is at most 0.25. Ten such factors alone shrink a signal below one millionth. He initialization accounts for ReLU gating.

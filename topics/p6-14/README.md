@@ -6,6 +6,17 @@ Phase 6 · Week 23: sequences
 
 A run record connects code, data, hyperparameters, random state and metrics. Without dataset and split versions, two scores can be incomparable.
 
+### Make an experiment independently repeatable
+
+A training dashboard is useful when every curve can be tied to its inputs. A descriptive run name alone cannot recreate a result.
+
+1. Assign each run an ID and record the code revision, dataset manifest, exact split, package versions and initialization seed.
+2. Store the parameter settings and validation metrics at consistent step intervals. Attach the checkpoint actually used for the reported score.
+3. Compare two runs by changing one factor such as learning rate. Repeat across seeds to see whether the change survives initialization noise.
+
+> [!WARNING]
+> Selecting a favorite seed after inspecting test scores biases evaluation. Specify the seed policy before the final comparison.
+
 ## Worked example
 
 Log the seed, commit, manifest hash, optimizer, learning rate and validation metric alongside each checkpoint.

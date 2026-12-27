@@ -6,6 +6,17 @@ Phase 6 · Project: Plant disease image classifier
 
 Manual differentiation reveals shape mistakes hidden by libraries. Store preactivations for activation derivatives and average the loss consistently.
 
+### Compute gradients of two weight matrices
+
+The example has a one-dimensional input, two hidden ReLU units and one output. The opposing initial weights let different units respond to negative and positive inputs.
+
+1. Multiply the two-row input by the first weight matrix. ReLU removes negative values, producing hidden rows (0,0.5) and (0.5,0).
+2. Both initial predictions are 0.05. For half mean squared loss, divide the residual by the batch size to get the upstream gradient.
+3. Multiply by the transposed hidden states for the output gradient. Propagate through the original output weights and the ReLU mask before changing either matrix.
+
+> [!WARNING]
+> At a ReLU kink the derivative is not unique. Choose a test point away from zero for numerical gradient checks.
+
 ## Worked example
 
 For X shaped (B,D) and upstream gradient (B,H), X.T @ gradient gives a (D,H) weight gradient.
@@ -25,6 +36,13 @@ for _ in range(100):
     w2 -= .1 * grad2
 print(np.maximum(x @ w1, 0) @ w2)
 ~~~
+
+~~~output
+[[0.01440044]
+ [0.99970496]]
+~~~
+
+Small numerical differences can occur across package versions and hardware.
 
 ## Try it
 

@@ -6,6 +6,17 @@ Phase 6 · Exit test
 
 A training iteration clears gradients, predicts, computes loss, differentiates and steps the optimizer. Validation uses a separate mode and no updates.
 
+### Verify the loop on a known function
+
+This example learns y=2x on three symmetric points. It is small enough to predict the ideal weight and bias before running any code.
+
+1. Set the layer to training mode, clear existing gradients and evaluate the current parameters on the batch.
+2. Compute squared error against twice the input, call backward and let the optimizer change both weight and bias.
+3. After training, use an input absent from the batch. At x=2 the expected result is 4. A small error verifies both training and evaluation.
+
+> [!WARNING]
+> Calling backward without optimizer.step computes gradients but never applies them. Inspect an actual parameter before and after the first update.
+
 ## Worked example
 
 Forgetting zero_grad adds gradients across batches. Intentional accumulation instead scales each minibatch loss and steps on a schedule.
@@ -26,6 +37,9 @@ model.eval()
 with torch.no_grad():
     assert abs(model(torch.tensor([[2.]])).item() - 4) < .01
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

@@ -6,7 +6,25 @@ Phase 6 · Week 20: neural networks
 
 A perceptron thresholds a weighted sum and separates data with one hyperplane. Hidden nonlinear layers compose several such regions.
 
+### Construct a network for XOR
+
+XOR is true exactly when one input is active. Plot the four binary points. The two positives occupy opposite corners and a straight decision boundary cannot separate them from both negatives.
+
+1. Add the two input coordinates to form s. The possible values are zero, one and two.
+2. Create two hidden features, ReLU(s) and ReLU(s−1). The second feature activates only at the upper end of this range.
+3. Subtract twice the second feature from the first. The result rises from zero to one and falls back to zero, which matches XOR.
+
+> [!WARNING]
+> Adding linear layers without a nonlinear operation still produces one affine transformation. Extra depth alone does not solve this example.
+
 ## Worked example
+
+| Inputs | Sum | First unit | Second unit | Output |
+|---|---:|---:|---:|---:|
+| 0,0 | 0 | 0 | 0 | 0 |
+| 0,1 | 1 | 1 | 0 | 1 |
+| 1,0 | 1 | 1 | 0 | 1 |
+| 1,1 | 2 | 2 | 1 | 0 |
 
 A single line cannot separate XOR positives from negatives. Two hidden units can detect different sides of a band.
 
@@ -17,6 +35,9 @@ s = x.sum(axis=1)
 relu = lambda z: np.maximum(0, z)
 assert (relu(s) - 2*relu(s-1)).tolist() == [0,1,1,0]
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

@@ -6,6 +6,17 @@ Phase 7 · Week 24: vision and NLP
 
 A tokenizer maps text into discrete IDs. Word vocabularies struggle with unseen words. Subword methods reuse pieces and trade shorter sequences against larger vocabularies.
 
+### Build a vocabulary from repeated pieces
+
+A word vocabulary needs a new entry for every observed form. A subword tokenizer can share the cost of recurring stems and suffixes across many words.
+
+1. List learn, learner and learning. A character vocabulary represents them all but produces long sequences.
+2. A vocabulary containing learn, er and ing can encode each using one or two pieces. A byte-pair learner discovers recurring adjacent pairs from counts.
+3. Evaluate token lengths and unknown symbols on held-out documents. Fit the vocabulary only on allowed training text.
+
+> [!WARNING]
+> Decoding a normalized string may lose original capitalization or spaces. Specify what kind of round trip the tokenizer promises.
+
 ## Worked example
 
 A vocabulary containing learn and ing can represent learning in two pieces. Character fallback handles rare spellings at a higher sequence cost.

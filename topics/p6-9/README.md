@@ -6,6 +6,17 @@ Phase 6 · Week 22: convolutional networks
 
 Residual blocks add a learned correction to a shortcut. The identity path provides a direct route for gradients when dimensions agree.
 
+### Follow a shortcut through a block
+
+A residual network can learn to adjust a representation instead of constructing a replacement at every layer. A shortcut makes the unchanged input immediately accessible.
+
+1. Let x=(2,−1) and the residual branch return (0.1,0.4). Addition produces (2.1,−0.6).
+2. During differentiation the shortcut contributes an identity term alongside the derivative of the learned correction.
+3. If the block changes from 32 to 64 channels, a projection such as a 1×1 convolution can adapt the shortcut before addition.
+
+> [!WARNING]
+> Residual addition requires compatible dimensions. Broadcasting a single channel accidentally may run successfully while implementing the wrong architecture.
+
 ## Worked example
 
 For y=x+F(x), setting F to zero preserves the input. Changing channel count may require a projected shortcut.

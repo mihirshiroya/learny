@@ -6,6 +6,17 @@ Phase 6 · Week 23: sequences
 
 An RNN carries state across tokens. LSTMs use a separate gated cell and GRUs blend updates with fewer gates. Long dependencies still require careful evaluation.
 
+### Carry information across a sequence
+
+A recurrent layer reads one token and the previous hidden state to produce a new state. Reusing the same transition keeps parameter count independent of sequence length.
+
+1. After reading the first word, the state encodes a prefix. Each subsequent word updates that representation.
+2. An LSTM controls how much cell memory to retain, write and reveal. A GRU uses update and reset gates around a shared hidden state.
+3. For variable-length examples use lengths to select the final meaningful state. Compare with processing the padded sequence naively.
+
+> [!WARNING]
+> Padding can look like a real input to the recurrence. A zero embedding does not necessarily leave the hidden state unchanged.
+
 ## Worked example
 
 In a sequence classification task, padding can overwrite the useful final state. Use lengths or gather the last valid state.

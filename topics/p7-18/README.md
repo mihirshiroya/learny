@@ -6,6 +6,17 @@ Phase 7 · Project: Mini-GPT from scratch
 
 Gymnasium separates resetting from stepping. An episode ends on termination or truncation but bootstrapping rules differ because a time cap can interrupt a valid state.
 
+### Separate exploration from evaluation
+
+Training requires trying unfamiliar actions. Evaluation needs a clear policy definition. An exploratory policy can understate the quality of the values an agent has learned.
+
+1. Create an environment and store both the observation and metadata from reset. At every step save reward and the two end flags.
+2. During training explore with a specified probability. At evaluation choose the highest-valued action under a documented tie rule.
+3. Compare against a random policy over the same set of fresh seeds. Report successes divided by completed episodes and mean return.
+
+> [!WARNING]
+> A lucky single episode can make an untrained agent look successful. Report the evaluation count and the environment’s randomness settings.
+
 ## Worked example
 
 In FrozenLake compare random actions with a tabular policy. Separate training exploration from greedy evaluation on fresh seeds.

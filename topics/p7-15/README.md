@@ -6,6 +6,17 @@ Phase 7 · Project: Mini-GPT from scratch
 
 A pre-normalized block applies attention to normalized states, adds a residual, then repeats for a position-wise feed-forward network.
 
+### Prove that a block cannot see the future
+
+A causal block should produce identical prefix representations when only future inputs change. This property provides a direct unit test independent of model quality.
+
+1. Create a five-position sequence with width 16. Splitting across four heads yields width four per head.
+2. Apply an upper-triangular exclusion mask and compute the output in evaluation mode. Save the first four output vectors.
+3. Perturb only the fifth input and recompute. The prefix must remain unchanged within floating-point tolerance. The last output may change.
+
+> [!WARNING]
+> The PyTorch class in the example is an encoder layer supplied with a causal mask. It exercises a masked self-attention block without adding a separate cross-attention stage.
+
 ## Worked example
 
 For width 128 and four equal heads the key width is 32. Split and transpose to (batch, heads, tokens, 32) before multiplying by transposed keys.
@@ -22,6 +33,9 @@ x[:, -1] += torch.randn(16)
 b = block(x, src_mask=mask)
 torch.testing.assert_close(a[:, :-1], b[:, :-1])
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

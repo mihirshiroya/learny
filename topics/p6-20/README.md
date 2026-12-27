@@ -6,6 +6,17 @@ Phase 6 · Project: Plant disease image classifier
 
 A prediction UI must share training transformations and explain limitations. Validate image type, dimensions and channel ordering before inference.
 
+### Specify the inference contract
+
+A web demo must accept real files and convert them to exactly the representation expected during training. Write down the input limits and the model’s valid domain.
+
+1. Validate file type and dimensions, correct image orientation and convert to the expected channels.
+2. Apply the evaluation transformation, add a batch dimension and run inference without training-time dropout.
+3. Map output indices through a saved class list. Present uncertainty and known limitations alongside the prediction.
+
+> [!WARNING]
+> A softmax distribution always allocates its mass among known classes. An unrelated input can still receive a confident label.
+
 ## Worked example
 
 A grayscale upload should follow a documented conversion or yield a clear message. Show top candidates with uncertainty caveats.

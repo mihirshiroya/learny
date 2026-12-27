@@ -6,6 +6,17 @@ Phase 6 · Week 21: PyTorch and training
 
 A tensor has shape, dtype and device. A Dataset maps an index to an example. A DataLoader batches examples. Autograd records differentiable operations on tracked tensors.
 
+### Read the dimensions of one backward pass
+
+The example builds four observations with three features each and predicts their row sums using a single weight vector. A loader exposes two observations per step.
+
+1. The first batch contains rows (0,1,2) and (3,4,5). Their targets are 3 and 12. Zero weights predict zero for both.
+2. Differentiating the two-row mean squared loss gives the weighted sum −3×(0,1,2)−12×(3,4,5).
+3. The resulting gradient is (−36,−51,−66). Clearing it before the next batch isolates the next contribution. This lab inspects gradients without applying updates.
+
+> [!WARNING]
+> A prediction shaped (B,1) and a target shaped (B,) can accidentally broadcast into a B×B error matrix. Print both shapes before subtracting.
+
 ## Worked example
 
 An image batch shaped (32,3,64,64) contains 32 RGB images. A classifier returns (32,C) logits for C classes.
@@ -22,6 +33,13 @@ for features, target in loader:
     print(w.grad)
     w.grad = None
 ~~~
+
+~~~output
+tensor([-36., -51., -66.])
+tensor([-396., -447., -498.])
+~~~
+
+Small numerical differences can occur across package versions and hardware.
 
 ## Try it
 

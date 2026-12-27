@@ -6,6 +6,17 @@ Phase 6 · Week 23: sequences
 
 An encoder compresses input into a latent code. A decoder reconstructs it. A bottleneck or corruption task discourages copying every detail.
 
+### Learn to compress without copying
+
+An autoencoder receives an observation, encodes it into fewer coordinates and reconstructs it. The loss penalizes disagreement between the target and reconstructed observation.
+
+1. Flatten an 8×8 grayscale image into 64 numbers. Compress it to eight latent values and decode back to 64.
+2. Compare reconstruction error against predicting the average training image. Inspect which details are systematically lost.
+3. For denoising add noise only to the input and compare against the clean target. Evaluate with new noise realizations.
+
+> [!WARNING]
+> A flexible model may learn to reconstruct anomalies too. A large error is a hypothesis to investigate, not a guaranteed anomaly label.
+
 ## Worked example
 
 Train on noisy images with clean targets to encourage denoising. Low reconstruction loss alone does not prove useful class separation.

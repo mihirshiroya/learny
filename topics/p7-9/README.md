@@ -6,6 +6,17 @@ Phase 7 · Week 25: Transformers
 
 Multimodal systems align inputs such as images and text through shared representations or cross-attention. Alignment requires matched examples.
 
+### Define what counts as a matching pair
+
+An image-text retrieval model maps both modalities into compatible vector spaces. A correct caption should rank above captions for unrelated images.
+
+1. Build a batch of three images and three corresponding captions. Pairwise similarities form a 3×3 table.
+2. The diagonal holds the intended pairs. A row-wise objective asks each image to select its caption. A column-wise objective asks the reverse.
+3. Add a near-match that changes only a number or color. Check whether the model notices the difference while retaining the main subject.
+
+> [!WARNING]
+> Two valid descriptions of the same scene can become false negatives if the loss assumes precisely one valid caption per image.
+
 ## Worked example
 
 A contrastive model increases matching image-caption similarity relative to other pairs in the batch. Two valid captions can become accidental negatives.
