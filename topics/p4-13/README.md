@@ -6,6 +6,17 @@ Phase 4 · Project: City data analysis report
 
 A cleaning pipeline should preserve raw inputs and deterministically produce a versioned output. Validate types, nullability and keys after each stage.
 
+### Design a cleaning contract
+
+Write rules that can fail loudly when the source changes. A useful contract names required columns, accepted ranges, key uniqueness and how to handle bad records.
+
+1. Keep the raw snapshot intact. Parse dates and normalize units before testing numerical limits.
+2. Assign a reason to each rejected row. For overlapping issues define one primary reason so row counts reconcile.
+3. Save cleaned rows in stable order and generate a quality report containing counts and sample rejected IDs.
+
+> [!WARNING]
+> Time-dependent defaults such as today’s date change results on rerun. Pass the reporting date as an explicit parameter.
+
 ## Worked example
 
 Parse timestamps into a consistent timezone before grouping. Quarantine invalid timestamps with reasons instead of silently dropping them.

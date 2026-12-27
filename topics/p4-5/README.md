@@ -6,6 +6,17 @@ Phase 4 · Week 14: SQL and collection
 
 A CTE names an intermediate result. Window functions use neighboring rows without collapsing the original rows like grouped aggregation.
 
+### Choose one event per customer
+
+To display the latest purchase including its description, a maximum timestamp alone is insufficient. Rank each customer’s events and retain the corresponding full row.
+
+1. Partition by user ID so ranking restarts at one for each customer.
+2. Order by timestamp descending and use the event ID as a deterministic tie breaker. The latest record receives rank one.
+3. Use a common table expression so the outer WHERE can select the computed rank. The sample returns times 5 and 4 for users 1 and 2.
+
+> [!WARNING]
+> ROW_NUMBER assigns distinct ranks to ties. RANK can preserve equal first places when the business rule requires all tied events.
+
 ## Worked example
 
 ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts DESC, id DESC) ranks the latest event first with deterministic tie breaking.
@@ -22,6 +33,10 @@ ranked AS (
 SELECT uid, ts FROM ranked WHERE rn=1
 """).fetchall())
 db.close()
+~~~
+
+~~~output
+[(1, 5), (2, 4)]
 ~~~
 
 ## Try it

@@ -6,6 +6,17 @@ Phase 4 · Week 15: cleaning and EDA
 
 Leakage exposes information unavailable at prediction time. Selection bias arises when the observed population systematically differs from the target.
 
+### Reconstruct a prediction in historical time
+
+For a delivery prediction made at checkout, the training row must contain exactly what that system could have observed at checkout.
+
+1. List each candidate feature with event time and ingestion time. A field becomes usable only when both are early enough.
+2. Replace lifetime aggregates with rolling values computed from earlier events. Exclude labels and updates recorded after the decision.
+3. Compare performance on later months and on customers absent from the original training population.
+
+> [!WARNING]
+> A feature can leak outcomes through missingness alone. Whether a later form exists may already reveal how the transaction ended.
+
 ## Worked example
 
 Final refund status can predict failed deliveries only because it arrives later. A survey of app users excludes nonusers.

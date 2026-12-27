@@ -6,6 +6,17 @@ Phase 4 · Week 14: SQL and collection
 
 Relational schemas enforce keys and support joins. Document stores keep nested aggregates together and may duplicate fields to serve a read pattern.
 
+### Choose boundaries for an order record
+
+A product description can change after checkout. A historical receipt must preserve the price that was actually paid, while the catalog shows today’s price.
+
+1. In SQL store an order and its line items with foreign keys and a price-at-purchase column.
+2. In a document store embed that same purchase snapshot inside the order document for a one-read receipt.
+3. Compare the cost of reporting revenue for one product across all orders. A separate line-item index can make the analytical query easier.
+
+> [!WARNING]
+> Embedding data is a modeling choice. It does not automatically provide the consistency or transaction guarantees your application requires.
+
 ## Worked example
 
 An order can embed historical item prices while inventory stays in a separate table. Updating current price should leave purchase history intact.

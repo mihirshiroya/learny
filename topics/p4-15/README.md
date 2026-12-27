@@ -6,6 +6,17 @@ Phase 4 · Project: City data analysis report
 
 A reproducible notebook connects each claim to a visible calculation and explains what the design cannot establish.
 
+### Make a notebook auditable
+
+A reader should be able to trace a headline number back to specific rows and filters. Separate the source-loading stage from visual presentation.
+
+1. Start with a manifest and show the original row count. Print exclusions after each transformation.
+2. Place each chart near the query that produced its table. State one observation and one plausible alternative explanation.
+3. Restart and run sequentially, then check that the saved outputs still correspond to the same snapshot.
+
+> [!WARNING]
+> Clear private values and local paths from stored cell outputs before sharing a notebook. Removing a code cell alone may leave earlier output elsewhere.
+
 ## Worked example
 
 Place a chart of weekday demand beside its query, coverage dates and a warning about holidays.

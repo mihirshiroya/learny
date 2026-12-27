@@ -6,6 +6,17 @@ Phase 3 · Week 11: calculus and optimization
 
 A gradient collects derivatives of a scalar. A Jacobian stacks gradients of multiple outputs. A Hessian captures second-order curvature.
 
+### Distinguish slope from curvature
+
+A two-output model maps (x,y) to (x+y,xy). The Jacobian tells you how each prediction responds to each feature. A scalar loss on these predictions has its own gradient.
+
+1. At (2,3) the first output has derivatives (1,1) and the second has derivatives (3,2). Stack those rows.
+2. For a small change (0.1,0), matrix multiplication predicts changes (0.1,0.3). Direct evaluation gives exactly those values here.
+3. For scalar loss x²+3y², differentiate the gradient again to obtain the Hessian. Its unequal diagonal entries describe different curvature along each axis.
+
+> [!WARNING]
+> Always label Jacobian axes. Reversing the input and output convention can silently transpose a square matrix.
+
 ## Worked example
 
 For x²+3y² the gradient is (2x,6y) and the Hessian diagonal is (2,6). Changes along y bend the surface more sharply.

@@ -6,6 +6,17 @@ Phase 3 · Exit test
 
 A principal direction describes geometric variation. Bayesian updating changes beliefs when evidence arrives. Each depends on assumptions about the data.
 
+### Translate equations into decisions
+
+Use a picture for a direction and a frequency table for a conditional probability. A good explanation states which question each object answers and what evidence it needs.
+
+1. For a diagonal transformation that triples horizontal lengths, show how a horizontal arrow stays horizontal and a diagonal arrow changes direction.
+2. For an alert system count true and false alerts before calculating the fraction that deserves action.
+3. Ask a listener to change one scale factor or base rate and predict what happens without calculating first.
+
+> [!WARNING]
+> A negative eigenvalue reverses an arrow. Saying every eigenvector points in exactly the same orientation after transformation misses this case.
+
 ## Worked example
 
 Stretch a rubber sheet along one axis to illustrate an eigenvector. Use a count table to explain the false-alert example.

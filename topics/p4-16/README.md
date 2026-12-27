@@ -6,6 +6,17 @@ Phase 4 · Exit test
 
 Defensible cleaning makes assumptions, alternatives and their consequences visible. Preserve an audit table of affected records.
 
+### Defend a cleaning decision with sensitivity analysis
+
+Suppose journey duration has a long tail. The question is whether your conclusion depends on an arbitrary cutoff.
+
+1. Compare unfiltered duration, a cap based on documented service hours and a percentile-based cap. Count affected rows by region.
+2. Calculate both median and mean after each rule. Identify which regions change rank.
+3. If the recommendation changes, present both plausible outcomes and request evidence about extreme trips before making a firm claim.
+
+> [!WARNING]
+> A rule based on the full dataset can leak future statistics into a model. Fit learned thresholds on the training partition only.
+
 ## Worked example
 
 Report how median journey time changes under three plausible duration caps and justify one using operational constraints.

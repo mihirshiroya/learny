@@ -6,7 +6,22 @@ Phase 3 · Exit test
 
 Mean squared error averages squared residuals. Differentiating each term contributes twice the residual times the feature.
 
+### Derive the weight update from residuals
+
+Start by writing the residual as prediction minus observation. The derivative of this residual with respect to the weight is the input feature. Apply the chain rule to its square.
+
+1. For data (1,2) and (2,3) at w=1 the residuals are −1 and −1.
+2. Multiply each by twice its input to obtain −2 and −4. The mean derivative is −3.
+3. A step of size 0.1 gives a new weight of 1.3. The new squared residuals are 0.49 and 0.16, reducing mean loss from 1 to 0.325.
+
+> [!WARNING]
+> Check whether the loss is a sum, mean or half mean. The constant changes the gradient scale and the effective step size.
+
 ## Worked example
+
+~~~math
+L(w)=\frac{1}{n}\sum_i(wx_i-y_i)^2,\qquad L'(w)=\frac{2}{n}\sum_i x_i(wx_i-y_i)
+~~~
 
 For prediction wx and target y, the derivative is 2x(wx−y). At x=2, y=3 and w=1 the derivative is −4.
 

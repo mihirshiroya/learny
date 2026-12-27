@@ -6,6 +6,17 @@ Phase 3 · Project: Math-from-scratch library
 
 PCA centers observations and ranks covariance eigenvectors by decreasing eigenvalue. Projection onto the leading axes retains maximal variance for that dimension.
 
+### Recover the direction of a line
+
+Centering removes the offset of a point cloud. The covariance matrix then describes variation around its center. A high-variance direction can represent many correlated features with one coordinate.
+
+1. The points (1,2), (2,3), (3,4) have center (2,3). Subtract it to get (−1,−1), (0,0), (1,1).
+2. The covariance matrix has identical rows (1,1). Its largest eigenvalue is 2 with unit direction (1,1)/√2.
+3. Project each centered point onto that direction and multiply by its transpose to reconstruct the centered observations. Add the mean back.
+
+> [!WARNING]
+> Fit the mean and directions on training rows only. Reusing a PCA fitted to all rows leaks validation information.
+
 ## Worked example
 
 Points near y=x have their first direction near (1,1) normalized. Flipping its sign represents the same axis.
@@ -19,6 +30,9 @@ direction = axes[:, -1:]
 restored = z @ direction @ direction.T + x.mean(axis=0)
 np.testing.assert_allclose(restored, x)
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

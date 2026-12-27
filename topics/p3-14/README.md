@@ -6,6 +6,17 @@ Phase 3 · Project: Math-from-scratch library
 
 Reference tests compare shape and values. Floating-point operations can differ slightly when sums are evaluated in a different order.
 
+### Design a reference test before coding
+
+Choose small matrices whose product is easy to verify by hand. The hand calculation protects against accidentally transposing both the implementation and the reference.
+
+1. Use a 2×3 matrix and a 3×1 column. Expect exactly two outputs in a column shape.
+2. Compute each row’s dot product in a loop. Compare the resulting shape before applying a floating-point tolerance.
+3. Include a zero row, negative entries and a value near zero. Test that mismatched shapes are rejected before multiplication.
+
+> [!WARNING]
+> A comparison that broadcasts a scalar can pass when the result has the wrong shape. Shape is part of the contract.
+
 ## Worked example
 
 Compare a hand-written product with numpy.testing.assert_allclose and check the shape separately.

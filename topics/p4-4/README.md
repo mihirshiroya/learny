@@ -6,6 +6,17 @@ Phase 4 · Week 14: SQL and collection
 
 JOIN combines rows by a condition, WHERE filters rows and GROUP BY establishes the aggregation level. HAVING filters aggregates.
 
+### Understand the rows entering an aggregate
+
+SQL operates on sets of rows. To explain an unexpected sum, inspect the rows surviving each logical stage of the query.
+
+1. Join four orders with their customer records. Check how many rows have unmatched customer keys.
+2. Filter to completed orders with WHERE. Group the remaining rows by region and aggregate their amounts.
+3. Use HAVING to keep only regions whose resulting sum exceeds a threshold. This threshold applies to the whole group.
+
+> [!WARNING]
+> Filtering each row by amount before grouping answers a different question. Several small orders can form one large regional total.
+
 ## Worked example
 
 For regional revenue, join orders to customers by customer ID, exclude cancelled orders and sum amount by region.
@@ -17,6 +28,10 @@ db.execute("CREATE TABLE sales(region TEXT, amount INT)")
 db.executemany("INSERT INTO sales VALUES(?,?)", [("W",4), ("W",6)])
 print(db.execute("SELECT region, SUM(amount) FROM sales GROUP BY region").fetchall())
 db.close()
+~~~
+
+~~~output
+[('W', 10)]
 ~~~
 
 ## Try it
