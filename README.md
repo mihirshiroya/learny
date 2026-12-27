@@ -20,6 +20,8 @@ On Windows activate with `.venv\Scripts\Activate.ps1` in PowerShell. For other p
 
 ## Website
 
+[Deploy a public copy to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/mihirshiroya/learny). Sign in and confirm deployment. Netlify serves the website at the domain root and runs the release tests before publishing.
+
 With Node 24 run `npm ci`, then `npm run dev` and visit the printed address under `/learny/`. Run `npm run build && node --test` before release. Progress lives in browser storage on each origin. Export a copy from Progress before switching devices or domains.
 
 To create a single-file copy, run `node scripts/standalone.mjs` after the build and tests. Open `dist/Learny.html` in a modern browser. Storage for local files varies by browser, so export a backup before moving the file.

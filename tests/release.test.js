@@ -23,7 +23,7 @@ test("Every curriculum step appears once on its phase page", () => {
   }
   assert.equal(seen.size, 193);
 });
-test("Static links resolve under the Pages base and JavaScript stays under budget", () => {
+test("Static links resolve under the configured base and JavaScript stays under budget", () => {
   for (const file of readdirSync("dist", { recursive: true }).filter(
     (f) => f.endsWith(".html") && f !== "Learny.html",
   )) {
@@ -32,8 +32,9 @@ test("Static links resolve under the Pages base and JavaScript stays under budge
     for (const [, body] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))
       size += Buffer.byteLength(body);
     for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-      assert.ok(url.startsWith("/learny/"), url);
-      const [path, id] = url.slice(7).split("#");
+      const prefix = process.env.NETLIFY === "true" ? "" : "/learny";
+      assert.ok(url.startsWith(prefix + "/"), url);
+      const [path, id] = url.slice(prefix.length).split("#");
       const target = "dist" + path + (path.endsWith("/") ? "index.html" : "");
       assert.ok(existsSync(target), target);
       if (id)
