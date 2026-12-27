@@ -62,3 +62,23 @@ test("All topic guides render with their examples and exercises", () => {
   }
   assert.ok(count >= 95);
 });
+
+test("Library guide references existing lessons and covers every phase", () => {
+  const directory = readFileSync("libraries/README.md", "utf8");
+  const names = new Set();
+  const phasesSeen = new Set();
+  for (const row of directory
+    .split("\n")
+    .filter((line) => line.startsWith("["))) {
+    const [, name, url, id] = row.match(
+      /^\[(.+?)\]\((https:\/\/[^)]+)\).*\[(p\d+-\d+)\]/,
+    );
+    assert.ok(!names.has(name));
+    names.add(name);
+    phasesSeen.add(id.split("-")[0]);
+    assert.equal(new URL(url).protocol, "https:");
+    assert.ok(existsSync("topics/" + id + "/README.md"));
+  }
+  assert.equal(phasesSeen.size, phases.length);
+  assert.equal(names.size, 73);
+});

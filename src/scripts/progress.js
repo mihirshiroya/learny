@@ -45,6 +45,9 @@ function render() {
     el.textContent = date ? new Date(date).toLocaleDateString() : "Pending";
   });
   const done = state.done;
+  document.querySelectorAll("[data-topic]").forEach((link) => {
+    link.classList.toggle("finished", !!done[link.dataset.topic]);
+  });
   document
     .querySelectorAll("[data-step]")
     .forEach((box) => (box.checked = !!done[box.id]));
@@ -111,7 +114,7 @@ dialog?.addEventListener("close", () => {
   }
   dialog.returnValue = "";
 });
-const search = document.querySelector("input[type=search]"),
+const search = document.querySelector("#topic-query"),
   filter = document.querySelector("#filter");
 function applyFilters() {
   if (!search) return;
@@ -123,7 +126,16 @@ function applyFilters() {
       group
         .querySelectorAll("p")
         .forEach(
-          (item) => (item.hidden = !item.textContent.toLowerCase().includes(q)),
+          (item) =>
+            (item.hidden = !(
+              item.textContent +
+              " " +
+              item.dataset.terms +
+              " " +
+              section.dataset.phase
+            )
+              .toLowerCase()
+              .includes(q)),
         );
       group.hidden = !group.querySelector("p:not([hidden])");
       if (q) group.open = true;
@@ -211,4 +223,13 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     }
     setTimeout(() => (button.textContent = "Copy code"), 2500);
   };
+});
+const expand = document.querySelector("#expand");
+expand?.addEventListener("click", () => {
+  const open = expand.getAttribute("aria-expanded") !== "true";
+  expand.setAttribute("aria-expanded", String(open));
+  expand.textContent = open ? "Collapse all" : "Expand all";
+  document
+    .querySelectorAll(".station details")
+    .forEach((el) => (el.open = open));
 });

@@ -1,42 +1,107 @@
 ---
 import Base from "../layouts/Base.astro";
 import Bar from "../components/ProgressBar.astro";
-import { phases, path } from "../data/course";
+import { phases, path, steps, base } from "../data/course";
+import { tools } from "../data/library";
+import { lesson } from "../data/lessons";
+const maps = [
+  "python",
+  "python",
+  "datastructures-and-algorithms",
+  "machine-learning",
+  "data-analyst",
+  "machine-learning",
+  "machine-learning",
+  "machine-learning",
+  "ai-engineer",
+  "mlops",
+];
 ---
 
 <Base title="Roadmap">
-  <article>
-    <h1>Roadmap</h1>
+  <b>10 PHASES　 /　 32 WEEKS</b>
+  <h1>AI & ML roadmap</h1>
+  <p>
+    Follow the numbered path or jump to any topic. Each phase ends with a
+    project and a skills check.
+  </p>
+  <div class="controls">
+    <input
+      id="topic-query"
+      type="search"
+      placeholder="Search topics or tools…"
+      aria-label="Search topics"
+    />
     <select aria-label="Phase status" id="filter">
-      <option>All</option>
+      <option value="all">All phases</option>
       <option>Pending</option>
       <option>Done</option>
     </select>
-    <input
-      type="search"
-      placeholder="Search topics"
-      aria-label="Search topics"
-    />
+    <button id="expand" aria-expanded="false">
+      Expand all
+    </button>
+    <a href={base + "/libraries/"}>Library guide →</a>
+  </div>
+  <div class="atlas">
     <p id="empty" hidden>
       No matching phases or steps.
     </p>
-    {phases.map((p) => (
-      <section data-phase>
-        <a href={path(p)}>
-          {p.id} · {p.title}
+    {phases.map((p, i) => (
+      <section data-phase={p.title} class="station">
+        <a class="number" href={path(p)} aria-label={"Phase " + i}>
+          0{i}
         </a>
+        <div class="split">
+          <b>
+            WEEK{i ? "S" : ""} {p.weeks}　 /　 {steps(p).length} STEPS
+          </b>
+          <a
+            class="source"
+            href={"https://roadmap.sh/" + maps[i]}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            roadmap.sh →
+          </a>
+        </div>
+        <h2>
+          <a href={path(p)}>{p.title} →</a>
+        </h2>
         <Bar list={[p]} />
-        {p.modules.map((m) => (
-          <details>
-            <summary>{m.title}</summary>
-            {m.steps.map((s) => (
-              <p>
-                <a href={path(p) + "#" + s.id}>{s.text}</a>
-              </p>
-            ))}
-          </details>
-        ))}
+        <div class="fork">
+          {p.modules.map((m, j) => (
+            <details
+              open={i === 0}
+              class={j >= p.modules.length - 2 ? "checkpoint" : ""}
+            >
+              <summary>
+                {m.title}
+                <small>{m.steps.length}</small>
+              </summary>
+              {m.steps.map((s) => {
+                const names = tools
+                  .filter((t) => t.step === s.id)
+                  .map((t) => t.name);
+                return (
+                  <p data-terms={[m.title, ...names].join(" ")}>
+                    <a data-topic={s.id} href={path(p) + "#" + s.id}>
+                      {s.text}
+                      {(names.length > 0 || lesson(s.id).code) && (
+                        <small>
+                          {[
+                            ...names,
+                            ...(lesson(s.id).code ? ["Python lab"] : []),
+                          ].join(" · ")}
+                        </small>
+                      )}
+                    </a>
+                  </p>
+                );
+              })}
+            </details>
+          ))}
+        </div>
       </section>
     ))}
-  </article>
+  </div>
 </Base>

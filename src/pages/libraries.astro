@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import { tools } from "../data/library";
+import { phases, path } from "../data/course";
+---
+
+<Base title="Python library guide">
+  <b>FIELD GUIDE　 /　 {tools.length} TOOLS</b>
+  <h1>Python & AI libraries</h1>
+  <p>
+    Pick a task, explore a tool, then try the exercise. Start with NumPy, pandas
+    and scikit-learn.
+  </p>
+  <div class="controls">
+    <input
+      type="search"
+      id="tool-query"
+      placeholder="Find a tool or task…"
+      aria-label="Find libraries"
+    />
+    <select id="tool-phase" aria-label="Library phase">
+      <option value="">All phases</option>
+      {phases.map((p) => (
+        <option value={p.id}>
+          {p.id} · {p.title}
+        </option>
+      ))}
+    </select>
+    <output id="tool-count" aria-live="polite">
+      {tools.length} matches
+    </output>
+  </div>
+  <div class="catalog">
+    {tools.map((t) => (
+      <section data-tool={t.phase}>
+        <b>PHASE 0{t.phase}</b>
+        <h2>{t.name}</h2>
+        <p>{t.practice}</p>
+        <div class="split">
+          <a href={path(phases[Number(t.phase)]) + "#" + t.step}>
+            Related lesson →
+          </a>
+          <a href={t.url} target="_blank" rel="noopener noreferrer">
+            Docs →
+          </a>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+<script>
+  const query = document.querySelector<HTMLInputElement>("#tool-query")!;
+  const select = document.querySelector<HTMLSelectElement>("#tool-phase")!;
+  function update() {
+    let n = 0;
+    document.querySelectorAll<HTMLElement>("[data-tool]").forEach((el) => {
+      el.hidden =
+        (!!select.value && el.dataset.tool !== select.value) ||
+        !el
+          .textContent!.toLowerCase()
+          .includes(query.value.trim().toLowerCase());
+      if (!el.hidden) n++;
+    });
+    document.querySelector("#tool-count")!.textContent =
+      n === 0 ? "No matches. Try another keyword." : n + " matches";
+  }
+  select.onchange = query.oninput = update;
+</script>
