@@ -4,6 +4,12 @@
 
 A 32-week project path with 193 topic guides. Start with the first phase or jump to a project. Each linked README explains a concept, works through a concrete case and ends with a task and a self-check. Follow the numbered sequence within each module. Mark a step complete when you can **predict the result, explain an error and solve a variation**.
 
+## Explore a lesson
+
+The course includes 100 runnable Python labs. For a first pass, try [building a mixed-data pipeline](topics/p5-22/README.md) · Python lab, [tracing attention](topics/p7-5/README.md) or [retrieving a cited passage](topics/p8-14/README.md) · Python lab. Predict the output, run the code, then change one input and explain what changed.
+
+The web reader renders the same topic files with highlighted code, equations, tables and expandable solutions. Press **/** to search by lesson or phase. Progress stays in your browser.
+
 ## Study setup
 
 Use Python 3.12 in a dedicated environment. Save each Python block as its own script and run it from a terminal. Some examples print values, others finish silently if their assertions hold. The chart example writes trips.png in the working directory. The FastAPI example uses a toy score and runs without a server.
@@ -248,7 +254,7 @@ Weeks 16-19 · Train, evaluate and explain models on tabular data.
 ### Project: Customer churn prediction system
 
 - [Implement linear and logistic regression from scratch first](topics/p5-21/README.md) · Python lab
-- [Build a full scikit-learn pipeline](topics/p5-22/README.md)
+- [Build a full scikit-learn pipeline](topics/p5-22/README.md) · Python lab
 - [Compare at least 4 models with cross-validation](topics/p5-23/README.md)
 - [Explain predictions with SHAP](topics/p5-24/README.md)
 - [Save the model and demo it in Streamlit](topics/p5-25/README.md)
@@ -332,7 +338,7 @@ Weeks 24-26 · Understand the architectures behind modern AI.
 
 - [Build a tokenizer](topics/p7-14/README.md) · Python lab
 - [Implement attention and a Transformer block](topics/p7-15/README.md) · Python lab
-- [Train a small character or token model](topics/p7-16/README.md)
+- [Train a small character or token model](topics/p7-16/README.md) · Python lab
 - [Generate text and compare sampling settings](topics/p7-17/README.md) · Python lab
 - [Mini-task: train an agent on a Gymnasium environment](topics/p7-18/README.md)
 
@@ -368,7 +374,7 @@ Weeks 27-29 · Build reliable applications on large language models.
 
 ### Project: Document assistant with evaluation
 
-- [Ingest PDFs and answer with source citations](topics/p8-14/README.md)
+- [Ingest PDFs and answer with source citations](topics/p8-14/README.md) · Python lab
 - [Build a 50-question test set](topics/p8-15/README.md)
 - [Measure and improve retrieval quality](topics/p8-16/README.md) · Python lab
 - [Add one agent tool with limits on what it may do](topics/p8-17/README.md)
@@ -407,8 +413,8 @@ Weeks 30-32 · Ship a complete product and prepare for interviews.
 
 ### Project: Capstone: end-to-end AI product (start planning in week 27)
 
-- [Write a one-page problem statement and success metric](topics/p9-14/README.md)
-- [Build data pipeline, model or LLM layer, API and UI](topics/p9-15/README.md)
+- [Write a one-page problem statement and success metric](topics/p9-14/README.md) · Python lab
+- [Build data pipeline, model or LLM layer, API and UI](topics/p9-15/README.md) · Python lab
 - [Containerize and deploy with CI/CD](topics/p9-16/README.md)
 - [Add tests, evaluation and monitoring](topics/p9-17/README.md) · Python lab
 - [Publish a README, architecture diagram and demo video](topics/p9-18/README.md)

@@ -408,3 +408,10 @@ footer {
 .book .chapter .reading .solution[open] summary:after {
   content: "−";
 }
+
+.book .lesson > details > summary h1 {
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  color: inherit;
+}

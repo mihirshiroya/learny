@@ -97,3 +97,19 @@ test("Library guide references existing lessons and covers every phase", () => {
   assert.equal(phasesSeen.size, phases.length);
   assert.equal(names.size, 73);
 });
+
+test("All guides include a walkthrough and warning, and the index identifies every lab", () => {
+  const index = readFileSync("README.md", "utf8");
+  let labs = 0;
+  for (const phase of phases) {
+    for (const {id} of phase.modules.flatMap(m => m.steps)) {
+      const file = "topics/" + id + "/README.md";
+      const guide = readFileSync(file, "utf8");
+      assert.match(guide, /^### .+\n[\s\S]+^1\. .+\n2\. .+[\s\S]+^> \[!WARNING\]/m, id);
+      const lab = guide.includes("~~~python");
+      assert.equal(index.includes(file + ") · Python lab"), lab, id);
+      if (lab) labs++;
+    }
+  }
+  assert.ok(labs >= 100);
+});

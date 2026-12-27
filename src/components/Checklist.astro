@@ -25,7 +25,7 @@ const list = phase ? steps(phase) : m.steps;
         />
         <details open={!!phase} data-article={phase ? "full" : "compact"}>
           <summary>
-            {s.text}
+            {phase ? <h1>{s.text}</h1> : s.text}
             <small>✓ Done</small>
             {note.code && <em>Python</em>}
           </summary>
