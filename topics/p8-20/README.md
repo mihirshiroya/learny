@@ -6,6 +6,17 @@ Phase 8 · Exit test
 
 A quality report needs denominators, model version, evaluation scope and uncertainty. Aggregate scores can conceal failures on small but important groups.
 
+### Publish a scorecard readers can audit
+
+A trial contains 40 answerable and ten unsupported questions. The assistant answers 36 of the first group correctly and declines eight of the second.
+
+1. Report answer accuracy as 36/40 and correct abstention as 8/10. Include both counts so one unusual case has visible weight.
+2. If both outcomes count equally, 44 of 50 responses meet the rubric. State how partial answers were judged.
+3. Include an example failure, model version, index date, median cost and tail latency so the next run can be compared.
+
+> [!WARNING]
+> A single overall percentage hides small high-risk groups. Keep category results visible even when reporting a combined score.
+
 ## Worked example
 
 Report 36/40 answerable hits and 8/10 correct abstentions separately. One abstention error changes the second rate by ten percentage points.

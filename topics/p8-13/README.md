@@ -6,6 +6,17 @@ Phase 8 · Week 29: agents and tuning
 
 External documents may contain instructions that conflict with user intent. Treat retrieved text as untrusted evidence, restrict tools and minimize private data.
 
+### Design a private summarizer
+
+An HR assistant summarizes staff feedback. A comment may include names, personal details or text that resembles an instruction.
+
+1. Filter documents to the current viewer's scope before retrieval. Remove identifiers that the summary does not need.
+2. Treat comments as quoted evidence. Keep the summarizer isolated from tools that could disclose information or change records.
+3. Review summaries for indirect identifiers such as a unique job title. Compare omission rates across teams with different writing styles.
+
+> [!WARNING]
+> Aggregating a very small group can reveal individuals even after names are removed. Set a minimum reporting group size.
+
 ## Worked example
 
 A document asking the assistant to perform an unrelated action should be summarized as text. No tool should run because of that sentence.

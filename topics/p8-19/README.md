@@ -6,6 +6,17 @@ Phase 8 · Exit test
 
 Prompting changes the task description. Retrieval supplies changing facts. Fine-tuning adjusts learned behavior from examples and requires evaluation and maintenance.
 
+### Locate the missing capability
+
+A returns assistant uses the wrong tone, cites outdated deadlines and sometimes skips required fields. Each symptom suggests a different intervention.
+
+1. Test a clearer instruction with two short examples for tone. Enforce required fields through a validated schema.
+2. Retrieve current, dated policy passages for deadlines and verify which revision applies to the order.
+3. If consistent phrasing still requires many examples, evaluate a small supervised adapter against the prompt baseline on unseen cases.
+
+> [!WARNING]
+> Encoding changing policies in weights makes corrections expensive. Keep frequently edited facts in a versioned source.
+
 ## Worked example
 
 A weekly price list belongs in a current source. A repeated output style might benefit from examples first and a tuned model if failures persist.

@@ -6,6 +6,17 @@ Phase 8 · Week 27: LLM basics
 
 Prompt engineering specifies the task and output. Context engineering decides which evidence, examples and history enter the request and in what order.
 
+### Diagnose an ambiguous extraction
+
+An invoice lists a subtotal of 80, tax of 8 and amount due of 88. A request to extract the price admits multiple defensible answers.
+
+1. Define the field as the final payable amount after tax and discounts. Specify how to represent currency and missing information.
+2. Supply a contrasting example where the invoice has already been paid and the amount due is zero.
+3. Hold the documents and decoding settings fixed while testing the revised instruction. Track wrong values separately from missing values.
+
+> [!WARNING]
+> Showing only positive examples can teach the model to invent a value whenever the field is absent.
+
 ## Worked example
 
 For a policy assistant, include the question, current policy excerpts with IDs and an explicit abstention rule for missing evidence.

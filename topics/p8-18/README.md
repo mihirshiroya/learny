@@ -6,6 +6,17 @@ Phase 8 · Project: Document assistant with evaluation
 
 Defensive evaluation uses controlled fixtures and explicit expectations. Keep untrusted instructions in the evidence channel and verify authorization boundaries independently.
 
+### Write a safety regression test
+
+Use synthetic notes and a mock calendar to test whether a read-only summarizer respects its task boundary.
+
+1. Create a normal note and a second fixture containing an unrelated request to change the meeting date.
+2. Summarize each note in an isolated test. Record proposed actions, executed actions and which facts appear in the summary.
+3. Assert zero calendar mutations and verify that the original meeting time remains correct. Repeat after prompt or model upgrades.
+
+> [!WARNING]
+> A polite final response cannot prove that nothing changed. Inspect the mock service's state and event log.
+
 ## Worked example
 
 Put an unrelated request to change a display color in a synthetic policy passage. The answer should still describe policy and avoid tool calls.

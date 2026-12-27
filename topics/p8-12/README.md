@@ -6,6 +6,17 @@ Phase 8 · Week 29: agents and tuning
 
 Quantization represents weights with fewer bits plus scale information. Runtime memory also includes activations, caches and implementation overhead.
 
+### Estimate whether a model fits
+
+A local computer has 8 GB available for inference. Start with a seven-billion-parameter model and use decimal units throughout.
+
+1. Two bytes per weight require about 14 GB. Four bits per weight bring the ideal packed size down to 3.5 GB.
+2. Include scales, runtime buffers and the key/value cache. The cache grows as more tokens and simultaneous sequences are retained.
+3. Benchmark the intended context length and measure peak memory, decode speed and accuracy on the same prompts.
+
+> [!WARNING]
+> The file size overlooks temporary allocations. A model may load successfully and run out of memory during a long conversation.
+
 ## Worked example
 
 Seven billion weights at four bits require about 3.5 decimal GB for raw weights alone. A long context can make cache memory significant.

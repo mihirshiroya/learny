@@ -6,6 +6,17 @@ Phase 8 · Project: Document assistant with evaluation
 
 A least-privilege tool exposes a narrow operation and validates inputs independently of the model. Enforce identity, limits and timeouts on the server.
 
+### Scope a read-only tool
+
+A campus assistant should look up the opening hours of one library branch. A narrow contract makes its behavior easy to inspect.
+
+1. Accept a known branch ID and a local calendar date. Reject unknown fields and invalid dates before making a request.
+2. Resolve the branch through a fixed internal directory. Apply a timeout and return only the schedule and its last update time.
+3. Distinguish a confirmed closure from an unavailable schedule so the assistant can respond accurately during outages.
+
+> [!WARNING]
+> A network failure is missing evidence. Converting it into an empty schedule can send users away from an open branch.
+
 ## Worked example
 
 A glossary tool accepts a short term and returns at most three public definitions. It has no general filesystem or network capability.

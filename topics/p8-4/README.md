@@ -6,6 +6,17 @@ Phase 8 · Week 27: LLM basics
 
 Structured generation constrains syntax. Validation still needs types, allowed ranges and authorization. A proposed tool call is data until the application approves it.
 
+### Validate a booking request
+
+A proposed tool call asks to reserve four seats on Friday. Strict JSON still leaves important questions unanswered.
+
+1. Check that quantity is an integer between one and six and the date includes a year and timezone context.
+2. Resolve the requested event against current inventory under the signed-in customer's permissions.
+3. Show the exact price and date before confirmation. Attach an operation ID so a repeated submission can return the first receipt.
+
+> [!WARNING]
+> A valid schema cannot guarantee availability. Enforce the final capacity check within the reservation transaction.
+
 ## Worked example
 
 A calendar lookup can accept a date and a bounded result count. The server determines the authorized calendar independently of model text.
@@ -20,6 +31,9 @@ def validate(request):
     return n
 assert validate({"limit": 2}) == 2
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

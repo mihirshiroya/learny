@@ -6,6 +6,17 @@ Phase 8 · Week 29: agents and tuning
 
 An agent alternates observation, decision and bounded action. State stores task progress. Memory should retain only necessary information with clear expiry.
 
+### Plan a bounded investigation
+
+A shipment assistant needs an order record before it can look up a carrier event. Track these dependencies explicitly.
+
+1. Start with the user's order reference and a budget of three reads. Resolve the authorized record and store its shipment ID.
+2. Read the latest event. A missing timestamp means the arrival time is unknown, even if an older estimate exists.
+3. Use the remaining read only for a transient failure. Return the last verified status when the budget expires.
+
+> [!WARNING]
+> Remembering an estimate indefinitely makes it look current. Store observation time and expire volatile fields.
+
 ## Worked example
 
 A research assistant searches once, reads two results and then summarizes. A repeated identical action can trigger a stop condition.
@@ -19,6 +30,11 @@ for action in actions[:3]:
     seen.add(action)
     print(action)
 assert len(seen) == 2
+~~~
+
+~~~output
+search
+read
 ~~~
 
 ## Try it
