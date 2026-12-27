@@ -14,6 +14,10 @@ Store the Git commit and DVC data revision as run tags. Connect the registered m
 
 Rebuild from an older revision and compare schema, row counts and evaluation tolerance.
 
+## Check your reasoning
+
+Compare the retrieved data digest, code commit, preprocessing configuration and environment versions first. Use explicit numerical tolerances when nondeterministic operations prevent bit-identical predictions.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

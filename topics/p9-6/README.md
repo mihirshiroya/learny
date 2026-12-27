@@ -22,6 +22,10 @@ assert current - baseline > .1
 
 Log aggregate null rates and delayed accuracy by version. Define a threshold and investigation owner.
 
+## Check your reasoning
+
+A change in missingness may precede a measured accuracy drop because labels arrive later. Segment by client version and verify schema changes before retraining the model.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

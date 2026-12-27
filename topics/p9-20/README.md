@@ -14,6 +14,10 @@ For a vector index, justify its recall, memory and latency relative to exact sea
 
 Rehearse ten minutes each on data, modeling and operations. Answer one failure scenario per area with a recovery plan.
 
+## Check your reasoning
+
+For each choice name an alternative, provide one measured trade-off and state a threshold for switching. For small corpora exact search can win on simplicity while meeting the latency budget.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

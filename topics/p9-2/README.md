@@ -14,6 +14,10 @@ Copy the lockfile and install dependencies before copying application code. Rebu
 
 Run as a non-root user with a read-only model mount. Confirm configuration comes from runtime settings.
 
+## Check your reasoning
+
+A useful smoke test starts a clean container using only documented mounts and environment settings. Check that the runtime user can read the artifact without needing write access to it.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

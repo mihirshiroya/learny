@@ -22,6 +22,10 @@ assert not release_ok(.91, 301, True)
 
 Create one failing fixture per layer and write a response plan for each alert.
 
+## Check your reasoning
+
+The example gate blocks a p95 of 301 even with good recall. Test exact equality at each threshold and document whether equality is acceptable. Keep deterministic schema failures separate from metric alerts.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

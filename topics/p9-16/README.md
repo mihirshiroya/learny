@@ -14,6 +14,10 @@ A staging smoke test sends a known example and verifies schema and version befor
 
 Practice reverting the release and check that older clients can still parse responses.
 
+## Check your reasoning
+
+Verify rollback with an actual old client request. Restoring an image alone may fail if a newer schema migration removed a required field. Plan backward-compatible deployment order.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

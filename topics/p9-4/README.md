@@ -14,6 +14,10 @@ A workflow can run unit tests, build an image, test its health endpoint and requ
 
 Introduce a failing schema fixture and verify promotion is blocked while diagnostic results remain available.
 
+## Check your reasoning
+
+Fail the gate before any deployment step runs. Preserve the diagnostic report as a separate artifact and verify the previously deployed model version remains active.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

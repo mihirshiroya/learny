@@ -14,6 +14,10 @@ A new replica may answer a process health check before weights load. Send traffi
 
 Estimate cold-start time, set a spending limit and document a rollback to the previous image.
 
+## Check your reasoning
+
+Define startup, readiness and liveness separately. Slow weight loading should delay traffic without causing endless restarts. Size replicas from measured startup time, request rate and headroom.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

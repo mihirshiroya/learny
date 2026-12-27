@@ -14,6 +14,10 @@ With three replicas, a failed readiness check should remove one endpoint from tr
 
 Sketch a rolling update and explain how requests, resource limits and readiness affect availability.
 
+## Check your reasoning
+
+Readiness controls traffic eligibility. Liveness can restart unhealthy containers and a Deployment manages replicas. Reserve enough capacity for overlapping versions during the rollout.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

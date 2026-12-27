@@ -14,6 +14,10 @@ A recommendation system may precompute candidates nightly and rank them at reque
 
 Draw the data path and specify freshness, failure mode and owner for each dependency.
 
+## Check your reasoning
+
+Separate the low-latency serving path from asynchronous feature computation. A fallback should be fast, measurable and independent of the failed dependency. Test it under a simulated outage.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

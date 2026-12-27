@@ -14,6 +14,10 @@ Record a short demonstration from a clean start through one success and one fail
 
 Ask a reviewer to reproduce the demo using only the README and record every undocumented dependency.
 
+## Check your reasoning
+
+A good demo shows a user decision, its supporting evidence and a visible fallback. The diagram should name each data store, network boundary and service owner. Check links and setup from an empty directory.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

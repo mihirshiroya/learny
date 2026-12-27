@@ -25,6 +25,10 @@ db.close()
 
 Simulate failure between extraction and publication and rerun the same date twice.
 
+## Check your reasoning
+
+A rerun must produce the same logical partition once. A unique key and transactional replacement help for a single database. Cross-system writes may also require explicit reconciliation.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

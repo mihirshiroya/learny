@@ -29,6 +29,10 @@ assert predict(Input(hours=3)).get("score") == 6
 
 Test a valid request, missing field and unsupported category with TestClient and verify status codes.
 
+## Check your reasoning
+
+A valid request returns the numeric score and model version. Invalid bodies normally return HTTP 422 under FastAPI validation. Calling the Python function directly does not test HTTP routing or serialization.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

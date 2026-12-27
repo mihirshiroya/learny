@@ -14,6 +14,10 @@ A result like “reduced p95 from 420 to 260 ms on 5000 fixed queries with uncha
 
 Prepare a two-minute walkthrough and a deeper answer about a rejected alternative. Use only measured results.
 
+## Check your reasoning
+
+A credible answer includes the machine, workload, warm-up, baseline and quality guardrail. If asked to repeat the benchmark, you should be able to identify the script and data version.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

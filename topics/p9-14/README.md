@@ -14,6 +14,10 @@ A support assistant should reduce median lookup time while keeping unsupported a
 
 Specify the baseline collection method and a condition under which you would cancel deployment.
 
+## Check your reasoning
+
+A complete criterion names a measurement window, minimum sample size and acceptable trade-off. Include a stop condition such as excessive unsupported answers even if median time improves.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

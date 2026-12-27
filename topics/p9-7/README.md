@@ -20,6 +20,10 @@ print(np.percentile(latency_ms, [50, 95]))
 
 Load test two batch sizes and compare p95 latency and cost per thousand successful predictions.
 
+## Check your reasoning
+
+Twenty requests per second times a quarter second gives five requests in the system on average. This is not a p95 concurrency bound. Include queueing time and failed attempts in load measurements.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

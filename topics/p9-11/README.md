@@ -21,6 +21,10 @@ print(gap)  # One small bin cannot establish overall calibration
 
 Plot a reliability diagram and report coverage and error among accepted cases at two thresholds.
 
+## Check your reasoning
+
+A bin with mean prediction 0.8 and observed positive fraction 0.8 has zero empirical gap. This says little about other bins or groups. Report sample sizes and risk among accepted cases.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)

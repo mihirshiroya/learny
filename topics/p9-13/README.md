@@ -14,6 +14,10 @@ Two papers reporting accuracy on different splits cannot be ranked from their he
 
 Summarize each paper in five sentences and propose a small reproduction of one central claim.
 
+## Check your reasoning
+
+Look for a controlled ablation that changes one factor and holds evaluation constant. Distinguish a result reported by the authors from one you independently reproduced.
+
 ## Further reading
 
 [Made With ML](https://madewithml.com/) · [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/)
