@@ -46,3 +46,19 @@ test("Static links resolve under the Pages base and JavaScript stays under budge
     assert.ok(size < 100000, file);
   }
 });
+
+test("All topic guides render with their examples and exercises", () => {
+  let count = 0;
+  for (const p of phases) {
+    const html = readFileSync("dist/phase/" + p.id + "/index.html", "utf8");
+    const steps = p.modules.flatMap((m) => m.steps);
+    assert.equal(html.split("WORKED EXAMPLE").length - 1, steps.length);
+    assert.equal(html.split("TRY IT").length - 1, steps.length);
+    count += html.split("data-copy").length - 1;
+    for (const { id, text } of steps) {
+      const guide = readFileSync("topics/" + id + "/README.md", "utf8");
+      assert.ok(guide.startsWith("# " + text + "\n"), id);
+    }
+  }
+  assert.ok(count >= 95);
+});

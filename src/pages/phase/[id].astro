@@ -11,12 +11,19 @@ const { p, i } = Astro.props;
 
 <Base title={p.title} description={p.goal}>
   <article>
+    <a href={base + "/roadmap/"}>← All phases</a>
+    <br />
+    <br />
     <b>
       PHASE 0{i} · WEEK{i ? "S" : ""} {p.weeks}
     </b>
     <h1>{p.title}</h1>
     <p>{p.goal}</p>
     <Bar list={[p]} />
+    <p class="hint">
+      Open a topic for the lesson and exercise. Tick its box once you can solve
+      the exercise independently.
+    </p>
     <p class="reminder">
       Phase complete! <a href={base + "/progress/"}>Export your backup →</a>
     </p>

@@ -1,14 +1,43 @@
 ---
+import { lesson } from "../data/lessons";
 const { module: m } = Astro.props;
 ---
 
-<section>
+<section class="chapter">
   <h2>{m.title}</h2>
-  {m.steps.map((s) => (
-    <label>
-      <input type="checkbox" id={s.id} data-step />
-      {s.text}
-      <small>✓ Done</small>
-    </label>
-  ))}
+  {m.steps.map((s) => {
+    const note = lesson(s.id);
+    return (
+      <div class="lesson">
+        <input
+          type="checkbox"
+          id={s.id}
+          data-step
+          aria-label={"Complete " + s.text}
+        />
+        <details>
+          <summary>
+            {s.text} <small>✓ Done</small>
+            {note.code && <em>Python</em>}
+          </summary>
+          <div class="reading">
+            <p>{note.concept}</p>
+            <b>WORKED EXAMPLE</b>
+            <p>{note.example}</p>
+            {note.code && (
+              <div class="code">
+                <button data-copy>Copy code</button>
+                <pre><code>{note.code}</code></pre>
+              </div>
+            )}
+            <div class="exercise">
+              <b>TRY IT</b>
+              <p>{note.task}</p>
+            </div>
+            <label for={s.id}>Toggle completion</label>
+          </div>
+        </details>
+      </div>
+    );
+  })}
 </section>

@@ -425,3 +425,122 @@ footer {
     font-size: 12px;
   }
 }
+@media (min-width: 761px) {
+  .summit {
+    mask-image: linear-gradient(90deg, transparent, #000 36%);
+  }
+}
+.hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+.lesson {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+}
+.lesson input {
+  margin: 14px 10px 0 2px;
+  cursor: pointer;
+}
+.lesson summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 550;
+  flex-wrap: wrap;
+}
+.lesson summary:after {
+  content: "+";
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 20px;
+}
+.lesson details[open] summary:after {
+  content: "−";
+}
+.lesson summary::-webkit-details-marker {
+  display: none;
+}
+.lesson small {
+  color: var(--green);
+}
+.lesson input:not(:checked) + details small {
+  display: none;
+}
+.lesson em {
+  background: var(--soft);
+  font: 600 12px monospace;
+  color: var(--accent);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.lesson details[open] summary {
+  background: var(--soft);
+}
+.reading {
+  padding: 0 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.reading b {
+  color: var(--accent);
+}
+.exercise {
+  padding: 16px;
+  border-left: 3px solid #d69a36;
+  background: light-dark(#fff8e7, #312a1e);
+  border-radius: 0 12px 12px 0;
+}
+.exercise p {
+  margin: 6px 0 0;
+}
+.reading label {
+  color: var(--accent);
+  font-size: 14px;
+  border: none;
+  width: fit-content;
+}
+.code {
+  background: #102a27;
+  border-radius: 14px;
+  color: #d1f9da;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+}
+.code button {
+  display: block;
+  margin-left: auto;
+  font-size: 12px;
+  padding: 6px 12px;
+  background: #28433e;
+  color: white;
+  border: 0;
+}
+pre {
+  white-space: pre;
+  overflow: auto;
+  font:
+    14px/1.7 ui-monospace,
+    monospace;
+  tab-size: 4;
+}
+@media (max-width: 540px) {
+  .reading {
+    padding: 0;
+  }
+  .lesson input {
+    margin-right: 4px;
+  }
+  .lesson summary {
+    padding: 10px 5px;
+  }
+  .lesson details[open] summary {
+    padding: 10px;
+  }
+  .reading {
+    margin-left: -26px;
+  }
+}

@@ -186,3 +186,29 @@ selectors.forEach(
     }),
 );
 render();
+// Deep links from search, the phase rail and Continue open the corresponding guide.
+function revealLesson() {
+  const box = document.getElementById(location.hash.slice(1));
+  if (!box?.matches("[data-step]")) return;
+  box.nextElementSibling.open = true;
+  box.scrollIntoView({ block: "start" });
+}
+window.addEventListener("hashchange", revealLesson);
+revealLesson();
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.onclick = async () => {
+    const code = button.nextElementSibling.querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "Copied ✓";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Selected · copy manually";
+    }
+    setTimeout(() => (button.textContent = "Copy code"), 2500);
+  };
+});
