@@ -1,4 +1,5 @@
 ---
+import { phases, ids } from "../data/course";
 import "../styles/global.css";
 const { title, description = title + " • AI/ML Zero to Master" } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -12,7 +13,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <title>{title} | Learny</title>
     <meta name="description" content={description} />
   </head>
-  <body>
+  <body data-course={ids(phases)}>
+    <aside role="alert"></aside>
+    <script>
+      import "../scripts/progress.js";
+    </script>
     <header>
       <a class="brand" href={base + "/"}>
         Learny
