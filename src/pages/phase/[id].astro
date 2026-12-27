@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Checklist from "../../components/Checklist.astro";
 import Bar from "../../components/ProgressBar.astro";
-import { phases, path } from "../../data/course";
+import { phases, path, base } from "../../data/course";
 export function getStaticPaths() {
   return phases.map((p, i) => ({ params: { id: p.id }, props: { p, i } }));
 }
@@ -17,6 +17,9 @@ const { p, i } = Astro.props;
     <h1>{p.title}</h1>
     <p>{p.goal}</p>
     <Bar list={[p]} />
+    <p class="reminder">
+      Phase complete! <a href={base + "/progress/"}>Export your backup →</a>
+    </p>
     {p.modules.map((m) => (
       <Checklist module={m} />
     ))}

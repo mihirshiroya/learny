@@ -313,3 +313,6 @@ footer {
     font-size: clamp(11px, 3.3vw, 16px);
   }
 }
+[data-ids]:not([data-status="done"]) + .reminder {
+  display: none;
+}

@@ -1,0 +1,48 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import data from "../src/data/roadmap.json" with { type: "json" };
+const { phases } = data;
+
+test("Every curriculum step appears once on its phase page", () => {
+  assert.equal(phases.length, 10);
+  const seen = new Set();
+  for (const phase of phases) {
+    const html = readFileSync("dist/phase/" + phase.id + "/index.html", "utf8");
+    for (const { steps } of phase.modules) {
+      assert.ok(steps.length);
+      for (const { id } of steps) {
+        assert.ok(id.startsWith("p" + phase.id + "-"));
+        assert.ok(!seen.has(id));
+        seen.add(id);
+        assert.equal(html.split('id="' + id + '"').length, 2, id);
+      }
+    }
+    for (const { url } of phase.resources)
+      assert.equal(new URL(url).protocol, "https:");
+  }
+  assert.equal(seen.size, 193);
+});
+test("Static links resolve under the Pages base and JavaScript stays under budget", () => {
+  for (const file of readdirSync("dist", { recursive: true }).filter((f) =>
+    f.endsWith(".html"),
+  )) {
+    const html = readFileSync("dist/" + file, "utf8");
+    let size = 0;
+    for (const [, body] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))
+      size += Buffer.byteLength(body);
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+      assert.ok(url.startsWith("/learny/"), url);
+      const [path, id] = url.slice(7).split("#");
+      const target = "dist" + path + (path.endsWith("/") ? "index.html" : "");
+      assert.ok(existsSync(target), target);
+      if (id)
+        assert.ok(
+          readFileSync(target, "utf8").includes('id="' + id + '"'),
+          url,
+        );
+      if (target.endsWith(".js")) size += readFileSync(target).length;
+    }
+    assert.ok(size < 100000, file);
+  }
+});
