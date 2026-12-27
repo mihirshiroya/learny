@@ -112,3 +112,42 @@ dialog?.addEventListener("close", () => {
   }
   dialog.returnValue = "";
 });
+const search = document.querySelector("input[type=search]"),
+  filter = document.querySelector("#filter");
+function applyFilters() {
+  if (!search) return;
+  const q = search.value.trim().toLowerCase(),
+    status = filter.value.toLowerCase();
+  let any = false;
+  document.querySelectorAll("[data-phase]").forEach((section) => {
+    section.querySelectorAll("details").forEach((group) => {
+      group
+        .querySelectorAll("p")
+        .forEach(
+          (item) => (item.hidden = !item.textContent.toLowerCase().includes(q)),
+        );
+      group.hidden = !group.querySelector("p:not([hidden])");
+      if (q) group.open = true;
+    });
+    section.hidden =
+      (status !== "all" &&
+        section.querySelector("[data-status]").dataset.status !== status) ||
+      !section.querySelector("details:not([hidden])");
+    any ||= !section.hidden;
+  });
+  document.querySelector("#empty").hidden = any;
+}
+filter?.addEventListener("change", applyFilters);
+search?.addEventListener("input", applyFilters);
+document.addEventListener("progresschange", ({ detail }) => {
+  const link = document.querySelector("[data-continue]");
+  if (link) {
+    const id = course.find((id) => !detail[id]);
+    link.href =
+      link.dataset.continue +
+      (id ? "/phase/" + id.split("-")[0].slice(1) + "/#" + id : "/progress/");
+    link.textContent = id ? "Continue learning →" : "Review progress →";
+  }
+  applyFilters();
+});
+render();

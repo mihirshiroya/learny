@@ -1,0 +1,28 @@
+---
+import { phases, path } from "../data/course";
+import Bar from "./ProgressBar.astro";
+---
+
+<div class="map">
+  {phases.map((p) => (
+    <div class="row">
+      <div class="branches">
+        {p.modules.slice(0, -2).map((m, i) => (
+          <a href={path(p) + "#" + m.steps[0].id}>{m.title}</a>
+        ))}
+      </div>
+      <a class="node" href={path(p)}>
+        <b>
+          PHASE 0{p.id}　·　WEEK{p.id === "0" ? "" : "S"} {p.weeks}
+        </b>
+        <h3>{p.title}</h3>
+        <Bar list={[p]} />
+      </a>
+      <div class="branches">
+        {p.modules.slice(-2).map((m) => (
+          <a href={path(p) + "#" + m.steps[0].id}>{m.title}</a>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>

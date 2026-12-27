@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Bar from "../components/ProgressBar.astro";
+import { phases, path } from "../data/course";
+---
+
+<Base title="Roadmap">
+  <article>
+    <h1>Roadmap</h1>
+    <select aria-label="Phase status" id="filter">
+      <option>All</option>
+      <option>Pending</option>
+      <option>Done</option>
+    </select>
+    <input
+      type="search"
+      placeholder="Search topics"
+      aria-label="Search topics"
+    />
+    <p id="empty" hidden>
+      No matching phases or steps.
+    </p>
+    {phases.map((p) => (
+      <section data-phase>
+        <a href={path(p)}>
+          {p.id} · {p.title}
+        </a>
+        <Bar list={[p]} />
+        {p.modules.map((m) => (
+          <details>
+            <summary>{m.title}</summary>
+            {m.steps.map((s) => (
+              <p>
+                <a href={path(p) + "#" + s.id}>{s.text}</a>
+              </p>
+            ))}
+          </details>
+        ))}
+      </section>
+    ))}
+  </article>
+</Base>

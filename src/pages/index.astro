@@ -1,7 +1,71 @@
 ---
 import Base from "../layouts/Base.astro";
+import Map from "../components/RoadmapMap.astro";
+import Bar from "../components/ProgressBar.astro";
+import { phases, base } from "../data/course";
+const surface = (x, y) => [
+  260 + 175 * (x - y),
+  175 +
+    80 * (x + y) -
+    160 * Math.exp(-4 * (x * x + y * y)) +
+    28 * Math.sin(4 * x + 2 * y),
+];
+const grid = Array.from({ length: 35 }, (_, i) => i / 17 - 1);
 ---
 
-<Base title="Home">
-  <h1>AI/ML Zero to Master</h1>
+<Base
+  title="AI/ML Zero to Master"
+  description="Learn Python, machine learning and AI through ten portfolio projects in 32 weeks."
+>
+  <div class="hero">
+    <svg
+      viewBox="0 -40 520 400"
+      aria-hidden="true"
+      fill="none"
+      stroke="#aea8ff"
+    >
+      {grid.flatMap((t) =>
+        [false, true].map((reverse) => (
+          <polyline
+            points={grid
+              .map((v) => (reverse ? surface(t, v) : surface(v, t)).join(","))
+              .join(" ")}
+          />
+        )),
+      )}
+      {[
+        [-0.35, 0.35],
+        [0.65, 0.2],
+        [0.18, -0.7],
+        [0, 0],
+      ].map(([x, y]) => (
+        <circle
+          cx={surface(x, y)[0]}
+          cy={surface(x, y)[1]}
+          r="7"
+          fill="#fde68a"
+        />
+      ))}
+    </svg>
+    <div>
+      <b>32 WEEKS　/　10 PROJECTS</b>
+      <h1>
+        AI/ML
+        <br />
+        <span>Zero to Master</span>
+      </h1>
+      <p>
+        Start with Python. Train your first model. Ship a working AI product.
+      </p>
+      <a class="cta" data-continue={base} href={base + "/phase/0/"}>
+        Continue learning →
+      </a>
+    </div>
+  </div>
+  <section>
+    <b>OVERALL PROGRESS</b>
+    <Bar list={phases} />
+  </section>
+  <h2>Your learning path</h2>
+  <Map />
 </Base>
