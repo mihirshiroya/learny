@@ -1,0 +1,21 @@
+# I can spot data leakage in a pipeline
+
+Phase 5 · Exit test
+
+## Concept
+
+Leakage often enters through feature construction, repeated entities or target-derived aggregates. Trace each column to its source event and fit time.
+
+## Worked example
+
+A lifetime spend total computed after cancellation includes future behavior. Recompute it strictly before each prediction timestamp.
+
+## Try it
+
+Remove suspicious fields and compare with a time-respecting baseline. Explain any large drop.
+
+## Further reading
+
+[Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)
+
+[All topics](../../README.md) · [Previous — I can choose a metric from the business cost of errors](../p5-26/README.md) · [Next — Perceptron and multilayer perceptron](../p6-1/README.md)

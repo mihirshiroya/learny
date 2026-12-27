@@ -1,0 +1,30 @@
+# async / await basics
+
+Phase 1 · Week 5: engineering
+
+## Concept
+
+A coroutine yields control at await. Concurrent waits can overlap, while CPU-heavy Python code can still block the event loop.
+
+## Worked example
+
+Two independent one-second sleeps in asyncio.gather take about one second. Awaiting each sequentially takes about two.
+
+~~~python
+import asyncio
+async def main():
+    tasks = [asyncio.sleep(0.01, result=i) for i in range(3)]
+    assert await asyncio.gather(*tasks) == [0, 1, 2]
+
+asyncio.run(main())
+~~~
+
+## Try it
+
+Time both cases with perf_counter. Limit simultaneous requests with a semaphore.
+
+## Further reading
+
+[CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)
+
+[All topics](../../README.md) · [Previous — HTTP and calling APIs](../p1-14/README.md) · [Next — Code style with ruff](../p1-16/README.md)

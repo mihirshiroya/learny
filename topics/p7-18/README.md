@@ -1,0 +1,21 @@
+# Mini-task: train an agent on a Gymnasium environment
+
+Phase 7 · Project: Mini-GPT from scratch
+
+## Concept
+
+Gymnasium separates resetting from stepping. An episode ends on termination or truncation but bootstrapping rules differ because a time cap can interrupt a valid state.
+
+## Worked example
+
+In FrozenLake compare random actions with a tabular policy. Separate training exploration from greedy evaluation on fresh seeds.
+
+## Try it
+
+Report mean success and the number of episodes. Compare slippery and deterministic transitions.
+
+## Further reading
+
+[Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)
+
+[All topics](../../README.md) · [Previous — Generate text and compare sampling settings](../p7-17/README.md) · [Next — I can draw a Transformer block and explain each part](../p7-19/README.md)

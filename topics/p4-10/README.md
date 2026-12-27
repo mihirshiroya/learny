@@ -1,0 +1,21 @@
+# Exploratory data analysis
+
+Phase 4 · Week 15: cleaning and EDA
+
+## Concept
+
+Exploration builds a model of the dataset before fitting a predictor. Confirm row grain, ranges, unique keys, sampling periods and relevant groups.
+
+## Worked example
+
+A sudden doubling of daily orders might reflect a tracking migration. Compare distinct order IDs with raw row count.
+
+## Try it
+
+Write one hypothesis and find a second variable that could explain the same pattern.
+
+## Further reading
+
+[Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)
+
+[All topics](../../README.md) · [Previous — Matplotlib and Seaborn](../p4-9/README.md) · [Next — Data leakage and bias awareness](../p4-11/README.md)

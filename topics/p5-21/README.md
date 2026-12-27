@@ -1,0 +1,35 @@
+# Implement linear and logistic regression from scratch first
+
+Phase 5 · Project: Customer churn prediction system
+
+## Concept
+
+Linear and logistic models share a weighted score. Squared error uses a linear prediction. Binary log loss with sigmoid gives a gradient proportional to probability minus label.
+
+## Worked example
+
+At x=2, w=0 and y=1, logistic probability is 0.5 and the weight gradient is −1. A rate of 0.1 increases w to 0.1.
+
+~~~python
+import numpy as np
+x = np.array([-2., -1., 1., 2.])
+y = np.array([0., 0., 1., 1.])
+for logistic in [False, True]:
+    w = 0.
+    for _ in range(100):
+        z = x*w
+        pred = 1/(1+np.exp(-z)) if logistic else z
+        # Binary log loss or half squared error, no intercept
+        w -= .1 * (x*(pred-y)).mean()
+    print(logistic, w)
+~~~
+
+## Try it
+
+Write both gradients and compare with finite differences on a tiny array.
+
+## Further reading
+
+[Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)
+
+[All topics](../../README.md) · [Previous — Time series forecasting](../p5-20/README.md) · [Next — Build a full scikit-learn pipeline](../p5-22/README.md)

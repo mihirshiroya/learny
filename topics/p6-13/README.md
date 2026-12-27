@@ -1,0 +1,21 @@
+# Autoencoders
+
+Phase 6 · Week 23: sequences
+
+## Concept
+
+An encoder compresses input into a latent code. A decoder reconstructs it. A bottleneck or corruption task discourages copying every detail.
+
+## Worked example
+
+Train on noisy images with clean targets to encourage denoising. Low reconstruction loss alone does not prove useful class separation.
+
+## Try it
+
+Visualize failures by class and compare against an identity baseline.
+
+## Further reading
+
+[Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)
+
+[All topics](../../README.md) · [Previous — Embeddings](../p6-12/README.md) · [Next — Experiment tracking](../p6-14/README.md)

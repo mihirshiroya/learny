@@ -1,0 +1,30 @@
+# Greedy and dynamic programming
+
+Phase 2 · Week 8: graphs and strategy
+
+## Concept
+
+Greedy algorithms commit to a local choice and need a proof that it preserves an optimum. Dynamic programming caches answers to repeated subproblems.
+
+## Worked example
+
+For coins 1,3,4 and target 6, greedy uses 4+1+1. The optimum is 3+3. Minimize one plus the best remainder.
+
+~~~python
+coins = [1, 3, 4]
+dp = [0]
+for n in range(1, 7):
+    dp.append(1 + min(dp[n-c] for c in coins if c <= n))
+assert dp[6] == 2
+print(dp)
+~~~
+
+## Try it
+
+Fill a table from 0 to 6 and recover the selected coins.
+
+## Further reading
+
+[NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)
+
+[All topics](../../README.md) · [Previous — Recursion and backtracking](../p2-11/README.md) · [Next — Discrete maths: sets, logic, counting](../p2-13/README.md)

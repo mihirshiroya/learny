@@ -1,0 +1,35 @@
+# Subqueries, CTEs, window functions
+
+Phase 4 · Week 14: SQL and collection
+
+## Concept
+
+A CTE names an intermediate result. Window functions use neighboring rows without collapsing the original rows like grouped aggregation.
+
+## Worked example
+
+ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts DESC, id DESC) ranks the latest event first with deterministic tie breaking.
+
+~~~python
+import sqlite3
+db = sqlite3.connect(":memory:")
+print(db.execute("""
+WITH events(uid, ts) AS (VALUES (1,2),(1,5),(2,4)),
+ranked AS (
+ SELECT *, ROW_NUMBER() OVER(PARTITION BY uid ORDER BY ts DESC) AS rn
+ FROM events
+)
+SELECT uid, ts FROM ranked WHERE rn=1
+""").fetchall())
+db.close()
+~~~
+
+## Try it
+
+Filter rank one in an outer query and compare with a maximum timestamp join when timestamps tie.
+
+## Further reading
+
+[Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)
+
+[All topics](../../README.md) · [Previous — SELECT, WHERE, GROUP BY, JOIN](../p4-4/README.md) · [Next — Data from APIs and basic web scraping (follow site terms)](../p4-6/README.md)

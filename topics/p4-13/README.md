@@ -1,0 +1,21 @@
+# Clean it with a repeatable script
+
+Phase 4 · Project: City data analysis report
+
+## Concept
+
+A cleaning pipeline should preserve raw inputs and deterministically produce a versioned output. Validate types, nullability and keys after each stage.
+
+## Worked example
+
+Parse timestamps into a consistent timezone before grouping. Quarantine invalid timestamps with reasons instead of silently dropping them.
+
+## Try it
+
+Run twice from the same snapshot and compare sorted output and rejection counts.
+
+## Further reading
+
+[Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)
+
+[All topics](../../README.md) · [Previous — Pick a public dataset with 100k+ rows](../p4-12/README.md) · [Next — Answer 8 questions using SQL and Pandas](../p4-14/README.md)

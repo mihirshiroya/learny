@@ -1,0 +1,21 @@
+# At least 15 tests and a clear README
+
+Phase 1 · Project: Expense tracker CLI
+
+## Concept
+
+A useful suite covers input boundaries, transformations, persistence and user-visible errors. Test names should specify expected behavior.
+
+## Worked example
+
+Plan five validation cases, four mutations, three file round trips and three report cases. Include exact CLI examples in the README.
+
+## Try it
+
+Run all fifteen in a new directory and record a reproducible command.
+
+## Further reading
+
+[CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)
+
+[All topics](../../README.md) · [Previous — Monthly summary report](../p1-19/README.md) · [Next — I can build a small program from a written spec in one day](../p1-21/README.md)

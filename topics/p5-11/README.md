@@ -1,0 +1,27 @@
+# ROC-AUC, PR-AUC, log loss; MAE, MSE, RMSE, R-squared
+
+Phase 5 · Week 18: evaluation and features
+
+## Concept
+
+ROC-AUC evaluates ranking across classes. Precision-recall area emphasizes retrieved positives. Log loss evaluates assigned probabilities. MAE uses absolute errors and MSE squares them. RMSE restores units. R² compares against a mean baseline.
+
+## Worked example
+
+Errors 0 and 4 give MAE 2, MSE 8 and RMSE about 2.83. Negative test R² means the test-mean reference has lower squared error.
+
+~~~python
+import numpy as np
+errors = np.array([0., 4.])
+print(abs(errors).mean(), (errors**2).mean(), np.sqrt((errors**2).mean()))
+~~~
+
+## Try it
+
+Rescale predictions without changing their order. Compare ranking metrics and log loss.
+
+## Further reading
+
+[Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)
+
+[All topics](../../README.md) · [Previous — Confusion matrix, precision, recall, F1](../p5-10/README.md) · [Next — K-fold, leave-one-out, time-based validation](../p5-12/README.md)

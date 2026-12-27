@@ -1,0 +1,28 @@
+# Arrays, strings, hashing
+
+Phase 2 · Week 6: linear structures
+
+## Concept
+
+Array indexing uses offsets. Hash tables map keys to buckets and resolve collisions by checking equality. Expected lookup is constant with well-distributed hashes.
+
+## Worked example
+
+Counting characters in banana takes one scan and three distinct keys. Repeatedly scanning the string for each position wastes work.
+
+~~~python
+from collections import Counter
+word = "banana"
+counts = Counter(word)
+print(next((ch for ch in word if counts[ch] == 1), None))
+~~~
+
+## Try it
+
+Implement a first-unique-character search with two passes and count its auxiliary space.
+
+## Further reading
+
+[NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)
+
+[All topics](../../README.md) · [Previous — Big-O time and space](../p2-1/README.md) · [Next — Two pointers, sliding window](../p2-3/README.md)
