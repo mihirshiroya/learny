@@ -1,0 +1,881 @@
+{
+  "phases": [
+    {
+      "id": "0",
+      "title": "Setup and developer tools",
+      "weeks": "1",
+      "goal": "Get a working machine and publish your first repository.",
+      "modules": [
+        {
+          "title": "Tools",
+          "steps": [
+            {
+              "id": "p0-1",
+              "text": "Install Python, VS Code and uv (or venv + pip)"
+            },
+            {
+              "id": "p0-2",
+              "text": "Terminal basics: files, folders, pipes, environment variables"
+            },
+            {
+              "id": "p0-3",
+              "text": "Git: init, commit, branch, merge, pull request"
+            },
+            {
+              "id": "p0-4",
+              "text": "GitHub account, README writing in Markdown"
+            },
+            {
+              "id": "p0-5",
+              "text": "Jupyter and Google Colab (free GPU access, subject to limits)"
+            }
+          ]
+        },
+        {
+          "title": "Project: Portfolio repository",
+          "steps": [
+            {
+              "id": "p0-6",
+              "text": "Create a profile README with your 8-month plan"
+            },
+            {
+              "id": "p0-7",
+              "text": "Create one repository per phase (or one with phase folders)"
+            },
+            { "id": "p0-8", "text": "Start a weekly learning log" }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p0-9",
+              "text": "I can clone, branch, commit and open a pull request without a guide"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Pro Git book",
+          "url": "https://git-scm.com/book",
+          "type": "Book"
+        },
+        {
+          "title": "MIT Missing Semester",
+          "url": "https://missing.csail.mit.edu/",
+          "type": "Course"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Python programming",
+      "weeks": "2-5",
+      "goal": "Write clean, tested Python programs.",
+      "modules": [
+        {
+          "title": "Week 2: basics",
+          "steps": [
+            { "id": "p1-1", "text": "Variables, data types, operators" },
+            { "id": "p1-2", "text": "Conditionals and loops" },
+            {
+              "id": "p1-3",
+              "text": "Strings, lists, tuples, sets, dictionaries"
+            }
+          ]
+        },
+        {
+          "title": "Week 3: structure",
+          "steps": [
+            { "id": "p1-4", "text": "Functions, scope, lambda, recursion" },
+            { "id": "p1-5", "text": "Modules and packages" },
+            { "id": "p1-6", "text": "Exceptions and debugging" },
+            { "id": "p1-7", "text": "File handling: text, CSV, JSON" }
+          ]
+        },
+        {
+          "title": "Week 4: deeper Python",
+          "steps": [
+            { "id": "p1-8", "text": "OOP: classes, inheritance, dataclasses" },
+            { "id": "p1-9", "text": "Comprehensions, iterators, generators" },
+            { "id": "p1-10", "text": "Decorators and context managers" },
+            { "id": "p1-11", "text": "Type hints" }
+          ]
+        },
+        {
+          "title": "Week 5: engineering",
+          "steps": [
+            { "id": "p1-12", "text": "pytest unit tests" },
+            { "id": "p1-13", "text": "Virtual environments and dependencies" },
+            { "id": "p1-14", "text": "HTTP and calling APIs" },
+            { "id": "p1-15", "text": "async / await basics" },
+            { "id": "p1-16", "text": "Code style with ruff" }
+          ]
+        },
+        {
+          "title": "Project: Expense tracker CLI",
+          "steps": [
+            { "id": "p1-17", "text": "Add, edit, delete and filter expenses" },
+            {
+              "id": "p1-18",
+              "text": "Save to CSV or JSON with input validation"
+            },
+            { "id": "p1-19", "text": "Monthly summary report" },
+            { "id": "p1-20", "text": "At least 15 tests and a clear README" }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p1-21",
+              "text": "I can build a small program from a written spec in one day"
+            },
+            {
+              "id": "p1-22",
+              "text": "I can explain list vs dictionary and when to use a class"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "CS50's Introduction to Programming with Python",
+          "url": "https://cs50.harvard.edu/python/",
+          "type": "Course"
+        },
+        {
+          "title": "Official Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/",
+          "type": "Guide"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Data structures and algorithms",
+      "weeks": "6-8",
+      "goal": "Think about efficiency and solve problems. Keep practising 3 problems a week afterwards.",
+      "modules": [
+        {
+          "title": "Week 6: linear structures",
+          "steps": [
+            { "id": "p2-1", "text": "Big-O time and space" },
+            { "id": "p2-2", "text": "Arrays, strings, hashing" },
+            { "id": "p2-3", "text": "Two pointers, sliding window" },
+            { "id": "p2-4", "text": "Stacks, queues, linked lists" }
+          ]
+        },
+        {
+          "title": "Week 7: search and trees",
+          "steps": [
+            { "id": "p2-5", "text": "Binary search" },
+            { "id": "p2-6", "text": "Sorting: merge, quick, counting" },
+            { "id": "p2-7", "text": "Trees, binary search trees, traversals" },
+            { "id": "p2-8", "text": "Heaps, priority queues, tries" }
+          ]
+        },
+        {
+          "title": "Week 8: graphs and strategy",
+          "steps": [
+            { "id": "p2-9", "text": "Graphs: BFS, DFS, topological sort" },
+            { "id": "p2-10", "text": "Dijkstra and A*" },
+            { "id": "p2-11", "text": "Recursion and backtracking" },
+            { "id": "p2-12", "text": "Greedy and dynamic programming" },
+            { "id": "p2-13", "text": "Discrete maths: sets, logic, counting" }
+          ]
+        },
+        {
+          "title": "Project: Route-finding visualizer",
+          "steps": [
+            { "id": "p2-14", "text": "Grid map with walls and weights" },
+            {
+              "id": "p2-15",
+              "text": "Implement BFS, DFS, Dijkstra and A* yourself"
+            },
+            {
+              "id": "p2-16",
+              "text": "Animate visited cells and the final path"
+            },
+            { "id": "p2-17", "text": "Compare run time and nodes visited" }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p2-18",
+              "text": "I solved 40 problems, including 10 of medium difficulty"
+            },
+            {
+              "id": "p2-19",
+              "text": "I can state the complexity of each algorithm I used"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "NeetCode roadmap",
+          "url": "https://neetcode.io/roadmap",
+          "type": "Roadmap"
+        },
+        {
+          "title": "VisuAlgo animations",
+          "url": "https://visualgo.net/en",
+          "type": "Tool"
+        },
+        {
+          "title": "roadmap.sh DSA",
+          "url": "https://roadmap.sh/datastructures-and-algorithms",
+          "type": "Roadmap"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Mathematics for machine learning",
+      "weeks": "9-12",
+      "goal": "Understand why models work. Code every idea in NumPy.",
+      "modules": [
+        {
+          "title": "Weeks 9-10: linear algebra",
+          "steps": [
+            { "id": "p3-1", "text": "Vectors, matrices, dot product, norms" },
+            {
+              "id": "p3-2",
+              "text": "Matrix multiplication and transformations"
+            },
+            { "id": "p3-3", "text": "Determinant, inverse, rank" },
+            { "id": "p3-4", "text": "Eigenvalues, eigenvectors, SVD" }
+          ]
+        },
+        {
+          "title": "Week 11: calculus and optimization",
+          "steps": [
+            { "id": "p3-5", "text": "Derivatives and partial derivatives" },
+            { "id": "p3-6", "text": "Chain rule" },
+            { "id": "p3-7", "text": "Gradient, Jacobian, Hessian" },
+            { "id": "p3-8", "text": "Gradient descent, SGD, convexity" }
+          ]
+        },
+        {
+          "title": "Week 12: probability and statistics",
+          "steps": [
+            {
+              "id": "p3-9",
+              "text": "Conditional probability and Bayes theorem"
+            },
+            { "id": "p3-10", "text": "Random variables and distributions" },
+            {
+              "id": "p3-11",
+              "text": "Mean, variance, covariance, correlation"
+            },
+            {
+              "id": "p3-12",
+              "text": "Sampling, confidence intervals, hypothesis tests"
+            },
+            {
+              "id": "p3-13",
+              "text": "Maximum likelihood; entropy and cross-entropy"
+            }
+          ]
+        },
+        {
+          "title": "Project: Math-from-scratch library",
+          "steps": [
+            {
+              "id": "p3-14",
+              "text": "Matrix operations with tests against NumPy"
+            },
+            { "id": "p3-15", "text": "PCA using eigen decomposition" },
+            {
+              "id": "p3-16",
+              "text": "Gradient descent with a loss-curve plot"
+            },
+            {
+              "id": "p3-17",
+              "text": "Simulation that shows the central limit theorem"
+            }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p3-18",
+              "text": "I can derive the gradient of mean squared error by hand"
+            },
+            {
+              "id": "p3-19",
+              "text": "I can explain eigenvectors and Bayes theorem in plain words"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Mathematics for Machine Learning (free book)",
+          "url": "https://mml-book.github.io/",
+          "type": "Book"
+        },
+        {
+          "title": "3Blue1Brown",
+          "url": "https://www.3blue1brown.com/",
+          "type": "Video"
+        },
+        {
+          "title": "Khan Academy",
+          "url": "https://www.khanacademy.org/math",
+          "type": "Course"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Data handling and visualization",
+      "weeks": "13-15",
+      "goal": "Turn messy data into reliable tables and clear findings.",
+      "modules": [
+        {
+          "title": "Week 13: libraries",
+          "steps": [
+            {
+              "id": "p4-1",
+              "text": "NumPy arrays, broadcasting, vectorization"
+            },
+            { "id": "p4-2", "text": "Pandas: select, group, merge, reshape" },
+            { "id": "p4-3", "text": "Data formats: CSV, JSON, Excel, Parquet" }
+          ]
+        },
+        {
+          "title": "Week 14: SQL and collection",
+          "steps": [
+            { "id": "p4-4", "text": "SELECT, WHERE, GROUP BY, JOIN" },
+            { "id": "p4-5", "text": "Subqueries, CTEs, window functions" },
+            {
+              "id": "p4-6",
+              "text": "Data from APIs and basic web scraping (follow site terms)"
+            },
+            { "id": "p4-7", "text": "SQL vs NoSQL basics" }
+          ]
+        },
+        {
+          "title": "Week 15: cleaning and EDA",
+          "steps": [
+            { "id": "p4-8", "text": "Missing values, duplicates, outliers" },
+            { "id": "p4-9", "text": "Matplotlib and Seaborn" },
+            { "id": "p4-10", "text": "Exploratory data analysis" },
+            { "id": "p4-11", "text": "Data leakage and bias awareness" }
+          ]
+        },
+        {
+          "title": "Project: City data analysis report",
+          "steps": [
+            { "id": "p4-12", "text": "Pick a public dataset with 100k+ rows" },
+            { "id": "p4-13", "text": "Clean it with a repeatable script" },
+            {
+              "id": "p4-14",
+              "text": "Answer 8 questions using SQL and Pandas"
+            },
+            {
+              "id": "p4-15",
+              "text": "Publish a notebook with charts and conclusions"
+            }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p4-16",
+              "text": "I can clean an unfamiliar dataset and defend each decision"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Kaggle Learn",
+          "url": "https://www.kaggle.com/learn",
+          "type": "Course"
+        },
+        {
+          "title": "Python Data Science Handbook",
+          "url": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+          "type": "Book"
+        },
+        { "title": "SQLBolt", "url": "https://sqlbolt.com/", "type": "Course" }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Classical machine learning",
+      "weeks": "16-19",
+      "goal": "Train, evaluate and explain models on tabular data.",
+      "modules": [
+        {
+          "title": "Week 16: foundations",
+          "steps": [
+            {
+              "id": "p5-1",
+              "text": "ML workflow, train / validation / test split"
+            },
+            { "id": "p5-2", "text": "Linear and polynomial regression" },
+            { "id": "p5-3", "text": "Logistic regression" },
+            { "id": "p5-4", "text": "Bias-variance, over/underfitting" },
+            { "id": "p5-5", "text": "Lasso, Ridge, ElasticNet" }
+          ]
+        },
+        {
+          "title": "Week 17: supervised algorithms",
+          "steps": [
+            { "id": "p5-6", "text": "KNN and Naive Bayes" },
+            { "id": "p5-7", "text": "Support vector machines" },
+            { "id": "p5-8", "text": "Decision trees and random forests" },
+            { "id": "p5-9", "text": "Gradient boosting and XGBoost" }
+          ]
+        },
+        {
+          "title": "Week 18: evaluation and features",
+          "steps": [
+            {
+              "id": "p5-10",
+              "text": "Confusion matrix, precision, recall, F1"
+            },
+            {
+              "id": "p5-11",
+              "text": "ROC-AUC, PR-AUC, log loss; MAE, MSE, RMSE, R-squared"
+            },
+            {
+              "id": "p5-12",
+              "text": "K-fold, leave-one-out, time-based validation"
+            },
+            { "id": "p5-13", "text": "Encoding, scaling, feature selection" },
+            {
+              "id": "p5-14",
+              "text": "scikit-learn pipelines and hyperparameter tuning"
+            },
+            { "id": "p5-15", "text": "Class imbalance, SHAP explainability" }
+          ]
+        },
+        {
+          "title": "Week 19: unsupervised and more",
+          "steps": [
+            {
+              "id": "p5-16",
+              "text": "K-means, hierarchical clustering, DBSCAN"
+            },
+            { "id": "p5-17", "text": "PCA, t-SNE, UMAP" },
+            { "id": "p5-18", "text": "Anomaly detection" },
+            { "id": "p5-19", "text": "Recommendation systems" },
+            { "id": "p5-20", "text": "Time series forecasting" }
+          ]
+        },
+        {
+          "title": "Project: Customer churn prediction system",
+          "steps": [
+            {
+              "id": "p5-21",
+              "text": "Implement linear and logistic regression from scratch first"
+            },
+            { "id": "p5-22", "text": "Build a full scikit-learn pipeline" },
+            {
+              "id": "p5-23",
+              "text": "Compare at least 4 models with cross-validation"
+            },
+            { "id": "p5-24", "text": "Explain predictions with SHAP" },
+            { "id": "p5-25", "text": "Save the model and demo it in Streamlit" }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p5-26",
+              "text": "I can choose a metric from the business cost of errors"
+            },
+            { "id": "p5-27", "text": "I can spot data leakage in a pipeline" }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Machine Learning Specialization (Andrew Ng)",
+          "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+          "type": "Course"
+        },
+        {
+          "title": "An Introduction to Statistical Learning",
+          "url": "https://www.statlearning.com/",
+          "type": "Book"
+        },
+        {
+          "title": "Google ML Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "type": "Course"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Deep learning",
+      "weeks": "20-23",
+      "goal": "Build and debug neural networks.",
+      "modules": [
+        {
+          "title": "Week 20: neural networks",
+          "steps": [
+            { "id": "p6-1", "text": "Perceptron and multilayer perceptron" },
+            { "id": "p6-2", "text": "Forward and backpropagation" },
+            { "id": "p6-3", "text": "Activations, softmax, loss functions" }
+          ]
+        },
+        {
+          "title": "Week 21: PyTorch and training",
+          "steps": [
+            {
+              "id": "p6-4",
+              "text": "Tensors, autograd, datasets, data loaders"
+            },
+            {
+              "id": "p6-5",
+              "text": "SGD, momentum, Adam, learning-rate schedules"
+            },
+            { "id": "p6-6", "text": "Vanishing gradients, initialization" },
+            { "id": "p6-7", "text": "Dropout, batch norm, early stopping" }
+          ]
+        },
+        {
+          "title": "Week 22: convolutional networks",
+          "steps": [
+            { "id": "p6-8", "text": "Convolution and pooling" },
+            { "id": "p6-9", "text": "ResNet and modern architectures" },
+            { "id": "p6-10", "text": "Data augmentation and transfer learning" }
+          ]
+        },
+        {
+          "title": "Week 23: sequences",
+          "steps": [
+            { "id": "p6-11", "text": "RNN, LSTM, GRU" },
+            { "id": "p6-12", "text": "Embeddings" },
+            { "id": "p6-13", "text": "Autoencoders" },
+            { "id": "p6-14", "text": "Experiment tracking" },
+            { "id": "p6-15", "text": "Awareness of TensorFlow / Keras" }
+          ]
+        },
+        {
+          "title": "Project: Plant disease image classifier",
+          "steps": [
+            {
+              "id": "p6-16",
+              "text": "Write a small neural network in NumPy first"
+            },
+            { "id": "p6-17", "text": "Train a CNN baseline in PyTorch" },
+            { "id": "p6-18", "text": "Improve it with transfer learning" },
+            { "id": "p6-19", "text": "Analyse errors with a confusion matrix" },
+            { "id": "p6-20", "text": "Publish a web demo" }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p6-21",
+              "text": "I can write a training loop from memory"
+            },
+            { "id": "p6-22", "text": "I can diagnose a loss curve" }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Neural Networks: Zero to Hero (Karpathy)",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "type": "Video"
+        },
+        {
+          "title": "Practical Deep Learning (fast.ai)",
+          "url": "https://course.fast.ai/",
+          "type": "Course"
+        },
+        {
+          "title": "Dive into Deep Learning",
+          "url": "https://d2l.ai/",
+          "type": "Book"
+        },
+        {
+          "title": "PyTorch tutorials",
+          "url": "https://pytorch.org/tutorials/",
+          "type": "Guide"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Vision, NLP, Transformers and generative AI",
+      "weeks": "24-26",
+      "goal": "Understand the architectures behind modern AI.",
+      "modules": [
+        {
+          "title": "Week 24: vision and NLP",
+          "steps": [
+            { "id": "p7-1", "text": "Object detection and segmentation" },
+            { "id": "p7-2", "text": "Text cleaning, stemming, lemmatization" },
+            { "id": "p7-3", "text": "Tokenization (word and subword)" },
+            {
+              "id": "p7-4",
+              "text": "TF-IDF, word embeddings, sentiment analysis"
+            }
+          ]
+        },
+        {
+          "title": "Week 25: Transformers",
+          "steps": [
+            { "id": "p7-5", "text": "Self-attention and multi-head attention" },
+            {
+              "id": "p7-6",
+              "text": "Positional encoding, encoder and decoder"
+            },
+            { "id": "p7-7", "text": "BERT vs GPT families" },
+            { "id": "p7-8", "text": "Hugging Face Transformers" },
+            { "id": "p7-9", "text": "Multimodal models" }
+          ]
+        },
+        {
+          "title": "Week 26: generative and RL",
+          "steps": [
+            { "id": "p7-10", "text": "VAEs, GANs, diffusion models" },
+            { "id": "p7-11", "text": "Markov decision processes" },
+            { "id": "p7-12", "text": "Q-learning and Deep Q-networks" },
+            { "id": "p7-13", "text": "Policy gradients and actor-critic" }
+          ]
+        },
+        {
+          "title": "Project: Mini-GPT from scratch",
+          "steps": [
+            { "id": "p7-14", "text": "Build a tokenizer" },
+            {
+              "id": "p7-15",
+              "text": "Implement attention and a Transformer block"
+            },
+            { "id": "p7-16", "text": "Train a small character or token model" },
+            {
+              "id": "p7-17",
+              "text": "Generate text and compare sampling settings"
+            },
+            {
+              "id": "p7-18",
+              "text": "Mini-task: train an agent on a Gymnasium environment"
+            }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p7-19",
+              "text": "I can draw a Transformer block and explain each part"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Hugging Face courses",
+          "url": "https://huggingface.co/learn",
+          "type": "Course"
+        },
+        {
+          "title": "Stanford CS224n",
+          "url": "https://web.stanford.edu/class/cs224n/",
+          "type": "Course"
+        },
+        {
+          "title": "Stanford CS231n",
+          "url": "https://cs231n.stanford.edu/",
+          "type": "Course"
+        },
+        {
+          "title": "OpenAI Spinning Up (RL theory)",
+          "url": "https://spinningup.openai.com/",
+          "type": "Guide"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "LLM engineering, RAG and agents",
+      "weeks": "27-29",
+      "goal": "Build reliable applications on large language models.",
+      "modules": [
+        {
+          "title": "Week 27: LLM basics",
+          "steps": [
+            { "id": "p8-1", "text": "Tokens, context windows, sampling, cost" },
+            { "id": "p8-2", "text": "Model APIs and open models" },
+            { "id": "p8-3", "text": "Prompt and context engineering" },
+            { "id": "p8-4", "text": "Structured output and tool calling" }
+          ]
+        },
+        {
+          "title": "Week 28: retrieval",
+          "steps": [
+            { "id": "p8-5", "text": "Embeddings and vector databases" },
+            { "id": "p8-6", "text": "Chunking and hybrid search" },
+            { "id": "p8-7", "text": "Reranking" },
+            {
+              "id": "p8-8",
+              "text": "RAG evaluation: retrieval and faithfulness"
+            }
+          ]
+        },
+        {
+          "title": "Week 29: agents and tuning",
+          "steps": [
+            { "id": "p8-9", "text": "Agent loop, memory, planning" },
+            { "id": "p8-10", "text": "Model Context Protocol (MCP)" },
+            { "id": "p8-11", "text": "Fine-tuning with LoRA / QLoRA" },
+            { "id": "p8-12", "text": "Quantization and local inference" },
+            {
+              "id": "p8-13",
+              "text": "Prompt injection, guardrails, privacy, ethics"
+            }
+          ]
+        },
+        {
+          "title": "Project: Document assistant with evaluation",
+          "steps": [
+            {
+              "id": "p8-14",
+              "text": "Ingest PDFs and answer with source citations"
+            },
+            { "id": "p8-15", "text": "Build a 50-question test set" },
+            { "id": "p8-16", "text": "Measure and improve retrieval quality" },
+            {
+              "id": "p8-17",
+              "text": "Add one agent tool with limits on what it may do"
+            },
+            { "id": "p8-18", "text": "Test against prompt injection" }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            {
+              "id": "p8-19",
+              "text": "I can say when to use prompting, RAG or fine-tuning"
+            },
+            {
+              "id": "p8-20",
+              "text": "I report quality with numbers, not impressions"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Maxime Labonne: LLM Course",
+          "url": "https://github.com/mlabonne/llm-course",
+          "type": "Roadmap"
+        },
+        {
+          "title": "roadmap.sh AI Engineer",
+          "url": "https://roadmap.sh/ai-engineer",
+          "type": "Roadmap"
+        },
+        {
+          "title": "Model Context Protocol docs",
+          "url": "https://modelcontextprotocol.io/",
+          "type": "Guide"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "MLOps, system design and capstone",
+      "weeks": "30-32",
+      "goal": "Ship a complete product and prepare for interviews.",
+      "modules": [
+        {
+          "title": "Week 30: serving",
+          "steps": [
+            { "id": "p9-1", "text": "FastAPI model service" },
+            { "id": "p9-2", "text": "Docker" },
+            { "id": "p9-3", "text": "Model and data versioning (MLflow, DVC)" },
+            { "id": "p9-4", "text": "CI/CD with GitHub Actions" }
+          ]
+        },
+        {
+          "title": "Week 31: operations",
+          "steps": [
+            { "id": "p9-5", "text": "Cloud deployment basics" },
+            { "id": "p9-6", "text": "Logging, monitoring, data drift" },
+            { "id": "p9-7", "text": "Cost, latency and scaling" },
+            { "id": "p9-8", "text": "Data pipelines and orchestration" },
+            { "id": "p9-9", "text": "Kubernetes concepts" }
+          ]
+        },
+        {
+          "title": "Week 32: career",
+          "steps": [
+            { "id": "p9-10", "text": "ML system design practice" },
+            {
+              "id": "p9-11",
+              "text": "Uncertainty estimation and responsible AI"
+            },
+            { "id": "p9-12", "text": "Resume, portfolio and mock interviews" },
+            { "id": "p9-13", "text": "Read and summarise 2 research papers" }
+          ]
+        },
+        {
+          "title": "Project: Capstone: end-to-end AI product (start planning in week 27)",
+          "steps": [
+            {
+              "id": "p9-14",
+              "text": "Write a one-page problem statement and success metric"
+            },
+            {
+              "id": "p9-15",
+              "text": "Build data pipeline, model or LLM layer, API and UI"
+            },
+            { "id": "p9-16", "text": "Containerize and deploy with CI/CD" },
+            { "id": "p9-17", "text": "Add tests, evaluation and monitoring" },
+            {
+              "id": "p9-18",
+              "text": "Publish a README, architecture diagram and demo video"
+            }
+          ]
+        },
+        {
+          "title": "Exit test",
+          "steps": [
+            { "id": "p9-19", "text": "A stranger can use my live demo" },
+            {
+              "id": "p9-20",
+              "text": "I can defend every design choice for 30 minutes"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Made With ML",
+          "url": "https://madewithml.com/",
+          "type": "Course"
+        },
+        {
+          "title": "MLOps Zoomcamp",
+          "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+          "type": "Course"
+        },
+        {
+          "title": "Full Stack Deep Learning",
+          "url": "https://fullstackdeeplearning.com/",
+          "type": "Course"
+        }
+      ]
+    }
+  ]
+}
