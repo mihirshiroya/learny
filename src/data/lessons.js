@@ -6,10 +6,12 @@ const docs = import.meta.glob("../../topics/*/README.md", {
 });
 export function lesson(id) {
   const raw = docs["../../topics/" + id + "/README.md"];
+  if (!raw?.includes("## Check your reasoning\n"))
+    throw new Error("Missing self-check " + id);
   const [, concept, worked, task, answer] = raw.split(
     /^## (?:Concept|Worked example|Try it|Check your reasoning|Further reading)$/m,
   );
-  const [example, code] = worked.split(/~~~python\n|\n~~~/);
+  const [example, code] = worked.split(/~~~(?:python\n)?/);
   if (!concept?.trim() || !example?.trim() || !task?.trim() || !answer?.trim())
     throw new Error("Incomplete guide " + id);
   return {

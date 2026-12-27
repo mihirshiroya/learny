@@ -22,6 +22,8 @@ On Windows activate with `.venv\Scripts\Activate.ps1` in PowerShell. For other p
 
 With Node 24 run `npm ci`, then `npm run dev` and visit the printed address under `/learny/`. Run `npm run build && node --test` before release. Progress lives in browser storage on each origin. Export a copy from Progress before switching devices or domains.
 
+To create a single-file copy, run `node scripts/standalone.mjs` after the build and tests. Open `dist/Learny.html` in a modern browser. Storage for local files varies by browser, so export a backup before moving the file.
+
 The roadmap sequence and permanent IDs live in `src/data/roadmap.json`. Update the corresponding `topics/<id>/README.md` to change a lesson. Keep its headings and Python fence intact for the static site.
 
 ## References and sequence

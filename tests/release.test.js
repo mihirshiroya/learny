@@ -24,8 +24,8 @@ test("Every curriculum step appears once on its phase page", () => {
   assert.equal(seen.size, 193);
 });
 test("Static links resolve under the Pages base and JavaScript stays under budget", () => {
-  for (const file of readdirSync("dist", { recursive: true }).filter((f) =>
-    f.endsWith(".html"),
+  for (const file of readdirSync("dist", { recursive: true }).filter(
+    (f) => f.endsWith(".html") && f !== "Learny.html",
   )) {
     const html = readFileSync("dist/" + file, "utf8");
     let size = 0;
@@ -54,9 +54,21 @@ test("All topic guides render with their examples and exercises", () => {
     const steps = p.modules.flatMap((m) => m.steps);
     assert.equal(html.split("WORKED EXAMPLE").length - 1, steps.length);
     assert.equal(html.split("TRY IT").length - 1, steps.length);
-    count += html.split("data-copy").length - 1;
+    assert.equal(html.split("Check your reasoning").length - 1, steps.length);
+    count += html.split("<button data-copy").length - 1;
     for (const { id, text } of steps) {
       const guide = readFileSync("topics/" + id + "/README.md", "utf8");
+      const python = guide.match(/~~~python\n([\s\S]+?)\n~~~/)?.[1];
+      if (python) {
+        const escaped = python
+          .trim()
+          .replaceAll("&", "&amp;")
+          .replaceAll(String.fromCharCode(34), "&quot;")
+          .replaceAll(String.fromCharCode(39), "&#39;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+        assert.ok(html.includes("<code>" + escaped + "</code>"), id);
+      }
       assert.ok(guide.startsWith("# " + text + "\n"), id);
     }
   }
