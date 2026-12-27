@@ -22,6 +22,10 @@ assert heappop(heap)[2]["id"] == 7
 
 Insert equal priorities with noncomparable payloads. Use a counter to preserve arrival order.
 
+## Check your reasoning
+
+Store triples of priority, sequence number and payload. The increasing sequence number breaks equal-priority ties before Python ever needs to compare arbitrary payloads.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

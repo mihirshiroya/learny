@@ -21,6 +21,10 @@ np.testing.assert_allclose(centered.mean(axis=0), 0)
 
 Use keepdims=True to center rows. Explain the unexpected 5×5 output of (5,1) minus (5,).
 
+## Check your reasoning
+
+For a 5×3 matrix use axis=1 and keepdims=True to obtain five row means shaped (5,1). Combining (5,1) and (5,) treats the latter as (1,5), producing all pairwise combinations.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

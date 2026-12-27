@@ -14,6 +14,10 @@ At 1% prevalence, predicting negative always achieves 99% accuracy and zero reca
 
 Check minority recall and compare attributions for two different reference samples.
 
+## Check your reasoning
+
+Weighting changes the costs seen during fitting. It can shift calibration even when ranking improves. Recheck probability quality on data with realistic prevalence before choosing a cost-sensitive threshold.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

@@ -14,6 +14,10 @@ If 12 of 20 rust images are called healthy, that pair alone loses 60% of rust ca
 
 Review sample images from the biggest off-diagonal cell and propose a targeted test.
 
+## Check your reasoning
+
+If twelve of twenty rust cases are missed, rust recall is at most 40%. Inspect whether backgrounds or collection conditions correlate with that error before gathering more of the same data.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

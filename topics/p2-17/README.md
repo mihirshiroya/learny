@@ -14,6 +14,10 @@ Run each method on the same seeded maps with drawing disabled. Report median dur
 
 Repeat with dense walls and explain when a heuristic saves little work.
 
+## Check your reasoning
+
+Compare medians and dispersion on identical maps. A* can expand fewer nodes yet take longer on tiny grids because computing heuristics and managing priorities adds overhead.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

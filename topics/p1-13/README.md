@@ -14,6 +14,10 @@ Two applications can require different pandas releases. Separate environments le
 
 Create a clean environment from a lock and record Python and platform versions alongside test results.
 
+## Check your reasoning
+
+Recreate the environment without globally installed packages. A lock captures dependency choices, while interpreter version and native platform can still influence available builds.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

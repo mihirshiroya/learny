@@ -21,6 +21,10 @@ print(q, r)
 
 Predict -7 // 3 and -7 % 3, then reconstruct the dividend.
 
+## Check your reasoning
+
+The quotient is −3 and the remainder is 2 because −3×3+2=−7. For a positive divisor the remainder lies between zero inclusive and the divisor exclusive.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

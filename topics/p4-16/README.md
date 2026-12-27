@@ -14,6 +14,10 @@ Report how median journey time changes under three plausible duration caps and j
 
 Give a peer a new data file and your rules. Compare disagreements at the row level.
 
+## Check your reasoning
+
+A strong defense quantifies sensitivity to alternative rules. If the conclusion reverses under another reasonable rule, report that uncertainty prominently and gather more evidence.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

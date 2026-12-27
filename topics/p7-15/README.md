@@ -27,6 +27,10 @@ torch.testing.assert_close(a[:, :-1], b[:, :-1])
 
 Perturb only the last token and assert all earlier predictions stay unchanged with dropout disabled.
 
+## Check your reasoning
+
+The causal test should leave every earlier output unchanged within tolerance. Each head has scores shaped (batch,heads,tokens,tokens) collectively. Changing a future token must not influence any earlier row.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

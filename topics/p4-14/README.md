@@ -14,6 +14,10 @@ Compare hourly trips, weekday mix, busiest regions, median duration, cancellatio
 
 Reconcile all eight results under identical filters and document ties and rounding.
 
+## Check your reasoning
+
+Check NULL grouping behavior, duplicate join keys and aggregation grain before blaming rounding. Pandas groupby normally omits missing keys unless dropna=False is supplied.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

@@ -14,6 +14,10 @@ A useful README starts with the problem, a sample input and expected output, the
 
 Create a repository under your account. Ask a reader to reproduce one result without guessing a path.
 
+## Check your reasoning
+
+A new reader should find the required Python version, installation command, exact invocation, example output and data source. Run each command from the directory named in the guide.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

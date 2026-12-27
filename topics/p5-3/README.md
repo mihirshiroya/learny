@@ -21,6 +21,10 @@ print(sigmoid(0), sigmoid(log(2)))
 
 Keep predicted scores fixed and measure how two thresholds change false positives.
 
+## Check your reasoning
+
+Lowering a threshold can only increase or preserve both the true-positive count and false-positive count on fixed scores. Precision need not move monotonically. The ranking itself stays fixed.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

@@ -24,6 +24,10 @@ print(json.dumps({"name": name, "cents": int(value)}))
 
 Open CSV with newline="" and explicit UTF-8. Round-trip Unicode, empty fields and a quoted comma.
 
+## Check your reasoning
+
+Read the quoted category as one field. CSV readers usually return strings, so convert cents to an integer before comparing with the original record. Check null and empty-string conventions separately.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

@@ -30,6 +30,10 @@ print(loss.item())  # Synthetic shape check, not a quality estimate
 
 Record validation macro F1, per-class counts and inference time with fixed preprocessing.
 
+## Check your reasoning
+
+A synthetic forward and backward pass checks wiring. To claim accuracy, train on labeled examples and compare macro F1 with a simple majority baseline on independent groups.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

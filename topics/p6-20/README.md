@@ -14,6 +14,10 @@ A grayscale upload should follow a documented conversion or yield a clear messag
 
 Test corrupt and unrelated images, and document which species the model covers.
 
+## Check your reasoning
+
+Reject unreadable inputs with a clear error. Verify a known reference image follows the same resizing, channel order and normalization as the training data. Avoid treating confidence as a diagnosis.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

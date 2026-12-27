@@ -27,6 +27,10 @@ client.get.return_value.raise_for_status.assert_called_once()
 
 Mock success, timeout and malformed JSON. Retry only safe operations with bounded attempts.
 
+## Check your reasoning
+
+A successful empty list should be returned normally. A timeout warrants a controlled retry for safe reads. A malformed response should fail validation instead of masquerading as an empty result.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

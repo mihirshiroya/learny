@@ -21,6 +21,10 @@ assert df.loc[0, "zip"] == "00123"
 
 Round-trip a date, a null and a leading-zero identifier through two formats and compare schemas.
 
+## Check your reasoning
+
+Use a declared schema, inspect dtypes after loading and compare values after normalizing date representations. Parquet can preserve typed nulls, while a CSV reader requires explicit interpretation.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

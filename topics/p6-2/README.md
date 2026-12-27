@@ -22,6 +22,10 @@ print((w*x)**2, ((w-.01*grad)*x)**2)
 
 Draw the graph and compare your derivative with an autograd result.
 
+## Check your reasoning
+
+The gradient is 24. A step of 0.01 moves the weight from 3 to 2.76 and lowers loss from 36 to about 30.47. Check sign as well as magnitude.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

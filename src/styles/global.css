@@ -789,3 +789,13 @@ pre {
     grid-row: span 2;
   }
 }
+.exercise .solution summary {
+  background: transparent;
+  color: var(--accent);
+  padding: 8px 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.solution[open] p {
+  font-size: 15px;
+}

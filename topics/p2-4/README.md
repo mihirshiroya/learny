@@ -22,6 +22,10 @@ assert stack.pop() == "B"
 
 Trace enqueue A, enqueue B, remove, enqueue C. Compare stack and queue outcomes.
 
+## Check your reasoning
+
+The queue removes A and ends with B,C. The stack removes B and ends with A,C. A linked list also needs a tail pointer for efficient append.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

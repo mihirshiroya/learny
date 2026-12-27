@@ -30,6 +30,10 @@ print(np.maximum(x @ w1, 0) @ w2)
 
 Implement a two-layer ReLU network and check three weights against central differences away from zero.
 
+## Check your reasoning
+
+The first weight gradient has shape (D,H). Use the original second-layer weights when propagating upstream. Updating them first computes gradients at inconsistent parameter values.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

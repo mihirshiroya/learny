@@ -24,6 +24,10 @@ print(totals)
 
 Reconcile the sum of all monthly totals to the sum of all records.
 
+## Check your reasoning
+
+January 2025 and January 2026 belong to separate buckets. Their sum must match the original cents total. Validate dates before slicing strings, especially when formats vary.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

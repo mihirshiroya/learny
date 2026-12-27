@@ -14,6 +14,10 @@ Checking every unordered pair takes n(n−1)/2 comparisons. Doubling n roughly q
 
 Measure n=100 and n=200. Explain why an allocation can change space without changing the time class.
 
+## Check your reasoning
+
+For 100 items there are 4950 unordered pairs. For 200 there are 19900. Accumulating a count needs constant auxiliary space while storing each pair uses quadratic space.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

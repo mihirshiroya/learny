@@ -33,6 +33,10 @@ const { module: m } = Astro.props;
             <div class="exercise">
               <b>TRY IT</b>
               <p>{note.task}</p>
+              <details class="solution">
+                <summary>Check your reasoning</summary>
+                <p>{note.answer}</p>
+              </details>
             </div>
             <label for={s.id}>Toggle completion</label>
           </div>

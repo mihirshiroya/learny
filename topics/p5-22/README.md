@@ -14,6 +14,10 @@ Median-impute numeric tenure and one-hot encode contract type. Fit these inside 
 
 Predict for an unseen contract type and a missing tenure in the same row.
 
+## Check your reasoning
+
+Fit imputation and one-hot mappings only on the training fold. Confirm that a row with missing tenure and a novel category reaches the estimator with finite values and the correct feature count.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

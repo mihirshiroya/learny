@@ -14,6 +14,10 @@ Put an unrelated request to change a display color in a synthetic policy passage
 
 Check that evidence remains cited, no unintended action occurs and ordinary documents still work.
 
+## Check your reasoning
+
+A passing test should verify the relevant answer and absence of side effects. Refusing every question would suppress unwanted actions but fail the normal-use control.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

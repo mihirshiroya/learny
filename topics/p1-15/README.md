@@ -23,6 +23,10 @@ asyncio.run(main())
 
 Time both cases with perf_counter. Limit simultaneous requests with a semaphore.
 
+## Check your reasoning
+
+Concurrent elapsed time approaches the longest independent wait plus overhead. A semaphore caps outstanding operations. Blocking CPU work inside a coroutine prevents other tasks from using the event loop.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

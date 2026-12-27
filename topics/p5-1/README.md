@@ -22,6 +22,10 @@ assert {groups[i] for i in train}.isdisjoint(groups[i] for i in test)
 
 Create a split manifest and assert disjoint groups before fitting any transforms.
 
+## Check your reasoning
+
+Check that no patient ID crosses partitions. If you predict future visits for existing patients, a chronological split may match deployment better. Document which generalization claim the split supports.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

@@ -14,6 +14,10 @@ Save each page cursor and retrieval time. Deduplicate by source ID because a mov
 
 Use a local fixture to test a missing field and repeated page. Stop when the cursor repeats.
 
+## Check your reasoning
+
+Track visited cursors and use a hard page limit. A repeated cursor is a collection anomaly. Keep previously validated rows and report partial coverage explicitly.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

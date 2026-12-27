@@ -14,6 +14,10 @@ Month one can link to an expense tracker and its test report. Month eight can li
 
 Give each month an observable outcome and one fallback if the milestone slips.
 
+## Check your reasoning
+
+A milestone should identify a verifiable artifact and a fallback with fewer features. “Train a baseline and publish a confusion matrix” is easier to check than “understand classification”.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

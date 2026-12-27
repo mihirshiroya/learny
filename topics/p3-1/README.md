@@ -21,6 +21,10 @@ print(x / np.linalg.norm(x))
 
 Normalize both and check that scaling a vector changes its length but preserves direction for positive factors.
 
+## Check your reasoning
+
+Normalized coordinates are (0.6,0.8) and (0.8,−0.6). Their dot product remains zero. A zero vector has no unit direction and must be handled before dividing.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

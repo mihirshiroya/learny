@@ -22,6 +22,10 @@ assert value == 2.75
 
 For rewards 1,2,3 and discount 0.5, compute the return and explain how discounting shifts preference.
 
+## Check your reasoning
+
+The return is 1+0.5×2+0.25×3=2.75. Reducing the discount toward zero prioritizes the first reward. Missing velocity can make identical observations require different actions.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

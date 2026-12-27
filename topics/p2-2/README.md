@@ -21,6 +21,10 @@ print(next((ch for ch in word if counts[ch] == 1), None))
 
 Implement a first-unique-character search with two passes and count its auxiliary space.
 
+## Check your reasoning
+
+The first unique character of banana is b. Two scans give expected linear time with hashing. Auxiliary storage grows with distinct characters, which may be bounded by the alphabet.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

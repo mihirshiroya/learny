@@ -22,6 +22,10 @@ print(coverage)
 
 Simulate repeated samples and count how many nominal 95% intervals contain the true mean.
 
+## Check your reasoning
+
+With known standard deviation one and sample size 25, use mean ± 1.96/5. About 95% of intervals should cover zero over repeated independent normal samples.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

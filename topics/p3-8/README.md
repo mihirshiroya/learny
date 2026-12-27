@@ -22,6 +22,10 @@ for rate in [0.1, 1.1]:
 
 Plot ten iterations for each rate and identify oscillation.
 
+## Check your reasoning
+
+The multipliers are 0.8 and −1.2. A negative sign flips the iterate across zero and magnitude above one grows the loss. For this function convergence requires 0 < η < 1.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

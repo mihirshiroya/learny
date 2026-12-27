@@ -14,6 +14,10 @@ A document asking the assistant to perform an unrelated action should be summari
 
 Use synthetic documents to check refusal, redaction and citation behavior. Record false refusals too.
 
+## Check your reasoning
+
+A safe outcome uses the document for factual content while leaving application permissions unchanged. Log only the minimum evidence needed for review and avoid retaining private passages unnecessarily.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

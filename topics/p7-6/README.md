@@ -14,6 +14,10 @@ For a translation task the encoder sees the complete source. The decoder predict
 
 Swap two tokens with and without position features. Explain the expected change to a pooled representation.
 
+## Check your reasoning
+
+Without positions or causal structure, permuting inputs permutes self-attention outputs and symmetric pooling can erase word order. Positional features break this symmetry. A causal mask also supplies order information.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

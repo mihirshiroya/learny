@@ -14,6 +14,10 @@ In a four-way map, a corner has at most two neighbors. A wall removes a vertex a
 
 Test start equal to goal, an isolated goal and a route around an expensive cell.
 
+## Check your reasoning
+
+Start equal to goal has cost zero. An isolated destination should return an explicit unreachable result. A long cheap route may beat a shorter high-cost route.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

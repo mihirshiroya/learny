@@ -14,6 +14,10 @@ Group forty problems by technique and reserve ten medium problems for unseen var
 
 Revisit one missed problem after a week and solve it with a different input representation.
 
+## Check your reasoning
+
+Count a problem as mastered when you can reproduce the invariant, construct an edge case and solve a changed version without the original solution.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

@@ -22,6 +22,10 @@ for t in [.5, 1., 2.]:
 
 Fix prompt and seed, vary one setting at a time and compare repetition and coherence across several samples.
 
+## Check your reasoning
+
+Lowering temperature from one to 0.5 increases the first probability from about 0.731 to 0.881. Compare several seeds because a single generated sample can conceal this change.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

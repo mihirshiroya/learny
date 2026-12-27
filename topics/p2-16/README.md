@@ -14,6 +14,10 @@ A cell may enter a priority queue twice before its best cost is settled. Color f
 
 Replay a saved event stream at two speeds and verify identical final paths.
 
+## Check your reasoning
+
+The renderer should consume immutable events without altering the frontier. An outdated heap entry must not settle a vertex twice. The reconstructed path must end at the requested goal.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

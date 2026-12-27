@@ -27,6 +27,10 @@ for features, target in loader:
 
 Print a batch and target shape. Backpropagate one loss and inspect parameter gradient norms.
 
+## Check your reasoning
+
+For C classes use floating logits shaped (B,C) and integer class indices shaped (B). Look for gradients that are missing, nonfinite or unexpectedly zero in a layer intended to learn.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

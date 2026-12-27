@@ -20,6 +20,10 @@ assert iou(12, 12, 6) == 1/3
 
 Compute IoU when two boxes of area 12 overlap by 6. Explain why pixel accuracy can hide small missed objects.
 
+## Check your reasoning
+
+Union area is 12+12−6=18, so IoU is 1/3. A model marking every pixel as background achieves 99% accuracy when the object occupies only 1%, yet object IoU is zero.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

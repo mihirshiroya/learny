@@ -14,6 +14,10 @@ For y=x+F(x), setting F to zero preserves the input. Changing channel count may 
 
 Compare an ordinary and residual stack at equal depth and inspect gradient norms.
 
+## Check your reasoning
+
+If F is zero, the identity shortcut gives y=x and a direct derivative of one. If spatial resolution changes, the shortcut must downsample consistently before elementwise addition.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

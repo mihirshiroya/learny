@@ -14,6 +14,10 @@ Draw input → norm → attention → add → norm → MLP → add. Both additio
 
 Annotate every dimension, mask and skip connection. Explain which operation has quadratic score storage.
 
+## Check your reasoning
+
+For batch B, length T and hidden width D, a residual stream has shape (B,T,D). Full attention scores occupy B×heads×T² entries when materialized. Doubling T quadruples that term.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

@@ -14,6 +14,10 @@ Recommend unseen titles from similar readers and compare with a popularity basel
 
 Calculate recall at five per user and report new-user performance separately.
 
+## Check your reasoning
+
+If three future items are relevant and two appear in the first five recommendations, recall at five is 2/3. Decide how to handle users with no observed future positives before aggregating.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

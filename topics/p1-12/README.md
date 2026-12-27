@@ -26,6 +26,10 @@ test_refund()
 
 Change a comparison from greater-than to greater-or-equal. Add a test that detects the difference.
 
+## Check your reasoning
+
+A boundary mutation survives if the expected output never changes. For a zero threshold, check whether a zero-valued record is retained by counting rows instead of comparing totals.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

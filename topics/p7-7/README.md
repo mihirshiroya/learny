@@ -14,6 +14,10 @@ A document classifier can pool encoder states. A completion system repeatedly ex
 
 Choose an architecture for named entities and one for completion. Specify which target positions contribute to loss.
 
+## Check your reasoning
+
+Entity recognition commonly uses an encoder with one classification loss per labeled token. Completion uses a decoder and shifted targets with future positions masked. Ignore padding in both losses.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

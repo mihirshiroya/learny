@@ -21,6 +21,10 @@ assert past.iloc[-1] == 4
 
 Backtest multiple forecast origins and report separate errors by horizon.
 
+## Check your reasoning
+
+For [2,4,6,99] the forecast for the last position using three previous observations is 4. Including 99 would turn the answer itself into a feature.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

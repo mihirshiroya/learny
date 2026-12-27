@@ -14,6 +14,10 @@ A lifetime spend total computed after cancellation includes future behavior. Rec
 
 Remove suspicious fields and compare with a time-respecting baseline. Explain any large drop.
 
+## Check your reasoning
+
+An apparent score drop after repairing leakage is often more realistic. Check when each value first became observable and compare to a baseline computed at exactly the same cutoff.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

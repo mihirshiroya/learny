@@ -25,6 +25,10 @@ assert len(seen) == 2
 
 Set limits on steps, tool calls and elapsed time. Test a tool that returns the same observation repeatedly.
 
+## Check your reasoning
+
+Record the tool name and normalized arguments as an action identity. A repeated call may be legitimate after state changes. Bound retries by both total budget and meaningful progress.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

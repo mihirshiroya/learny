@@ -14,6 +14,10 @@ Plan five validation cases, four mutations, three file round trips and three rep
 
 Run all fifteen in a new directory and record a reproducible command.
 
+## Check your reasoning
+
+A meaningful test fails when its behavior is broken. Include a bad date, a duplicate-looking record with a different ID and a month crossing a year boundary alongside normal cases.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

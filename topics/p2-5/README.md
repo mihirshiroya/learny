@@ -29,6 +29,10 @@ assert lower_bound([], 5) == 0
 
 Implement lower_bound and test duplicates, an empty list and a target above the maximum.
 
+## Check your reasoning
+
+For an empty array return 0. For a target above every entry return len(a). At termination the insertion point separates strictly smaller values from values at least as large.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

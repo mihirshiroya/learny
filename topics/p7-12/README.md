@@ -21,6 +21,10 @@ print(update(4, 2, 5, False), update(4, 2, 5, True))
 
 Apply an update of rate 0.1 from Q=4. Distinguish time-limit truncation from termination.
 
+## Check your reasoning
+
+With continuation, the update is 4+0.1×(6.5−4)=4.25. For true termination it is 3.8. A time-limit truncation may still have future value if the underlying task continues.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

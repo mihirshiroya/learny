@@ -24,6 +24,10 @@ print(blur)
 
 Compute shapes after a stride-two pooling layer and count parameters for three input channels.
 
+## Check your reasoning
+
+A 2×2 stride-two pool without padding reduces a 3×3 map to 1×1. Each 3×3 filter with three channels has 27 weights and one optional bias.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

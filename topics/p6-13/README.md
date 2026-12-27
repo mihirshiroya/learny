@@ -14,6 +14,10 @@ Train on noisy images with clean targets to encourage denoising. Low reconstruct
 
 Visualize failures by class and compare against an identity baseline.
 
+## Check your reasoning
+
+Check whether a trivial copier already has low loss. Test denoising on previously unseen corruption and inspect reconstruction residuals by class before using them as anomaly scores.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

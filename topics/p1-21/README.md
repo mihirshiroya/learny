@@ -14,6 +14,10 @@ For a daily spending limit, specify whether spending exactly the limit counts as
 
 Timebox a new CLI and demonstrate a happy path and two invalid inputs.
 
+## Check your reasoning
+
+State whether equality exceeds the limit, encode that decision in a test and finish a complete path from input to output before adding optional flags.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

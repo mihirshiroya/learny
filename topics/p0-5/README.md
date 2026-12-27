@@ -22,6 +22,10 @@ print(sample(42))
 
 Restart and run all cells in order. Save important outputs outside transient storage.
 
+## Check your reasoning
+
+After a kernel restart, the first cell must define or import everything it uses. A notebook that only works after manually running a later cell has a hidden ordering dependency.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

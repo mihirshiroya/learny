@@ -20,6 +20,10 @@ print(DBSCAN(eps=.2, min_samples=2).fit_predict(x))
 
 Standardize coordinates and sweep the radius. Count noise points and stable groups.
 
+## Check your reasoning
+
+Too little radius labels many samples as noise. Too much can merge distinct groups. Cluster IDs are arbitrary, so compare co-membership of pairs rather than raw label numbers across runs.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

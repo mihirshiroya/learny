@@ -14,6 +14,10 @@ In FrozenLake compare random actions with a tabular policy. Separate training ex
 
 Report mean success and the number of episodes. Compare slippery and deterministic transitions.
 
+## Check your reasoning
+
+Track completed episodes and use a fresh evaluation policy. A frozen random seed can make a result reproducible while still covering too few trajectories to estimate expected performance.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

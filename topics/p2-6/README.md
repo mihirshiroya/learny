@@ -22,6 +22,10 @@ assert ordered == [2, 7, 90, 90]
 
 Compare memory for a million scores and a million arbitrary IDs.
 
+## Check your reasoning
+
+A dense array of 101 counters is compact. Indexing a billion possible keys allocates a billion slots even if most are empty. Use a sparse dictionary or comparison sort instead.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

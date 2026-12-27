@@ -14,6 +14,10 @@ For prediction wx and target y, the derivative is 2x(wx−y). At x=2, y=3 and w=
 
 Average across a batch and compare to the central difference of its loss.
 
+## Check your reasoning
+
+For n observations the derivative is (2/n) times the sum of xᵢ(wxᵢ−yᵢ). Evaluate loss at w+h and w−h and divide their difference by 2h.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

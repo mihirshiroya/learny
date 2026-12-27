@@ -25,6 +25,10 @@ assert max_pair([-5, -2, -1]) == -3
 
 Find the best window with all negative values. Explain why initializing the maximum to zero fails.
 
+## Check your reasoning
+
+For [−5,−2,−1] the best pair sums to −3. Initialize with the first valid window and reject a width larger than the input. Each shift adds and removes one value.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

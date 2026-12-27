@@ -24,6 +24,10 @@ assert parse({"cents": "500"}, 3) == 500
 
 Return the invalid row number and preserve the original error with raise ... from exc.
 
+## Check your reasoning
+
+Use a separate missing-field check for KeyError and a conversion check for ValueError. Chaining the new exception preserves the original traceback for diagnosis.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

@@ -14,6 +14,10 @@ Compare two models on the same 30 tasks using quality, median and tail latency, 
 
 Build a provider-neutral request object and test timeout and unavailable-model handling using fixtures.
 
+## Check your reasoning
+
+Separate network errors from invalid model responses. A fair comparison fixes prompts, evaluation examples and acceptance criteria. Divide total cost including retries by the number of usable answers.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

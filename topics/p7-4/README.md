@@ -21,6 +21,10 @@ print(v.get_feature_names_out(), x.toarray())
 
 Fit vocabulary only on training text. Compare errors on negated phrases with a dense baseline.
 
+## Check your reasoning
+
+The bigram not good has its own feature in the second row. A high weight on that phrase requires labeled examples. Adding bigrams alone does not guarantee a correct sentiment prediction.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

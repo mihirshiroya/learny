@@ -21,6 +21,10 @@ print(x.isna().sum(), x.fillna(0).mean())
 
 Report row counts before and after each rule and compare median fares with and without the extreme tail.
 
+## Check your reasoning
+
+Ignoring the missing fare in [4, missing, 6] gives 5. Zero filling gives about 3.33. Choose the denominator according to whether you are measuring completed trips or all requests.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

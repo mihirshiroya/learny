@@ -20,6 +20,10 @@ assert sum(squares) == 0
 
 Stream nonempty lines from a file and compare peak memory against readlines.
 
+## Check your reasoning
+
+A generator holds iteration state instead of all records. Peak memory can still grow if you collect every result into a list. Compare streaming aggregation with materializing a list under the same workload.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

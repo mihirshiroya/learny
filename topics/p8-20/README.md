@@ -14,6 +14,10 @@ Report 36/40 answerable hits and 8/10 correct abstentions separately. One absten
 
 Add median and p95 latency, cost per success and three representative failure categories.
 
+## Check your reasoning
+
+Report 90% retrieval success and 80% abstention accuracy with both denominators. Small samples warrant uncertainty intervals and a larger follow-up set before making strong reliability claims.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

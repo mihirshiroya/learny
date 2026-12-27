@@ -14,6 +14,10 @@ Plot iteration versus full-data loss for three learning rates from identical sta
 
 Explain whether changing feature scale changes the stable learning-rate range.
 
+## Check your reasoning
+
+Scaling one feature changes the curvature along its weight coordinate. Recheck the step size or standardize features. Compare losses at the same iteration and on the same examples.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

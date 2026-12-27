@@ -2,7 +2,7 @@
 
 [Explore 73 Python libraries and tools](libraries/README.md) · [Course sequence](#references-and-sequence)
 
-A 32-week project path with 193 topic guides. Start with the first phase or jump to a project. Each linked README explains a concept, works through a concrete case and ends with a task. Follow the numbered sequence within each module. Mark a step complete when you can **predict the result, explain an error and solve a variation**.
+A 32-week project path with 193 topic guides. Start with the first phase or jump to a project. Each linked README explains a concept, works through a concrete case and ends with a task and a self-check. Follow the numbered sequence within each module. Mark a step complete when you can **predict the result, explain an error and solve a variation**.
 
 ## Study setup
 

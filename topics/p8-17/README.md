@@ -14,6 +14,10 @@ A glossary tool accepts a short term and returns at most three public definition
 
 Test invalid term lengths and repeated requests. Assert a rejected call has no external effect.
 
+## Check your reasoning
+
+The server must enforce the limit even when the caller omits it or supplies a larger value. A test double can record invocations to prove invalid requests never reached the tool.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

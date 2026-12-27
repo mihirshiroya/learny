@@ -21,6 +21,10 @@ print(os.getenv("DATA_FOLDER", "data"))
 
 Print the working directory, change it and explain why a relative data path breaks.
 
+## Check your reasoning
+
+A relative path starts from the process working directory. Pass the data directory explicitly or resolve a path relative to a known project file. A pipe connects the first command’s output to the second command’s input.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

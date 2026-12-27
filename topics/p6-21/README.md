@@ -31,6 +31,10 @@ with torch.no_grad():
 
 Write a loop and assert that one parameter changes during training but remains fixed in validation.
 
+## Check your reasoning
+
+A parameter snapshot should change after an optimizer step with nonzero gradients. It must stay fixed through validation. Compare cloned tensors because a reference to the original storage changes with it.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

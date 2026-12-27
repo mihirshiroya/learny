@@ -22,6 +22,10 @@ assert (relu(s) - 2*relu(s-1)).tolist() == [0,1,1,0]
 
 Plot the four binary inputs and try a hidden representation using sum and absolute difference.
 
+## Check your reasoning
+
+For binary inputs the sums are 0,1,1,2. ReLU(s)−2ReLU(s−1) maps those to 0,1,1,0. Removing the nonlinearities collapses stacked linear layers into one affine map.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

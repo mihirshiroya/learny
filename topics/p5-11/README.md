@@ -20,6 +20,10 @@ print(abs(errors).mean(), (errors**2).mean(), np.sqrt((errors**2).mean()))
 
 Rescale predictions without changing their order. Compare ranking metrics and log loss.
 
+## Check your reasoning
+
+A strictly increasing transform without ties preserves ROC ranking and the precision-recall curve. It changes probabilities and therefore can change log loss. A scoring rule and a ranking measure answer different questions.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

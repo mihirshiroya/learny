@@ -21,6 +21,10 @@ assert "".join(chars[i] for i in encoded) == "banana<unk>"
 
 Test decode(encode(text)) on repeated characters, whitespace and an unseen symbol.
 
+## Check your reasoning
+
+With unknown ID zero, banana maps to [2,1,3,1,3,1] for the sorted vocabulary. The original unseen symbol is lost unless a reversible fallback such as byte encoding is used.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

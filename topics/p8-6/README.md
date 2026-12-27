@@ -23,6 +23,10 @@ assert scores.most_common(1)[0][0] == "b"
 
 Split by headings, preserve source IDs and compare retrieval recall at two chunk sizes.
 
+## Check your reasoning
+
+A common reciprocal rank fusion score sums 1/(60+rank) over lists. Give missing documents zero contribution and keep stable IDs so identical chunks combine correctly.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

@@ -30,6 +30,10 @@ assert best["B"] == 4
 
 Use Manhattan distance times the minimum move cost on a four-way grid. Compare with a zero heuristic.
 
+## Check your reasoning
+
+A zero heuristic reduces A* to Dijkstra. Each move changes Manhattan distance by at most one, so multiplying by the cheapest move gives a consistent bound under the stated movement rules.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

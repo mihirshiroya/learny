@@ -14,6 +14,10 @@ Compare a prior dummy classifier, logistic regression, forest and gradient boost
 
 Explain whether an observed improvement is consistent across folds or driven by one split.
 
+## Check your reasoning
+
+Inspect fold-by-fold differences. A small mean gain driven by one anomalous fold deserves investigation. Report runtime and memory as well as predictive performance if the incremental gain is small.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

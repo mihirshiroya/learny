@@ -14,6 +14,10 @@ Allocate 20 direct questions, 10 paraphrases, 10 multi-source cases and 10 unans
 
 Freeze a held-out subset and ask a second reviewer to resolve ambiguous labels.
 
+## Check your reasoning
+
+A direct lookup needs an identifiable supporting span. Multi-source questions need all required spans. For unanswerable cases the expected result is abstention, not a vague or unrelated citation.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

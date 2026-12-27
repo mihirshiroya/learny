@@ -14,6 +14,10 @@ An order can embed historical item prices while inventory stays in a separate ta
 
 Design a query for all purchases of a product in both layouts and compare indexes.
 
+## Check your reasoning
+
+An index on product ID plus date supports relational filtering. Embedded items may need an array-aware index. Duplicated snapshots simplify reads while increasing storage and update complexity.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

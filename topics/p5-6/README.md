@@ -14,6 +14,10 @@ A distance in dollars can dominate a distance in years. In text, correlated word
 
 Compare scaled and unscaled neighbor models and inspect probability calibration on a text baseline.
 
+## Check your reasoning
+
+Scaling changes neighbor distances and can change the nearest class. For probabilistic predictions compare calibration curves or log loss alongside accuracy. A confident mistake can be costly even when labels mostly agree.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

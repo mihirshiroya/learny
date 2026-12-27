@@ -20,6 +20,10 @@ assert sys.version_info >= (3, 10)
 
 Install one dependency with uv pip install or python -m pip and verify its import from the selected interpreter.
 
+## Check your reasoning
+
+Print sys.executable and the imported package’s __file__. Both should point inside the project environment. A successful install in a different shell does not prove that the notebook kernel can import it.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

@@ -22,6 +22,10 @@ print((x @ w).shape)
 
 Compute one entry by hand and compare it with the NumPy @ operator.
 
+## Check your reasoning
+
+For the code’s first row and second column, 0×1+1×3+2×5=13. Matrix multiplication sums over the shared dimension while elementwise multiplication keeps corresponding entries separate.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

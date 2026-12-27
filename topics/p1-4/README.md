@@ -23,6 +23,10 @@ assert factorial(4) == 24
 
 Trace three calls. Reject negative arguments and compare with an iterative version.
 
+## Check your reasoning
+
+The call chain for 3 is 3→2→1→0. Unwinding multiplies 1×1×2×3. Both solutions do linear work, but the iterative one avoids a growing Python call stack.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

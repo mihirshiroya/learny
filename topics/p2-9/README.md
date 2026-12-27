@@ -28,6 +28,10 @@ assert distance["B"] == 1
 
 Add B→A and detect the cycle by counting unprocessed vertices in a zero-indegree traversal.
 
+## Check your reasoning
+
+The added edge closes A→B→A. Kahn’s algorithm eventually runs out of zero-indegree nodes before processing all vertices. Some unprocessed vertices may merely depend on the cycle.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

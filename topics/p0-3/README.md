@@ -14,6 +14,10 @@ In a scratch repository run git init, git switch -c notes, edit a file, git add 
 
 Compare the staged version with a second unstaged edit. Predict what reviewers will see.
 
+## Check your reasoning
+
+The next commit contains the staged snapshot. git diff shows later edits and git diff --cached shows what is staged. Editing a file after staging does not automatically update that snapshot.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

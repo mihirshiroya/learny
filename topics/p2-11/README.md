@@ -25,6 +25,10 @@ assert set(arrangements("AAB")) == {"ABA"}
 
 Generate arrangements with no adjacent equal letters and count pruned branches.
 
+## Check your reasoning
+
+AAB has one unique valid arrangement, ABA. Equal letters at different indices can produce duplicate paths. Keep a per-depth set of already-tried letters to avoid redundant work.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

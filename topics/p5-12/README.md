@@ -21,6 +21,10 @@ for train, valid in TimeSeriesSplit(n_splits=3, gap=1).split(range(16)):
 
 Add a gap for delayed labels and compare with a shuffled split.
 
+## Check your reasoning
+
+Every validation timestamp should follow all training observations and their label-availability times. If outcomes arrive seven days late, the newest training example must already have a complete label by the cutoff.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

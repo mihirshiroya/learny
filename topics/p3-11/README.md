@@ -21,6 +21,10 @@ assert np.isclose(np.corrcoef(x, 2*x+5)[0, 1], 1)
 
 Add an extreme point and compare the mean, median and correlation.
 
+## Check your reasoning
+
+A distant point can shift the mean substantially while leaving the median nearly unchanged. Correlation may rise or fall depending on whether the point reinforces the existing direction.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

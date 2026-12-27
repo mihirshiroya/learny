@@ -14,6 +14,10 @@ Place a chart of weekday demand beside its query, coverage dates and a warning a
 
 Run from a fresh kernel and verify that each chart still supports the written conclusion.
 
+## Check your reasoning
+
+A chart should name its population, time window and unit. If it compares observational groups, report plausible confounders rather than claiming the intervention caused the difference.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

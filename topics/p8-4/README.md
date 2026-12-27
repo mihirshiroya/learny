@@ -25,6 +25,10 @@ assert validate({"limit": 2}) == 2
 
 Reject extra keys, invalid dates and oversized results. Return a typed error without running the tool.
 
+## Check your reasoning
+
+Reject unexpected fields and enforce a real integer for the limit because Python treats bool as a subclass of int. Validation of well-formed data still needs an independent permission check.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

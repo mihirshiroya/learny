@@ -21,6 +21,10 @@ assert np.array_equal(vectors[0], vectors[2])
 
 Compare cosine similarity and dot product before and after normalizing embeddings.
 
+## Check your reasoning
+
+Three lookups yield shape (3,64), and repeated IDs select the same row. Normalized dot products equal cosine similarity for nonzero vectors. Raw dot products can favor large norms.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

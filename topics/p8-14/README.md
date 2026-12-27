@@ -14,6 +14,10 @@ A passage ID such as handbook-v2-p14-c3 lets a user reopen the exact source and 
 
 Sample five citations and verify each against the rendered page. Flag image-only pages for OCR.
 
+## Check your reasoning
+
+Verify page numbers against printed labels as well as PDF indices because covers can offset them. Missing text after extraction may indicate an image-only page requiring a different ingestion path.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

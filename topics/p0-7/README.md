@@ -14,6 +14,10 @@ A phase folder might contain src/, tests/, README.md and a dependency lock. Docu
 
 Clone into a clean folder and check that one phase runs without files from your home directory.
 
+## Check your reasoning
+
+A self-contained phase needs an entry point and declared dependencies. Ignore caches, environments and private inputs. A fresh clone should succeed with the documented sample data.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

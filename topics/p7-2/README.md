@@ -14,6 +14,10 @@ A lemmatizer can map better to good when tagged as an adjective. Removing the wo
 
 Compare predictions with punctuation and negation preserved versus removed.
 
+## Check your reasoning
+
+Compare the model on pairs such as good and not good. If both become the same token sequence, the cleaning pipeline has destroyed a distinction no downstream model can recover.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

@@ -23,6 +23,10 @@ assert abs(dx - 12) < 1e-8
 
 Check both with central differences using step sizes 0.01 and 0.001.
 
+## Check your reasoning
+
+The partials are 12 and 9. Smaller steps reduce truncation error until subtracting nearly equal machine numbers loses precision. Agreement over several step sizes is stronger evidence.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

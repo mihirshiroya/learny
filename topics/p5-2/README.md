@@ -23,6 +23,10 @@ print(model.predict([[4]]))
 
 Fit degrees one and three. Plot training range and extrapolated values separately.
 
+## Check your reasoning
+
+Compare the two curves beyond the observed interval. Higher-degree terms eventually dominate even if training error drops. Avoid interpreting an extrapolated turning point as an established effect.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

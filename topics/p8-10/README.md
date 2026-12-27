@@ -14,6 +14,10 @@ A local documentation server can expose a read-only lookup tool with a query sch
 
 Draw initialization, capability discovery, call and result. Handle an unavailable server and a malformed response.
 
+## Check your reasoning
+
+Clients negotiate capabilities before discovery and invocation. Detect unavailable tools before requesting execution, validate results against expectations and close resources after timeout or cancellation.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

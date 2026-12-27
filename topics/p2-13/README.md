@@ -20,6 +20,10 @@ assert len(python_users ^ sql_users) == 10
 
 Count those knowing exactly one language and verify by constructing two sets.
 
+## Check your reasoning
+
+Seven know only Python and three know only SQL. The symmetric difference has ten members. Adding the intersection back once recovers the union of fifteen.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

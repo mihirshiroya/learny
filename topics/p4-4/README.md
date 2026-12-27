@@ -23,6 +23,10 @@ db.close()
 
 Compare an inner and left join when one customer record is missing.
 
+## Check your reasoning
+
+An inner join discards unmatched orders. A left join keeps them with null customer fields. Filtering customer fields in WHERE can unintentionally remove those rows again.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

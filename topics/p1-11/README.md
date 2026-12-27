@@ -22,6 +22,10 @@ assert label({}, 2) == "Unknown"
 
 Run mypy on a missing-value example, narrow with an explicit check and rerun.
 
+## Check your reasoning
+
+Check value is None before calling upper. Testing only truthiness would also treat an empty string as missing. Type hints alone cannot validate JSON supplied by a user.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

@@ -24,6 +24,10 @@ np.testing.assert_allclose(restored, x)
 
 Use numpy.linalg.eigh and reconstruct the points from one component. Measure squared error.
 
+## Check your reasoning
+
+These points lie exactly on one line, so one centered component reconstructs them to rounding error. Reversing the component sign also reverses its scores, leaving the product unchanged.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

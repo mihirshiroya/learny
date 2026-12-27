@@ -23,6 +23,10 @@ np.testing.assert_allclose(x @ (w + a @ b), x @ w + (x @ a) @ b)
 
 Compare trainable counts at ranks 4 and 16 and evaluate a held-out task for regression.
 
+## Check your reasoning
+
+Rank four needs 8192 entries and rank sixteen needs 32768 for the example layer. Adapter savings do not remove the frozen base model from memory.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

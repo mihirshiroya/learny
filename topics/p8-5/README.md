@@ -22,6 +22,10 @@ print(np.argsort(-(unit @ query)))
 
 Compare approximate results to exact search on 100 queries and measure overlap at ten.
 
+## Check your reasoning
+
+For each query compare the approximate top ten IDs with the exact top ten and divide the overlap by ten. Average across queries and report lookup latency alongside recall.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

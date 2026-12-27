@@ -22,6 +22,10 @@ np.testing.assert_allclose(a @ w, [3, 6])
 
 Try numpy.linalg.solve on this singular matrix and compare with a least-squares solution.
 
+## Check your reasoning
+
+The system has infinitely many solutions for targets (3,6). Least squares returns a minimum-norm solution near (0.6,1.2). An inconsistent target instead leaves a nonzero residual.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

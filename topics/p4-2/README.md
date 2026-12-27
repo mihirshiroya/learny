@@ -22,6 +22,10 @@ assert df.groupby("region").amount.sum()["W"] == 10
 
 Duplicate one lookup key and explain the inflated revenue from an unchecked merge.
 
+## Check your reasoning
+
+A repeated customer key can match the same order multiple times. many_to_one rejects that lookup. Decide whether duplicate rows represent history before discarding any of them.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

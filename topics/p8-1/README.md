@@ -20,6 +20,10 @@ assert remaining == 2796
 
 Calculate cost for 1000 requests using documented rates and include retries and output length variation.
 
+## Check your reasoning
+
+The input budget after reserving output is 3296 tokens. Subtracting 500 leaves 2796. For per-million pricing multiply each token count by its own rate, sum, then divide by one million.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

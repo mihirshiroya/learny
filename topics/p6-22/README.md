@@ -14,6 +14,10 @@ If loss never beats random guessing, check target indexing and try fitting eight
 
 Diagnose a rising validation loss and name one experiment that could distinguish label noise from overfitting.
 
+## Check your reasoning
+
+If the tiny batch cannot be memorized, inspect gradients, optimizer references and label alignment first. If it can, compare validation by data source and review labels in high-loss groups.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

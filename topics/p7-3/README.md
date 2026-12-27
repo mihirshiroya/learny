@@ -14,6 +14,10 @@ A vocabulary containing learn and ing can represent learning in two pieces. Char
 
 Count tokens for code, accented text and a short English sentence with the same tokenizer.
 
+## Check your reasoning
+
+A rare identifier may split into many subwords. Count with the actual tokenizer and include special tokens. Character count is a poor budget estimator for mixed languages and code.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

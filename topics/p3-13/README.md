@@ -20,6 +20,10 @@ for p in [.9, .1]:
 
 Compute both with math.log and discuss how to handle zero probabilities.
 
+## Check your reasoning
+
+The losses differ by log(9), about 2.197 nats. Zero probability for the realized class gives infinite loss mathematically. Compute log-softmax from logits for numerical stability.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

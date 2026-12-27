@@ -23,6 +23,10 @@ print(dp)
 
 Fill a table from 0 to 6 and recover the selected coins.
 
+## Check your reasoning
+
+Minimum counts from zero through six are 0,1,2,1,1,2,2. At six choose a three and repeat at three. Store parent choices if you need the actual coins.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

@@ -14,6 +14,10 @@ BFS with adjacency lists visits V vertices and scans E edges in O(V+E). A dense 
 
 Annotate each implementation with its assumptions and explain the heap overhead in weighted search.
 
+## Check your reasoning
+
+For nonnegative weights, a binary heap implementation with decrease-key can run in O((V+E) log V). Lazy duplicates can grow to O(E) heap entries. State the implementation you analyzed.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

@@ -14,6 +14,10 @@ Seven billion weights at four bits require about 3.5 decimal GB for raw weights 
 
 Measure peak memory, first-token time and task quality for two supported precisions.
 
+## Check your reasoning
+
+At equal precision doubling parameter count doubles raw weight storage. Context length, batch size and cache dtype affect additional memory. Measure actual peak device use during realistic requests.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

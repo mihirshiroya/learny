@@ -21,6 +21,10 @@ assert round(posterior, 3) == 0.092
 
 Double prevalence while keeping conditional rates fixed and recompute precision.
 
+## Check your reasoning
+
+At 2% prevalence among 1000, expect 20 true alerts and 98 false alerts. The posterior rises to 20/118, roughly 16.95%, even though sensitivity and specificity stay fixed.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

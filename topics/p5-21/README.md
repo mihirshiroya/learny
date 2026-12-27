@@ -28,6 +28,10 @@ for logistic in [False, True]:
 
 Write both gradients and compare with finite differences on a tiny array.
 
+## Check your reasoning
+
+For half squared error the residual is wx−y. For binary cross-entropy with a sigmoid it is sigmoid(wx)−y. Multiply either by x and average. Doubling ordinary squared loss doubles its gradient.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

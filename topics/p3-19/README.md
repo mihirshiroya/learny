@@ -14,6 +14,10 @@ Stretch a rubber sheet along one axis to illustrate an eigenvector. Use a count 
 
 Explain both without formulas and then identify where the analogy stops working.
 
+## Check your reasoning
+
+An eigenvector gives a direction whose image stays parallel to it, possibly reversed or collapsed. Bayes needs a base rate and evidence likelihoods. Neither analogy alone supplies those numerical inputs.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

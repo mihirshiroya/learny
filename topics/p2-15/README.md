@@ -14,6 +14,10 @@ A stack gives DFS, a queue gives BFS and a priority queue supports cost-based se
 
 Verify all four find legal paths and compare optimal costs only where guaranteed.
 
+## Check your reasoning
+
+On equal weights BFS should agree with Dijkstra on path length. DFS may take a longer detour. Compare total cost and legality rather than exact vertex sequences when ties are possible.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

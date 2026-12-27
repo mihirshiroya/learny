@@ -14,6 +14,10 @@ Replace the final classifier of a pretrained ResNet with one output per disease 
 
 Measure whether the smallest class improves and report added compute.
 
+## Check your reasoning
+
+Preserve the exact evaluation set and compare per-class recall. A weighted average can increase even while the rarest class gets worse. Include a confusion matrix and elapsed training time.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

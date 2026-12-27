@@ -14,6 +14,10 @@ Two seeds may rotate a projection or change apparent gaps while preserving simil
 
 Measure neighbor overlap with the original vectors and compare multiple seeds before interpreting clusters.
 
+## Check your reasoning
+
+For each sample, divide the intersection of its original and projected k-neighbor sets by k. Report the mean and inspect low-overlap points. A compelling two-dimensional plot alone cannot validate separation.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

@@ -22,6 +22,10 @@ print(probs, -np.log(probs[2]))
 
 Subtract the largest logit before exponentiation and verify probabilities are unchanged for moderate inputs.
 
+## Check your reasoning
+
+Subtracting a shared constant multiplies numerator and denominator by the same factor. The probabilities stay unchanged. Applying softmax before a loss expecting logits would normalize twice.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

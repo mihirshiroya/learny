@@ -14,6 +14,10 @@ Final refund status can predict failed deliveries only because it arrives later.
 
 Timestamp every feature and describe one population missing from the sample.
 
+## Check your reasoning
+
+Write down the instant of prediction and discard features created later. Performance on surveyed users cannot support a claim about excluded nonusers without additional sampling evidence.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

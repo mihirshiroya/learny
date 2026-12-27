@@ -14,6 +14,10 @@ A contrastive model increases matching image-caption similarity relative to othe
 
 Evaluate retrieval on near-identical images with different counts or colors.
 
+## Check your reasoning
+
+Measure retrieval in both directions. Construct hard negatives that differ only in the requested property. Strong performance on generic captions may conceal failures on exact counts or spatial relations.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

@@ -14,6 +14,10 @@ A sudden doubling of daily orders might reflect a tracking migration. Compare di
 
 Write one hypothesis and find a second variable that could explain the same pattern.
 
+## Check your reasoning
+
+A stable unique-ID count with rising raw counts suggests duplicated events. A change in both could reflect genuine demand or wider capture. Check source coverage and timestamps next.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

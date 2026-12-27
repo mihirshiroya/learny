@@ -14,6 +14,10 @@ The sigmoid derivative is at most 0.25. Ten such factors alone shrink a signal b
 
 Plot activation variance and gradient norms by layer before training.
 
+## Check your reasoning
+
+The derivative product is at most 0.25 raised to ten, about 9.54×10⁻⁷, before weight factors. Look for systematic decay with depth rather than one small layer gradient.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

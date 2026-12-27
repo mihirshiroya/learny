@@ -23,6 +23,10 @@ fig.savefig("trips.png")
 
 Add units, sample sizes and a note explaining whether error bars show variability or uncertainty.
 
+## Check your reasoning
+
+A distribution describes observations. A confidence interval describes uncertainty about a statistic. Label each clearly and use a meaningful baseline and consistent units across panels.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

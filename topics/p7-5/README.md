@@ -27,6 +27,10 @@ print(weights @ v)
 
 Calculate a 3×3 causal mask and verify every allowed row sums to one after softmax.
 
+## Check your reasoning
+
+The permitted columns are [0], [0,1] and [0,1,2]. Mask before softmax so excluded tokens get zero mass. Dividing by √d keeps score variance roughly stable for independent unit-variance coordinates.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

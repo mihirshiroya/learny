@@ -24,6 +24,10 @@ for clf in [DecisionTreeClassifier(random_state=1), RandomForestClassifier(rando
 
 Compare a depth-limited tree and forest on the same folds. Inspect spread across seeds.
 
+## Check your reasoning
+
+Increasing the number of trees can reduce sampling variation until correlated errors dominate. It cannot repair a systematic information leak. Compare paired scores on the same held-out rows.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

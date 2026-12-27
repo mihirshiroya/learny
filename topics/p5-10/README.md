@@ -22,6 +22,10 @@ print(precision, recall, f1)
 
 Draw the confusion matrix and choose a threshold for a review team with limited capacity.
 
+## Check your reasoning
+
+There are 10 positive predictions and 12 actual positives. F1 is about 0.727. True negatives cannot be recovered from those three counts alone. Rank by score when daily capacity is fixed.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

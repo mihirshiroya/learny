@@ -21,6 +21,10 @@ assert [k for k, (name, _) in ledger.items() if name == "tea"] == [18]
 
 Test two identical expenses and delete exactly one by ID.
 
+## Check your reasoning
+
+The surviving record must retain its original ID. Filtering should be a derived view of the source data. Never use a visible row number as a durable key.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

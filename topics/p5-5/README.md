@@ -21,6 +21,10 @@ for model in [Ridge(), Lasso(alpha=.1), ElasticNet(alpha=.1)]:
 
 Compare coefficient paths and held-out error as regularization increases.
 
+## Check your reasoning
+
+As regularization grows, coefficients usually shrink overall. Ridge can keep both correlated features. Lasso can choose different representatives on different samples, so one nonzero coefficient is weak evidence of causal importance.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

@@ -22,6 +22,10 @@ print(sorted(counts.items()))
 
 Build a counter with dict.get and return sorted pairs without modifying the input.
 
+## Check your reasoning
+
+The sorted pairs are milk with 1 and tea with 2. Sorting the dictionary items creates a separate sequence. A set alone cannot recover how often each name appeared.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

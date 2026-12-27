@@ -14,6 +14,10 @@ AutoTokenizer returns token IDs and an attention mask. AutoModel returns hidden 
 
 Pin a model revision, inspect output shapes and confirm padding cannot affect your pooled embedding.
 
+## Check your reasoning
+
+Verify token IDs fit the vocabulary and that output axes match the selected head. When averaging hidden states, zero padded contributions and divide by the number of real tokens.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

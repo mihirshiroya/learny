@@ -28,6 +28,10 @@ print(search.best_params_, search.score(b, d))
 
 Compare a baseline and tuned pipeline with an untouched outer test set.
 
+## Check your reasoning
+
+Three settings times five folds require fifteen candidate fits plus one default refit. Reporting only the best cross-validation score ignores selection optimism. Use the reserved test for a final estimate.
+
 ## Further reading
 
 [Machine Learning Specialization (Andrew Ng)](https://www.coursera.org/specializations/machine-learning-introduction) · [An Introduction to Statistical Learning](https://www.statlearning.com/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course)

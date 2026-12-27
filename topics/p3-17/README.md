@@ -22,6 +22,10 @@ for n in [1, 10, 100]:
 
 Compare histograms of standardized means and explain why individual observations stay skewed.
 
+## Check your reasoning
+
+Exponential draws keep their skew. Means have standard deviations near 1, 0.316 and 0.1. Subtract the population mean and multiply by √n before comparing standardized shapes.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)

@@ -14,6 +14,10 @@ Parse timestamps into a consistent timezone before grouping. Quarantine invalid 
 
 Run twice from the same snapshot and compare sorted output and rejection counts.
 
+## Check your reasoning
+
+Make rejection reasons mutually interpretable and reconcile raw rows to retained and rejected rows. Freeze locale, time zone and ordering before comparing two executions.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

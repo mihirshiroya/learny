@@ -24,6 +24,10 @@ assert json.loads(json.dumps(record)) == record
 
 Simulate an interrupted save and confirm the original JSON still loads.
 
+## Check your reasoning
+
+A failed parse must leave the existing file unchanged. Write the new snapshot beside the destination and replace it after closing it. Test that errors clean up temporary files.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

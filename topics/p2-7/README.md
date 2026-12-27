@@ -26,6 +26,10 @@ assert list(inorder(tree)) == [1, 2, 3]
 
 Draw both shapes and list preorder, inorder and postorder outputs.
 
+## Check your reasoning
+
+For root 2 with children 1 and 3, preorder is 2,1,3 and postorder is 1,3,2. Both trees have inorder 1,2,3 despite different search costs.
+
 ## Further reading
 
 [NeetCode roadmap](https://neetcode.io/roadmap) · [VisuAlgo animations](https://visualgo.net/en) · [roadmap.sh DSA](https://roadmap.sh/datastructures-and-algorithms)

@@ -33,6 +33,10 @@ assert work() == 499500
 
 Use functools.wraps to preserve the name. Raise an error inside a managed block and check stream.closed.
 
+## Check your reasoning
+
+The finally block runs during exception unwinding. A file opened with a context manager should report closed after leaving the block. Returning from finally can accidentally suppress the original exception.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

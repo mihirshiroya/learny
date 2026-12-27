@@ -24,6 +24,10 @@ assert Expense(250, "tea") == Expense(250, "tea")
 
 Implement a frozen record and test equality. Decide whether a refund fits the same invariants.
 
+## Check your reasoning
+
+A frozen dataclass blocks ordinary reassignment but does not freeze nested mutable objects. Choose either signed amounts or a separate transaction type and enforce the same convention throughout the ledger.
+
 ## Further reading
 
 [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) · [Official Python tutorial](https://docs.python.org/3/tutorial/)

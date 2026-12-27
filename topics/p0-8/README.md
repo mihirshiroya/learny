@@ -14,6 +14,10 @@ Write “expected 12 rows, got 24 because join keys repeated” and link the fix
 
 Add a dated entry with a question you can answer next week without notes.
 
+## Check your reasoning
+
+Record a prediction, the observation that contradicted it and a test preventing recurrence. On review, try predicting the result again before reading the fix.
+
 ## Further reading
 
 [Pro Git book](https://git-scm.com/book) · [MIT Missing Semester](https://missing.csail.mit.edu/)

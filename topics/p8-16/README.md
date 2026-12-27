@@ -21,6 +21,10 @@ print("wins", changes.count(1), "regressions", changes.count(-1))
 
 Compare keyword, dense and fused retrieval and log latency and missed evidence for each.
 
+## Check your reasoning
+
+The absolute increase is 15 percentage points. Relative improvement is 20%. Report cases fixed and cases lost separately because a net gain can hide a serious regression.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

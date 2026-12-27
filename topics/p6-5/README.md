@@ -14,6 +14,10 @@ On a steep narrow valley, momentum can reduce zigzagging. Excessive learning rat
 
 Compare optimizers with matched update budgets and log the actual rate at each epoch.
 
+## Check your reasoning
+
+A comparable experiment fixes data order, initialization and number of updates as far as possible. Tune rates separately and document the schedule. A single shared rate may disadvantage one optimizer.
+
 ## Further reading
 
 [Neural Networks: Zero to Hero (Karpathy)](https://karpathy.ai/zero-to-hero.html) · [Practical Deep Learning (fast.ai)](https://course.fast.ai/) · [Dive into Deep Learning](https://d2l.ai/) · [PyTorch tutorials](https://pytorch.org/tutorials/)

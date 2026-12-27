@@ -14,6 +14,10 @@ For ABCD use ABC as input and BCD as labels. A uniform vocabulary of V tokens ha
 
 Overfit one short passage, then measure validation perplexity as the exponential of average token loss.
 
+## Check your reasoning
+
+For four equally likely symbols the uniform baseline is log(4) nats and perplexity 4. A tiny training loss with poor validation perplexity points to memorization or mismatched text distributions.
+
 ## Further reading
 
 [Hugging Face courses](https://huggingface.co/learn) · [Stanford CS224n](https://web.stanford.edu/class/cs224n/) · [Stanford CS231n](https://cs231n.stanford.edu/) · [OpenAI Spinning Up (RL theory)](https://spinningup.openai.com/)

@@ -28,6 +28,10 @@ db.close()
 
 Filter rank one in an outer query and compare with a maximum timestamp join when timestamps tie.
 
+## Check your reasoning
+
+A maximum timestamp join can return multiple tied rows. ROW_NUMBER with a unique secondary sort gives exactly one winner per user. State the tie policy in the specification.
+
 ## Further reading
 
 [Kaggle Learn](https://www.kaggle.com/learn) · [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) · [SQLBolt](https://sqlbolt.com/)

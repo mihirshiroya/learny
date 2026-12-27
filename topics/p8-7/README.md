@@ -14,6 +14,10 @@ Retrieve twenty inexpensive candidates, apply a cross-encoder and supply the bes
 
 Measure ranking gain against latency. Identify a failed query where expanding retrieval matters more.
 
+## Check your reasoning
+
+Separate candidate recall from final ordering. If the required passage never enters the top twenty, change chunking or first-stage retrieval. If it enters but falls below four, inspect reranking.
+
 ## Further reading
 
 [Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course) · [roadmap.sh AI Engineer](https://roadmap.sh/ai-engineer) · [Model Context Protocol docs](https://modelcontextprotocol.io/)

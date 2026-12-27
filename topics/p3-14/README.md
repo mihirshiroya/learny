@@ -14,6 +14,10 @@ Compare a hand-written product with numpy.testing.assert_allclose and check the 
 
 Test rectangular inputs, an identity matrix and incompatible dimensions.
 
+## Check your reasoning
+
+Reject inner-dimension mismatches even when broadcasting could produce some array. Use absolute tolerance near zero and relative tolerance for values with large magnitude.
+
 ## Further reading
 
 [Mathematics for Machine Learning (free book)](https://mml-book.github.io/) · [3Blue1Brown](https://www.3blue1brown.com/) · [Khan Academy](https://www.khanacademy.org/math)
