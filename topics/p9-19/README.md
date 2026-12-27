@@ -6,6 +6,17 @@ Phase 9 · Exit test
 
 A usability test starts with a realistic task and minimal guidance. Observe where a new user hesitates, which labels confuse them and whether they recognize success.
 
+### Observe a first-time visitor
+
+Give a volunteer one goal, such as finding the deadline for a return. Leave navigation choices to the participant.
+
+1. Open the public URL in a fresh browser profile on a small screen. Observe whether the first action is obvious and sample data is available.
+2. Record time to first useful answer, incorrect turns and requests for help. Ask the visitor to point to the supporting evidence.
+3. Fix the earliest point of confusion and repeat with another visitor. Test a failed request and recovery as well as the happy path.
+
+> [!WARNING]
+> Coaching someone through a hidden control measures the effectiveness of your explanation. Count assisted completions separately.
+
 ## Worked example
 
 Give a reviewer a sample document and ask them to find and verify a cited answer. Time the task without coaching.

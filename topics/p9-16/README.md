@@ -6,6 +6,17 @@ Phase 9 · Project: Capstone: end-to-end AI product (start planning in week 27)
 
 Build once and promote the same image digest across stages. Version runtime settings separately and keep the previous compatible release available.
 
+### Practice a reversible release
+
+A new model changes its input from whole dollars to cents. Deploying the server before the client could silently multiply errors.
+
+1. Introduce a versioned request schema that states units explicitly. Maintain compatibility with the earlier client during migration.
+2. Build an image in CI and exercise both contracts in staging. Check a $12.50 fixture against the equivalent 1,250 cents.
+3. Shift a small proportion of traffic and compare predictions for equivalent requests. Rehearse returning traffic to the old revision.
+
+> [!WARNING]
+> Rolling back a container cannot undo an incompatible data migration. Keep the old representation readable through the rollback window.
+
 ## Worked example
 
 A staging smoke test sends a known example and verifies schema and version before shifting a small fraction of traffic.

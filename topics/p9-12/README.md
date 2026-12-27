@@ -6,6 +6,17 @@ Phase 9 · Week 32: career
 
 A technical portfolio demonstrates ownership through reproducible decisions. Explain the baseline, constraint, intervention and measured trade-off.
 
+### Turn an experiment into a resume bullet
+
+A candidate writes that they improved a classifier. An interviewer needs to understand the starting point, intervention and evidence.
+
+1. Describe a baseline that found 60 of 100 urgent tickets at a fixed review capacity. State whether the evaluation was offline.
+2. Explain the change, such as adding character features for misspellings. The revised model finds 73 urgent tickets under the same constraint.
+3. Report a 13 percentage point recall gain and link the reproducible comparison. Prepare a misclassified example for the interview.
+
+> [!WARNING]
+> Offline recall cannot establish hours saved in production. Keep measured outcomes separate from projected impact.
+
 ## Worked example
 
 A result like “reduced p95 from 420 to 260 ms on 5000 fixed queries with unchanged recall” is verifiable when tied to a benchmark.

@@ -6,6 +6,17 @@ Phase 9 · Week 30: serving
 
 FastAPI maps validated request models to handlers. Load a trusted model once at startup, apply the same preprocessing as training and return a typed response.
 
+### Follow a prediction request
+
+A client posts a JSON object containing the age of an account in days. The service predicts whether a support ticket needs priority review.
+
+1. Declare the field as a nonnegative integer. FastAPI parses the body and returns a validation error for a negative age before calling the model.
+2. Convert the validated object into the same feature order used in training. Reuse the model loaded during application startup.
+3. Check the response schema for a finite score and model version. Test the endpoint with one valid body and one rejected body.
+
+> [!WARNING]
+> An async handler still blocks its event loop during heavy CPU work. Measure concurrent requests before selecting a worker strategy.
+
 ## Worked example
 
 An endpoint taking a finite numeric feature vector should reject wrong dimensions before prediction. Include model version with the result.
@@ -24,6 +35,9 @@ def predict(row: Input):
 
 assert predict(Input(hours=3)).get("score") == 6
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

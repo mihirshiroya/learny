@@ -6,6 +6,17 @@ Phase 9 · Week 30: serving
 
 Continuous integration checks proposed changes. Delivery promotes an immutable tested artifact through environments with explicit gates.
 
+### Promote one tested artifact
+
+An API release moves through checks, staging and production. The connection between those jobs is an immutable image digest.
+
+1. On a pull request, run unit tests and evaluate a small fixed fixture. Keep deployment credentials outside these jobs.
+2. After merge, build the image once and test its prediction endpoint in staging. Record the exact digest that passed.
+3. Promote that digest after the release checks. If errors exceed the agreed limit, restore the previous digest and verify recovery.
+
+> [!WARNING]
+> Rebuilding from the same branch can resolve different dependencies. Mutable tags also make incident reconstruction difficult.
+
 ## Worked example
 
 A workflow can run unit tests, build an image, test its health endpoint and require a metric threshold before promotion.

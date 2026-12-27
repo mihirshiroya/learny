@@ -6,6 +6,17 @@ Phase 9 · Week 30: serving
 
 DVC tracks data references and pipeline stages. MLflow records parameters, metrics and artifacts. A production prediction should resolve to a specific release.
 
+### Reconstruct a training run
+
+A classifier improved last week, but today's run with the same code cannot reproduce the score. The training table was refreshed overnight.
+
+1. Use DVC to identify the dataset snapshot through its versioned metadata. Ensure the underlying data is retained in authorized storage.
+2. Record the Git revision, data reference, split assignment and environment alongside hyperparameters in MLflow.
+3. Retrieve the original artifacts and compare row counts and label distributions before comparing model outputs.
+
+> [!WARNING]
+> A random seed chooses positions in an ordered collection. Changing row order can change the selected people even with an identical seed.
+
 ## Worked example
 
 Store the Git commit and DVC data revision as run tags. Connect the registered model version to the training run and evaluation report.

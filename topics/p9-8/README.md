@@ -6,6 +6,17 @@ Phase 9 · Week 31: operations
 
 An orchestrator schedules dependent tasks, retries transient failures and records lineage. Idempotent writes make retries safe.
 
+### Make a daily job repeatable
+
+A pipeline writes sales features for Monday. A storage timeout occurs after half of the rows have been written.
+
+1. Select inputs by the logical Monday partition. A retry on Tuesday should read those same records.
+2. Write to a staging location, verify unique keys and totals, then atomically publish the completed partition if the store supports it.
+3. Run the identical date again and compare counts and content. Trigger model training only after publication succeeds.
+
+> [!WARNING]
+> Blindly appending on retry duplicates rows. Using the current clock to select a partition can also leave the failed day incomplete.
+
 ## Worked example
 
 Write each daily partition to a staging location, validate counts and publish once. A retry should replace that partition without duplicating rows.
@@ -20,6 +31,9 @@ for _ in range(2):
 assert db.execute("SELECT sum(total) FROM daily").fetchone() == (7,)
 db.close()
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

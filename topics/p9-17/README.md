@@ -6,6 +6,17 @@ Phase 9 · Project: Capstone: end-to-end AI product (start planning in week 27)
 
 Unit tests validate deterministic contracts. Evaluation measures statistical behavior. Monitoring detects changes after release. Each layer catches different failures.
 
+### Separate three kinds of checks
+
+A delivery estimator may return valid JSON and still be hours late. Each layer of testing should detect a different failure.
+
+1. Unit tests verify that durations are nonnegative and conversion from seconds to minutes happens exactly once.
+2. Offline evaluation compares absolute error with the baseline on later dates. Check rural routes separately to uncover localized regressions.
+3. In production track request errors immediately and join predictions to actual delivery times when available. Assign a response owner for each alert.
+
+> [!WARNING]
+> Completed orders arrive in the labels first. Evaluating a recent window too early systematically omits slow deliveries.
+
 ## Worked example
 
 A preprocessing test can pass while minority recall drops. A release gate checks held-out subgroup performance and production monitoring checks input shifts.
@@ -17,6 +28,9 @@ def release_ok(recall, p95_ms, schema_ok):
 assert release_ok(.9, 250, True)
 assert not release_ok(.91, 301, True)
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 
