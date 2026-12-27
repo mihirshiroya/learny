@@ -6,6 +6,17 @@ Phase 5 · Exit test
 
 Leakage often enters through feature construction, repeated entities or target-derived aggregates. Trace each column to its source event and fit time.
 
+### Audit a suspiciously strong predictor
+
+A churn dataset contains days_since_last_payment computed on the day the analyst exported the data. The model is intended to run three months earlier.
+
+1. Pick one historical prediction cutoff. Recreate payment history using only events ingested by that instant.
+2. Compare the recreated value with the exported one. Any later payment included in the export changes the feature improperly.
+3. Rebuild all such features, retrain on the same split and quantify how much apparent performance depended on future information.
+
+> [!WARNING]
+> An accurate cross-validation implementation cannot detect a feature whose historical meaning was already lost during extraction.
+
 ## Worked example
 
 A lifetime spend total computed after cancellation includes future behavior. Recompute it strictly before each prediction timestamp.

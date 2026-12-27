@@ -6,6 +6,17 @@ Phase 5 · Week 18: evaluation and features
 
 ROC-AUC evaluates ranking across classes. Precision-recall area emphasizes retrieved positives. Log loss evaluates assigned probabilities. MAE uses absolute errors and MSE squares them. RMSE restores units. R² compares against a mean baseline.
 
+### Select a metric before comparing models
+
+A risk ranking, an estimated probability and a numeric prediction require different evaluations. Decide which downstream action the user takes.
+
+1. For ranking, compare positive-negative ordering with ROC-AUC and inspect precision at the operational review depth. On rare events inspect the precision-recall curve.
+2. For probability forecasts compare log loss. Assigning near certainty to the wrong outcome incurs a large penalty.
+3. For durations, MAE describes average absolute deviation and RMSE emphasizes large misses. Both can be reported in minutes.
+
+> [!WARNING]
+> A high ranking score does not imply a calibrated probability. A model can order every case correctly and systematically overstate individual risks.
+
 ## Worked example
 
 Errors 0 and 4 give MAE 2, MSE 8 and RMSE about 2.83. Negative test R² means the test-mean reference has lower squared error.
@@ -14,6 +25,10 @@ Errors 0 and 4 give MAE 2, MSE 8 and RMSE about 2.83. Negative test R² means th
 import numpy as np
 errors = np.array([0., 4.])
 print(abs(errors).mean(), (errors**2).mean(), np.sqrt((errors**2).mean()))
+~~~
+
+~~~output
+2.0 8.0 2.8284271247461903
 ~~~
 
 ## Try it

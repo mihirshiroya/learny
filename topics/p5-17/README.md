@@ -6,6 +6,17 @@ Phase 5 · Week 19: unsupervised and more
 
 PCA preserves high-variance linear directions. t-SNE and UMAP emphasize neighborhood structure. Distances between separated islands on a plot can be misleading.
 
+### Check what a projection preserves
+
+Imagine reducing fifty customer attributes to two coordinates for a scatterplot. A useful picture depends on whether global variation or local neighborhoods matter more.
+
+1. Fit PCA on scaled training variables. Inspect the explained variance ratio and the largest contributing variables in each component.
+2. Fit UMAP or t-SNE on the same observations. Compare the nearest neighbors of several selected points before and after projection.
+3. Repeat with several seeds and label groups only after fitting to avoid choosing the most flattering picture.
+
+> [!WARNING]
+> A visible gap can be introduced by projection parameters. Test the proposed segmentation in the original feature space.
+
 ## Worked example
 
 Two seeds may rotate a projection or change apparent gaps while preserving similar nearest neighbors.

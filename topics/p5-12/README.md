@@ -6,6 +6,17 @@ Phase 5 · Week 18: evaluation and features
 
 K-fold rotates validation partitions. Leave-one-out trains once per row and can be expensive. Forward validation always trains on earlier data than it evaluates.
 
+### Choose the unit of resampling
+
+Each validation split should simulate an actual prediction event. Random folds suit exchangeable examples. Future observations and repeated entities usually require extra constraints.
+
+1. With ten independent rows, five-fold validation trains on eight and validates on two at a time.
+2. Leave-one-out instead performs ten training runs with nine rows each. The fitted datasets overlap strongly.
+3. For sixteen chronological rows, the sample code grows the training prefix and leaves one row unused before each four-row evaluation block.
+
+> [!WARNING]
+> Do not average fold scores blindly when folds have very different sizes. Decide whether you want equal influence per row, per period or per group.
+
 ## Worked example
 
 For monthly demand, train January through March and validate April, then extend training through April and validate May.
@@ -15,6 +26,12 @@ from sklearn.model_selection import TimeSeriesSplit
 for train, valid in TimeSeriesSplit(n_splits=3, gap=1).split(range(16)):
     assert max(train) + 1 < min(valid)
     print(train, valid)
+~~~
+
+~~~output
+[0 1 2] [4 5 6 7]
+[0 1 2 3 4 5 6] [ 8  9 10 11]
+[ 0  1  2  3  4  5  6  7  8  9 10] [12 13 14 15]
 ~~~
 
 ## Try it

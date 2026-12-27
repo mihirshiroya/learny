@@ -6,6 +6,17 @@ Phase 5 · Exit test
 
 Expected cost combines error counts with their consequences. The best threshold depends on calibration, prevalence and intervention capacity.
 
+### Compute a break-even threshold
+
+Suppose offering help to someone who would stay costs three units and missing a future churn costs twenty. Assume a correct action has zero additional cost.
+
+1. For a calibrated risk p, the expected cost of contacting the customer is 3(1−p). Doing nothing has expected cost 20p.
+2. Contacting is cheaper when 3 is less than 23p. At p=0.2 the costs are 2.4 and 4, so contact wins.
+3. If outreach also has a cost for successful contacts, add that term and solve again. Re-evaluate decisions under the actual daily capacity.
+
+> [!WARNING]
+> This calculation assumes an intervention works as specified. Estimating whether contact changes a customer’s behavior requires evidence about the intervention itself.
+
 ## Worked example
 
 At 20 per missed churn and 3 per unnecessary offer, 5 misses and 12 false alerts cost 136. Compare thresholds on validation data.

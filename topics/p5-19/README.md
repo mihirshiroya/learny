@@ -6,6 +6,17 @@ Phase 5 · Week 19: unsupervised and more
 
 Collaborative filtering exploits user-item interactions. Content approaches compare item attributes and help with new items. Unobserved interactions may simply reflect lack of exposure.
 
+### Evaluate recommendations at the point of use
+
+A product list has limited space. Evaluation should ask whether relevant unseen items appeared within that space at the time the recommendation was made.
+
+1. Build history using interactions before a cutoff and remove items already consumed when repeat consumption is inappropriate.
+2. Suppose future relevant items are A,C,F. A top-five list of A,B,C,D,E contains two hits. Precision is 2/5 and recall is 2/3.
+3. Compare the same users with a popularity list built using only earlier interactions. Score new users separately.
+
+> [!WARNING]
+> Randomly splitting individual clicks can train on events later than the recommendation. It can also give a false impression of cold-start performance.
+
 ## Worked example
 
 Recommend unseen titles from similar readers and compare with a popularity baseline using later purchases.
