@@ -1,0 +1,33 @@
+---
+import "../styles/global.css";
+const { title, description = title + " • AI/ML Zero to Master" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} | Learny</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={base + "/"}>
+        Learny
+      </a>
+      <nav>
+        {["Roadmap", "Projects", "Resources", "Progress", "About"].map(
+          (name) => (
+            <a href={base + "/" + name.toLowerCase() + "/"}>{name}</a>
+          ),
+        )}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>Learny · AI/ML Zero to Master</footer>
+  </body>
+</html>
