@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import { phases } from "../data/course";
+---
+
+<Base title="Resources">
+  <article>
+    <h1>Resources</h1>
+    <select id="phase" aria-label="Phase">
+      <option value="">All phases</option>
+      {phases.map((p) => (
+        <option value={p.id}>
+          {p.id} · {p.title}
+        </option>
+      ))}
+    </select>
+    <select id="type" aria-label="Resource type">
+      <option value="">All types</option>
+      {Array.from(
+        new Set(phases.flatMap((p) => p.resources.map((r) => r.type))),
+      ).map((t) => (
+        <option>{t}</option>
+      ))}
+    </select>
+    {phases.map((p) => (
+      <section data-group={p.id}>
+        <h2>{p.title}</h2>
+        {p.resources.map((r) => (
+          <p data-type={r.type}>
+            <a href={r.url}>{r.title} ↗</a> · {r.type}
+          </p>
+        ))}
+      </section>
+    ))}
+    <p hidden id="none">
+      No matching resources.
+    </p>
+  </article>
+</Base>
+<script>
+  const phase = document.querySelector<HTMLSelectElement>("#phase")!,
+    type = document.querySelector<HTMLSelectElement>("#type")!;
+  document.addEventListener("change", () => {
+    document.querySelectorAll<HTMLElement>("[data-group]").forEach((group) => {
+      group
+        .querySelectorAll<HTMLElement>("[data-type]")
+        .forEach(
+          (item) =>
+            (item.hidden = !!type.value && item.dataset.type !== type.value),
+        );
+      group.hidden =
+        (!!phase.value && group.dataset.group !== phase.value) ||
+        !group.querySelector("p:not([hidden])");
+    });
+    document.querySelector<HTMLElement>("#none")!.hidden =
+      !!document.querySelector("section:not([hidden])");
+  });
+</script>

@@ -8,6 +8,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <!doctype html>
 <html lang="en">
   <head>
+    <link rel="icon" href={base + "/favicon.svg"} />
+    <meta
+      property="og:image"
+      content={new URL(base + "/social.png", Astro.site || Astro.url)}
+    />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "";
+      } catch {}
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{title} | Learny</title>
@@ -20,6 +31,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </script>
     <header>
       <a class="brand" href={base + "/"}>
+        <img
+          src={base + "/favicon.svg"}
+          width="32"
+          height="32"
+          alt=""
+          style="vertical-align:middle"
+        />
         Learny
       </a>
       <nav>
@@ -29,6 +47,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           ),
         )}
       </nav>
+      <button id="theme" aria-label="Toggle light and dark theme">
+        ◐
+      </button>
     </header>
     <main>
       <slot />

@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Checklist from "../components/Checklist.astro";
+import Bar from "../components/ProgressBar.astro";
+import { phases, path } from "../data/course";
+---
+
+<Base title="Projects">
+  <article>
+    <h1>Portfolio projects</h1>
+    {phases.map((p) => (
+      <>
+        <a href={path(p)}>
+          Phase {p.id} · {p.title}
+        </a>
+        <Bar list={[{ ...p, modules: p.modules.slice(-2, -1) }]} />
+        <Checklist module={p.modules.at(-2)} />
+      </>
+    ))}
+  </article>
+</Base>

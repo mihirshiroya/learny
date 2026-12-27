@@ -77,7 +77,6 @@ window.addEventListener("pageshow", () => {
   state = load();
   render();
 });
-render();
 const file = document.querySelector("input[type=file]"),
   dialog = document.querySelector("dialog");
 document.querySelector("#export")?.addEventListener("click", () => {
@@ -151,3 +150,11 @@ document.addEventListener("progresschange", ({ detail }) => {
   applyFilters();
 });
 render();
+document.querySelector("#theme").onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme =
+    getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("theme", root.dataset.theme);
+  } catch {}
+};

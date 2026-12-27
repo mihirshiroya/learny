@@ -260,3 +260,56 @@ a:hover {
     padding: 16px;
   }
 }
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+:root {
+  --ink: light-dark(#191936, #f3f1ff);
+  --bg: light-dark(#f7f8fd, #101024);
+  --card: light-dark(white, #1e1e38);
+  --line: light-dark(#dfdfef, #494867);
+  --accent: light-dark(#4338ca, #bcb6ff);
+  --soft: light-dark(#eeedff, #292748);
+  --green: light-dark(#11663d, #7fffb5);
+}
+header a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+#theme {
+  padding: 4px 12px;
+  font-size: 20px;
+  background: var(--card);
+  color: var(--ink);
+}
+footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+}
+[data-status="done"] small {
+  color: var(--green);
+}
+.node [data-status="done"] small {
+  color: #11663d;
+}
+.hero a:focus-visible {
+  outline-color: white;
+}
+@media (max-width: 700px) {
+  header nav {
+    order: 3;
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+    font-size: clamp(11px, 3.3vw, 16px);
+  }
+}

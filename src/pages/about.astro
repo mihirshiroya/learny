@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { base } from "../data/course";
+---
+
+<Base title="About Learny">
+  <article>
+    <h1>How to study</h1>
+    <p>
+      Plan for 15–20 hours each week over 32 weeks. Start with the first
+      resource in each phase. Use the others when stuck. Build the project,
+      publish a short write-up and pass the exit test before moving on.
+    </p>
+    <h2>Sources</h2>
+    <p>
+      Adapted from AI/ML Zero to Master, drawing on roadmap.sh, NeetCode and
+      Maxime Labonne’s LLM Course. Browse the{" "}
+      <a href={base + "/resources/"}>full reading list</a>.
+    </p>
+    <h2>Privacy</h2>
+    <p>
+      Your checks and theme stay in this browser. There are no accounts or
+      tracking cookies. Clearing site data erases your progress. Export a backup
+      on the Progress page to move devices.
+    </p>
+  </article>
+</Base>
