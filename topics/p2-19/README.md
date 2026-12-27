@@ -6,6 +6,17 @@ Phase 2 · Exit test
 
 State which variable grows and which operations dominate. Graph storage, frontier and visited set can all contribute to memory.
 
+### Account for work hidden inside helpers
+
+Complexity claims depend on representation. The same loop over neighbors can be cheap for adjacency lists and expensive for a matrix.
+
+1. For a graph with V vertices and E edges, a visited set bounds successful discoveries by V.
+2. Each adjacency list contributes its length once to a full BFS traversal. Undirected edges appear twice, which is still linear in E.
+3. An adjacency matrix scans V candidates per expanded vertex. A sparse graph can therefore pay quadratic time even when it has few edges.
+
+> [!WARNING]
+> Include costs for slicing paths or copying state. A queue of complete path lists can use much more memory than a parent map.
+
 ## Worked example
 
 BFS with adjacency lists visits V vertices and scans E edges in O(V+E). A dense adjacency matrix can require O(V²) scans.

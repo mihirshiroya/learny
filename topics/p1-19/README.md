@@ -6,6 +6,17 @@ Phase 1 · Project: Expense tracker CLI
 
 Group by calendar year and month together. Store cents as integers to avoid cumulative binary rounding.
 
+### Pick a grouping key that preserves meaning
+
+A monthly report first chooses which transactions belong together, then reduces each group to one number. Mapping a date to just its month discards the year and creates subtle errors after twelve months.
+
+1. Parse both dates and format them as four-digit year plus two-digit month. This also makes alphabetical order chronological.
+2. For each record, add its amount to the bucket for that key. Counter starts unseen keys at zero.
+3. Compare the grand total with the source total and inspect one bucket manually. A correct grand total can still hide incorrect month assignments.
+
+> [!WARNING]
+> Convert timestamps to the reporting timezone before taking the calendar month. Midnight UTC can fall on the previous local day.
+
 ## Worked example
 
 January 2025 and January 2026 require different keys. An ISO date prefix of seven characters distinguishes them after validation.
@@ -18,6 +29,10 @@ for day, cents in [("2025-01-10", 300), ("2026-01-10", 400)]:
     totals[date.fromisoformat(day).strftime("%Y-%m")] += cents
 assert sum(totals.values()) == 700
 print(totals)
+~~~
+
+~~~output
+Counter({'2026-01': 400, '2025-01': 300})
 ~~~
 
 ## Try it

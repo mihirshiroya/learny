@@ -6,6 +6,17 @@ Phase 2 · Exit test
 
 Practice transfer by labeling the invariant before writing code. Re-solving from memory tests whether a pattern generalizes.
 
+### Turn a missed problem into a new exercise
+
+Suppose you solved an exact-match binary search but failed to find the first duplicate. The missing idea is the invariant about the boundary on equality.
+
+1. Record a counterexample such as [1,4,4,4,8] and the expected answer 1.
+2. Write down why returning the first matching midpoint can return 2 instead.
+3. Solve a new variant asking for the first value strictly greater than 4. The correct answer becomes index 4.
+
+> [!WARNING]
+> Record the transfer rule you learned. Repeating the same input can reward memorizing the trace rather than understanding the boundary.
+
 ## Worked example
 
 Group forty problems by technique and reserve ten medium problems for unseen variants. Log failed assumptions alongside fixes.

@@ -6,6 +6,17 @@ Phase 1 · Project: Expense tracker CLI
 
 Validate before committing changes. Parse dates and integer cents first, then write a temporary file and replace the destination on success.
 
+### Save a complete snapshot
+
+A safe save separates transformation from publication. Validate the entire set of records, serialize the next version and then replace the previous version as a single operation on the same filesystem.
+
+1. Parse dates with a date library so February 30 fails before saving. Reject booleans where integer amounts are expected.
+2. Serialize validated records and reopen the temporary output to verify that all required fields survived.
+3. Use a same-directory temporary file and os.replace after successful close. Keep a backup policy for accidental logical errors.
+
+> [!WARNING]
+> Atomic replacement protects readers from partial files. It does not resolve two writers making conflicting changes simultaneously.
+
 ## Worked example
 
 Reject a missing amount and impossible date before opening the destination for writing. Preserve the last valid snapshot.
@@ -19,6 +30,9 @@ if type(record["cents"]) is not int or record["cents"] <= 0:
     raise ValueError("Expected positive integer cents")
 assert json.loads(json.dumps(record)) == record
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

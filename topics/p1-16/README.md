@@ -6,6 +6,17 @@ Phase 1 · Week 5: engineering
 
 Formatting standardizes layout. Linting finds patterns such as unused imports or undefined names that formatting alone cannot repair.
 
+### Keep linting and formatting predictable
+
+A team needs one set of rules applied consistently across editors and automated checks. Ruff reads project configuration and can report issues without changing files.
+
+1. Create a scratch file with an unused import and an expression with inconsistent spacing.
+2. Run `ruff check` against the file and read the diagnostic code. Then run the formatter in check mode.
+3. Fix each issue and inspect the diff. Run tests afterward to catch accidental changes in behavior.
+
+> [!WARNING]
+> An import can perform registration as a side effect. Review automatic removals in initialization files before accepting them.
+
 ## Worked example
 
 Run ruff check . followed by ruff format --check . to separate semantic warnings from style drift.

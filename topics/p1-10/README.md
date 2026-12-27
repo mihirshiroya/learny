@@ -6,6 +6,17 @@ Phase 1 · Week 4: deeper Python
 
 A decorator wraps a callable to add behavior. A context manager brackets a resource lifetime and can clean up even when the block raises.
 
+### Guarantee cleanup around a function
+
+A context manager separates preparation from cleanup. The contextmanager decorator turns a generator that yields once into an object that can surround a block. The timer can also wrap a function.
+
+1. Entering the context records the clock. Execution pauses at yield while the wrapped function runs.
+2. The function returns its computed sum. The manager resumes and runs the finally block before passing that result to the caller.
+3. If the function raises, cleanup still runs. The exception continues unless the manager deliberately suppresses it.
+
+> [!WARNING]
+> Timing includes overhead and varies by run. Compare repeated measurements of the same workload and keep setup costs consistent.
+
 ## Worked example
 
 A timing decorator can use try/finally to report duration. With open(...) as stream closes the file on every exit.
@@ -27,6 +38,10 @@ def work():
     return sum(range(1000))
 
 assert work() == 499500
+~~~
+
+~~~output
+<elapsed seconds>
 ~~~
 
 ## Try it

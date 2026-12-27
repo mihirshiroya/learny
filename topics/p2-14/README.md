@@ -6,6 +6,17 @@ Phase 2 · Project: Route-finding visualizer
 
 A grid becomes a graph when legal cells are vertices and allowed moves are edges. Define whether a weight is paid on entry or exit.
 
+### Translate a board into neighbors
+
+Graph algorithms only need legal neighbors and their costs. You can generate those neighbors on demand without storing a full adjacency matrix.
+
+1. For cell (1,1) try four coordinate offsets. Test row and column bounds before indexing.
+2. Discard walls, then yield each remaining coordinate with the cost of entering it.
+3. Set the starting distance to zero. A path with three moves pays three entry costs even though it visits four cells.
+
+> [!WARNING]
+> Python accepts negative indices. An unchecked step above row zero can accidentally connect the map to its last row.
+
 ## Worked example
 
 In a four-way map, a corner has at most two neighbors. A wall removes a vertex and every incident edge.

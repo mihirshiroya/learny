@@ -6,6 +6,17 @@ Phase 1 · Project: Expense tracker CLI
 
 Stable IDs survive sorting and filtering. Updating a displayed row by position risks editing a different record in storage.
 
+### Protect identity during edits
+
+A display position is only meaningful for the current sort and filter. Editing an expense by that position can mutate a different item when the view changes.
+
+1. Create two identical expenses with different identifiers. Change the second amount and filter to show only the larger one.
+2. The filtered list now has one item at position zero. Its persistent ID must remain 18.
+3. Delete ID 17 in the source ledger and rebuild the view. The edited item survives with its new amount.
+
+> [!WARNING]
+> Avoid generating a new ID from the current count. Deleting an earlier record can make the next generated number collide with a surviving record.
+
 ## Worked example
 
 After filtering to groceries, displayed row zero may have ID 17. Delete by ID 17, then recompute the view.
@@ -16,6 +27,9 @@ ledger[18] = ("tea", 300)
 del ledger[17]
 assert [k for k, (name, _) in ledger.items() if name == "tea"] == [18]
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

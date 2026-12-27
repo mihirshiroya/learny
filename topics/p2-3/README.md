@@ -6,6 +6,17 @@ Phase 2 · Week 6: linear structures
 
 Pointers move monotonically when an invariant rules out discarded choices. A sliding window updates an aggregate as elements enter and leave.
 
+### Maintain a window invariant
+
+A streaming dashboard needs the busiest consecutive pair of hours. Recomputing every sum rereads values shared by adjacent windows.
+
+1. For [2,1,5,1] the first window is [2,1]. Its sum and current best are both 3.
+2. Slide right. Remove 2 and add 5, giving 6. Save that as the best so far.
+3. Remove 1 and add 1. The sum stays at 6. Retaining the earliest index gives a deterministic tie rule.
+
+> [!WARNING]
+> For variable-width windows, shrinking after a sum threshold generally assumes nonnegative inputs. Negative values break that monotonic reasoning.
+
 ## Worked example
 
 For [2,1,5,1] and width two, update 3 to 6 by subtracting 2 and adding 5. The last sum is also 6.
@@ -20,6 +31,9 @@ def max_pair(xs):
 
 assert max_pair([-5, -2, -1]) == -3
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

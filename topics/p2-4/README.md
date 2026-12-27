@@ -6,6 +6,17 @@ Phase 2 · Week 6: linear structures
 
 A stack removes the newest item. A queue removes the oldest. Linked nodes allow constant-time insertion given a predecessor but require traversal for indexed access.
 
+### Build a queue for a help desk
+
+First-in-first-out is appropriate for requests of equal urgency. Last-in-first-out instead models undo, where you must reverse the newest change first.
+
+1. Append tickets A, B and C to a deque. The left end holds the oldest ticket.
+2. Remove A with popleft and append D. The remaining order is B, C, D.
+3. Implementing this with linked nodes requires updating a head reference and resetting the tail when the final node leaves.
+
+> [!WARNING]
+> Using a Python list for repeated removal at index zero shifts the remaining elements and can turn a linear traversal into quadratic work.
+
 ## Worked example
 
 Use list.pop for undo and deque.popleft for pending tasks. Removing index zero from a list shifts the remaining elements.
@@ -17,6 +28,9 @@ stack = list("AB")
 assert queue.popleft() == "A"
 assert stack.pop() == "B"
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

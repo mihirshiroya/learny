@@ -6,6 +6,17 @@ Phase 2 · Week 8: graphs and strategy
 
 Backtracking enumerates choices while maintaining a valid partial solution. Undo each choice before exploring its sibling.
 
+### Restore state after a failed choice
+
+Backtracking is depth-first exploration of a decision tree. A prefix represents decisions already made and a remainder represents the available choices.
+
+1. With AAB, start with A. Trying a second A violates the adjacency rule, so skip that branch.
+2. Choose B instead and complete ABA. Return to the previous state to try other possibilities.
+3. Start with B and only AA remains. This subtree cannot complete and yields no result.
+
+> [!WARNING]
+> Passing new strings restores parent state automatically. With one mutable list, remove the last appended element when returning.
+
 ## Worked example
 
 For permutations of AB, choose A then B, record AB, undo both, then start with B. Copy mutable paths when storing results.
@@ -20,6 +31,9 @@ def arrangements(rest, prefix=""):
 
 assert set(arrangements("AAB")) == {"ABA"}
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

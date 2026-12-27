@@ -6,6 +6,17 @@ Phase 1 · Exit test
 
 Translate a specification into examples before coding. Separate parsing, core computation and presentation so you can test each independently.
 
+### Translate a requirement into acceptance cases
+
+Imagine the requirement “warn when monthly spending exceeds the budget”. Decide which records count, how refunds affect spending and what happens exactly at the threshold.
+
+1. Write a table for totals of 999, 1000 and 1001 cents against a 1000-cent budget.
+2. Implement a pure function returning a boolean and test all three inputs before adding CLI text.
+3. Add date selection and input validation separately. Demonstrate how a rejected transaction affects the final report.
+
+> [!WARNING]
+> If the word exceeds changes to reaches, exactly one boundary expectation should change. This makes the requirement easy to audit.
+
 ## Worked example
 
 For a daily spending limit, specify whether spending exactly the limit counts as over before implementing the comparison.

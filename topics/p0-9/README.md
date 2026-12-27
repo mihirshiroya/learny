@@ -6,6 +6,17 @@ Phase 0 · Exit test
 
 A pull request compares a head branch with a base. Reviewing that difference catches unrelated generated files before merging.
 
+### Rehearse a review from both sides
+
+Cloning creates a local copy and a remote reference. A pull request compares committed versions on the host. Reviewers cannot see local drafts that were never pushed.
+
+1. Use a documentation-only branch and make one intentional edit.
+2. Check the staged diff, commit it and push the branch to your own remote.
+3. Check the comparison against the intended base. Ask what else would be included if the branch started from the wrong commit.
+
+> [!WARNING]
+> A clean working directory does not prove the branch reached the remote. Check the upstream and commit identifier.
+
 ## Worked example
 
 Clone your repository, create a docs branch, commit a correction, push that branch and open a comparison against main.

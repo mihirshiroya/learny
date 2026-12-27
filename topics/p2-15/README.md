@@ -6,6 +6,17 @@ Phase 2 · Project: Route-finding visualizer
 
 Separate neighbor generation from frontier selection. Store predecessor links whenever a route is discovered or improved.
 
+### Test one graph through four strategies
+
+An identical graph adapter makes differences in the search policy visible. Use a small board whose cheapest route has more steps than the most direct one.
+
+1. Make the top row cost 1,9,1 and the bottom row cost 1,1,1. Start at the upper left and end at the upper right.
+2. With entry costs the direct path costs 10. Going around the lower row costs 4.
+3. BFS favors two steps. Dijkstra and A* with a valid lower bound should choose four cheap steps. DFS depends on neighbor order.
+
+> [!WARNING]
+> Verify every reconstructed move before comparing scores. An illegal diagonal can create an apparently excellent result.
+
 ## Worked example
 
 A stack gives DFS, a queue gives BFS and a priority queue supports cost-based search. Reconstruct by walking backward from the goal.

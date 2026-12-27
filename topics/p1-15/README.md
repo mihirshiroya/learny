@@ -6,6 +6,17 @@ Phase 1 · Week 5: engineering
 
 A coroutine yields control at await. Concurrent waits can overlap, while CPU-heavy Python code can still block the event loop.
 
+### Concurrency without multiple Python threads
+
+The event loop runs one ready coroutine at a time. When that coroutine awaits an incomplete operation, another can advance. This improves throughput for waiting-heavy work but leaves the amount of CPU computation unchanged.
+
+1. Calling an async function creates a coroutine object. Its body starts when it is scheduled or awaited.
+2. Gather schedules the waits together. While all are sleeping the event loop can handle other ready tasks.
+3. Gather returns results in input order even if completion order differs. Use as_completed when you need the earliest result first.
+
+> [!WARNING]
+> In a notebook with an active event loop, use `await main()` directly. Starting a second event loop with asyncio.run can raise an error.
+
 ## Worked example
 
 Two independent one-second sleeps in asyncio.gather take about one second. Awaiting each sequentially takes about two.
@@ -18,6 +29,9 @@ async def main():
 
 asyncio.run(main())
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

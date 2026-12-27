@@ -6,6 +6,17 @@ Phase 0 · Project: Portfolio repository
 
 A learning log captures decisions and errors while context is fresh. Recording predictions makes progress easier to judge.
 
+### Use an error log as a debugging tool
+
+A weekly note can become a small experiment. Record what you thought a program would do and isolate a case where it behaved differently.
+
+1. Write the input and predicted row count before running a join.
+2. If the count doubles, list the key frequencies on each side and isolate a repeated key.
+3. Store the smallest failing input next to a test and link it in your log. Revisit the same example a week later.
+
+> [!WARNING]
+> Record the cause, not just the last command you ran. Otherwise the next similar error will look unrelated.
+
 ## Worked example
 
 Write “expected 12 rows, got 24 because join keys repeated” and link the fix and regression test.

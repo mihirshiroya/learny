@@ -6,6 +6,17 @@ Phase 1 · Week 5: engineering
 
 Unit tests isolate one behavior and assert an observable result. Parameterization makes boundary cases visible without duplicating setup.
 
+### Design a test that detects a real defect
+
+A test should distinguish a correct implementation from a plausible incorrect one. Work backward from a mistake such as ignoring refunds and choose the smallest input that exposes it.
+
+1. Arrange an expense of 750 cents and a refund of 150 cents. Use integer units so equality is exact.
+2. Call the operation once. Check the net amount against 600 rather than recomputing it with the same algorithm.
+3. Temporarily ignore negative entries in a practice copy. A useful test now fails with 750 instead of 600.
+
+> [!WARNING]
+> Examples using the built-in sum illustrate assertions. In a project import the actual ledger function so the tests exercise your own code.
+
 ## Worked example
 
 Use pytest.mark.parametrize for empty, singleton and mixed totals. Use pytest.raises for malformed dates.
@@ -21,6 +32,9 @@ def test_refund():
 test_empty()
 test_refund()
 ~~~
+
+> [!NOTE]
+> The assertions check the result directly. A successful run finishes silently. Change one expected value to see which assertion fails.
 
 ## Try it
 

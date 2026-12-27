@@ -6,6 +6,17 @@ Phase 1 · Project: Expense tracker CLI
 
 A useful suite covers input boundaries, transformations, persistence and user-visible errors. Test names should specify expected behavior.
 
+### Build a test matrix
+
+A feature list becomes a test plan when each row pairs one risk with a concrete expected result. Allocate cases across valid behavior, boundary behavior and recovery.
+
+1. For validation cover missing amount, malformed number, invalid date, zero and valid input.
+2. For mutations cover create, edit, deletion and a filter that must leave storage unchanged.
+3. For persistence cover an empty file policy, Unicode and recovery after invalid input. Finish with three reports spanning dates and refunds.
+
+> [!WARNING]
+> Many nearly identical passing cases can leave a major branch untested. Review whether each case catches a distinct failure.
+
 ## Worked example
 
 Plan five validation cases, four mutations, three file round trips and three report cases. Include exact CLI examples in the README.

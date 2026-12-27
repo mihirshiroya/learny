@@ -6,6 +6,17 @@ Phase 2 · Project: Route-finding visualizer
 
 Wall-clock time includes rendering and runtime noise. Expanded-node counts isolate some of the algorithmic work.
 
+### Make a fair benchmark
+
+A fast search can still return a more expensive path. The experiment must distinguish route quality, computational effort and wall time.
+
+1. Prepare several connected maps at fixed sizes and record the seed for each one.
+2. Run each strategy without animation. Count valid expansions and save the final cost before timing another trial.
+3. Compare medians on the same maps and report unreachable cases separately. Inspect a map where the rankings disagree.
+
+> [!WARNING]
+> One easy open grid can exaggerate the benefit of a heuristic. Include corridors and dead ends that point toward the goal.
+
 ## Worked example
 
 Run each method on the same seeded maps with drawing disabled. Report median duration, path cost and expansions.

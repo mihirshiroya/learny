@@ -6,6 +6,17 @@ Phase 0 · Tools
 
 A working directory resolves relative paths. A pipe passes standard output as input to the next command. Child processes inherit exported variables.
 
+### Follow a data file through the shell
+
+Suppose a script reads `data/orders.csv`. Starting it from a different directory changes where the operating system looks. Work out the location before opening the file.
+
+1. In a practice directory, run `mkdir data` and put a small CSV inside it.
+2. Set `export DATA_FOLDER=data` in Bash and run the Python example in that shell.
+3. Change directories and compare the path reported by Python. Use an absolute root for a job launched by a scheduler.
+
+> [!WARNING]
+> An environment variable is inherited by child processes. Changing it in one terminal generally leaves already-running editors unchanged.
+
 ## Worked example
 
 In Bash, printf 'cat\\ndog\\n' followed by a pipe into wc -l counts two lines. Redirect output to a file to inspect it later.
@@ -15,6 +26,11 @@ from pathlib import Path
 import os
 print(Path.cwd())
 print(os.getenv("DATA_FOLDER", "data"))
+~~~
+
+~~~output
+<working directory>
+data
 ~~~
 
 ## Try it
