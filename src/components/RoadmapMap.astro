@@ -1,28 +1,53 @@
 ---
-import { phases, path } from "../data/course";
+import { phases, path, steps } from "../data/course";
 import Bar from "./ProgressBar.astro";
 ---
 
-<div class="map">
-  {phases.map((p) => (
-    <div class="row">
-      <div class="branches">
-        {p.modules.slice(0, -2).map((m, i) => (
-          <a href={path(p) + "#" + m.steps[0].id}>{m.title}</a>
-        ))}
-      </div>
-      <a class="node" href={path(p)}>
+<div class="workspace">
+  <div class="rail" aria-label="Choose a phase">
+    {phases.map((p) => (
+      <button data-select={p.id} aria-pressed={p.id === "0"}>
+        <span>{"0" + p.id}</span>
+        {p.title}
+        <i>›</i>
+      </button>
+    ))}
+  </div>
+  <div>
+    {phases.map((p) => (
+      <section class="focus" data-panel={p.id} hidden={p.id !== "0"}>
         <b>
-          PHASE 0{p.id}　·　WEEK{p.id === "0" ? "" : "S"} {p.weeks}
+          PHASE 0{p.id}　 /　 WEEK{p.id === "0" ? "" : "S"} {p.weeks}　 /　{" "}
+          {steps(p).length} STEPS
         </b>
-        <h3>{p.title}</h3>
+        <h2>{p.title}</h2>
+        <p>{p.goal}</p>
         <Bar list={[p]} />
-      </a>
-      <div class="branches">
-        {p.modules.slice(-2).map((m) => (
-          <a href={path(p) + "#" + m.steps[0].id}>{m.title}</a>
+        {p.modules.map((m, i) => (
+          <a class="milestone" href={path(p) + "#" + m.steps[0].id}>
+            <span>
+              {i === p.modules.length - 1
+                ? "⚑"
+                : i === p.modules.length - 2
+                  ? "◇"
+                  : i + 1}
+            </span>
+            <div>
+              {m.title}
+              <small>
+                {m.steps
+                  .slice(0, 2)
+                  .map((s) => s.text)
+                  .join(" · ")}
+              </small>
+            </div>
+            →
+          </a>
         ))}
-      </div>
-    </div>
-  ))}
+        <a class="cta" href={path(p)}>
+          Open phase →
+        </a>
+      </section>
+    ))}
+  </div>
 </div>

@@ -142,6 +142,15 @@ document.addEventListener("progresschange", ({ detail }) => {
   const link = document.querySelector("[data-continue]");
   if (link) {
     const id = course.find((id) => !detail[id]);
+    document.querySelector("[data-count]").textContent =
+      Object.keys(detail).length + " / " + course.length + " steps";
+    choosePhase(selected ?? id?.slice(1, 2) ?? "9");
+    selectors.forEach(
+      (btn) =>
+        (btn.dataset.status = document.querySelector(
+          '[data-panel="' + btn.dataset.select + '"] [data-status]',
+        ).dataset.status),
+    );
     link.href =
       link.dataset.continue +
       (id ? "/phase/" + id.split("-")[0].slice(1) + "/#" + id : "/progress/");
@@ -149,7 +158,6 @@ document.addEventListener("progresschange", ({ detail }) => {
   }
   applyFilters();
 });
-render();
 document.querySelector("#theme").onclick = () => {
   const root = document.documentElement;
   root.dataset.theme =
@@ -158,3 +166,23 @@ document.querySelector("#theme").onclick = () => {
     localStorage.setItem("theme", root.dataset.theme);
   } catch {}
 };
+const selectors = document.querySelectorAll("[data-select]");
+let selected;
+function choosePhase(id) {
+  selectors.forEach((btn) =>
+    btn.setAttribute("aria-pressed", String(btn.dataset.select === id)),
+  );
+  document
+    .querySelectorAll("[data-panel]")
+    .forEach((panel) => (panel.hidden = panel.dataset.panel !== id));
+}
+selectors.forEach(
+  (btn) =>
+    (btn.onclick = () => {
+      selected = btn.dataset.select;
+      choosePhase(selected);
+      if (matchMedia("(max-width: 760px)").matches)
+        document.querySelector("[data-panel]:not([hidden])").scrollIntoView();
+    }),
+);
+render();
