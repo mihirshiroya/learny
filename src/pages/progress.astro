@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Bar from "../components/ProgressBar.astro";
+import { phases, path, steps } from "../data/course";
+---
+
+<Base title="Your progress">
+  <article>
+    <h1>Your progress</h1>
+    <Bar list={phases} />
+    <p>
+      Saved in this browser. Export a backup after each phase. Import replaces
+      current progress.
+    </p>
+    <button id="export">Export JSON</button>{" "}
+    <button id="import">Import JSON</button>
+    <input type="file" hidden accept=".json" />
+    <button id="reset">Reset progress</button>
+    <dialog>
+      <p>Clear all completed steps on this device?</p>
+      <form method="dialog">
+        <button>Cancel</button> <button value="clear">Yes, reset</button>
+      </form>
+    </dialog>
+    {phases.map((p) => (
+      <section>
+        <a href={path(p)}>
+          {p.id} · {p.title}
+        </a>
+        <Bar list={[p]} />
+        <details>
+          <summary>Completion dates</summary>
+          {steps(p).map((s) => (
+            <p>
+              {s.text} · <time data-date={s.id}></time>
+            </p>
+          ))}
+        </details>
+      </section>
+    ))}
+  </article>
+</Base>

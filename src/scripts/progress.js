@@ -40,6 +40,10 @@ function save() {
   render();
 }
 function render() {
+  document.querySelectorAll("[data-date]").forEach((el) => {
+    const date = state.done[el.dataset.date];
+    el.textContent = date ? new Date(date).toLocaleDateString() : "Pending";
+  });
   const done = state.done;
   document
     .querySelectorAll("[data-step]")
@@ -74,3 +78,37 @@ window.addEventListener("pageshow", () => {
   render();
 });
 render();
+const file = document.querySelector("input[type=file]"),
+  dialog = document.querySelector("dialog");
+document.querySelector("#export")?.addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.download = "aiml-progress.json";
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(state)], { type: "application/json" }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document
+  .querySelector("#import")
+  ?.addEventListener("click", () => file.click());
+file?.addEventListener("change", async () => {
+  if (!file.files.length) return;
+  try {
+    state = parse(await file.files[0].text());
+    save();
+  } catch {
+    alert.textContent = "Invalid progress file. Your progress is unchanged.";
+  }
+  file.value = "";
+});
+document
+  .querySelector("#reset")
+  ?.addEventListener("click", () => dialog.showModal());
+dialog?.addEventListener("close", () => {
+  if (dialog.returnValue === "clear") {
+    state = empty();
+    save();
+  }
+  dialog.returnValue = "";
+});
