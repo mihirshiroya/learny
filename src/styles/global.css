@@ -799,3 +799,121 @@ pre {
 .solution[open] p {
   font-size: 15px;
 }
+.reading {
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: -0.006em;
+}
+.reading h3 {
+  font-size: 1.24em;
+  letter-spacing: -0.025em;
+  margin: 1.6em 0 0.5em;
+}
+.reading p {
+  margin: 0.8em 0 1.1em;
+}
+.reading li {
+  margin: 0.45em 0;
+}
+.reading :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.reading :not(pre) > code {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--accent);
+  font-size: 0.89em;
+  padding: 2px 5px;
+}
+.reading blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+}
+.reading blockquote p {
+  margin: 0;
+}
+.reading blockquote[data-kind]:before {
+  content: attr(data-kind);
+  font: bold 12px monospace;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.reading blockquote:is([data-kind="WARNING"], [data-kind="CAUTION"]) {
+  background: light-dark(#fff3e6, #36251a);
+  border-color: #db8835;
+}
+.table-scroll,
+.formula {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 16px 0 24px;
+}
+.formula {
+  font-size: 1.25em;
+  padding: 18px;
+}
+.reading table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 0.92em;
+  min-width: 360px;
+  overflow-wrap: normal;
+}
+.reading th,
+.reading td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.reading th {
+  background: var(--bg);
+}
+.reading .code {
+  background: #0e1319;
+  color: #e1e5ed;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.code > span {
+  display: block;
+  font: bold 12px/44px monospace;
+  background: #19212b;
+  color: #c1d1dc;
+  text-transform: uppercase;
+  padding: 0 18px;
+}
+.code button {
+  position: absolute;
+  right: 10px;
+  top: 3px;
+  background: #2a3746;
+}
+.code pre {
+  padding: 18px;
+  margin: 0;
+  line-height: 1.75;
+}
+.hljs-built_in,
+.hljs-title {
+  color: #97cbff;
+}
+.hljs-string {
+  color: #a0e3bb;
+}
+.hljs-comment {
+  color: #a0afbe;
+  font-style: italic;
+}
+.hljs-keyword {
+  color: #deb4ff;
+}
+.hljs-number,
+.hljs-literal {
+  color: #ffcb93;
+}

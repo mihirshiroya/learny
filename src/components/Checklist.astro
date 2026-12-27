@@ -21,21 +21,15 @@ const { module: m } = Astro.props;
             {note.code && <em>Python</em>}
           </summary>
           <div class="reading">
-            <p>{note.concept}</p>
+            <div set:html={note.concept} />
             <b>WORKED EXAMPLE</b>
-            <p>{note.example}</p>
-            {note.code && (
-              <div class="code">
-                <button data-copy>Copy code</button>
-                <pre><code>{note.code}</code></pre>
-              </div>
-            )}
+            <div set:html={note.example} />
             <div class="exercise">
               <b>TRY IT</b>
-              <p>{note.task}</p>
+              <div set:html={note.task} />
               <details class="solution">
                 <summary>Check your reasoning</summary>
-                <p>{note.answer}</p>
+                <div set:html={note.answer} />
               </details>
             </div>
             <label for={s.id}>Toggle completion</label>

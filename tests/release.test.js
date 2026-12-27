@@ -59,17 +59,19 @@ test("All topic guides render with their examples and exercises", () => {
     count += html.split("<button data-copy").length - 1;
     for (const { id, text } of steps) {
       const guide = readFileSync("topics/" + id + "/README.md", "utf8");
-      const python = guide.match(/~~~python\n([\s\S]+?)\n~~~/)?.[1];
-      if (python) {
-        const escaped = python
-          .trim()
-          .replaceAll("&", "&amp;")
-          .replaceAll(String.fromCharCode(34), "&quot;")
-          .replaceAll(String.fromCharCode(39), "&#39;")
-          .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;");
-        assert.ok(html.includes("<code>" + escaped + "</code>"), id);
-      }
+      const snippets = [
+        ...html.matchAll(/<pre[^>]*><code>([\s\S]*?)<\/code><\/pre>/g),
+      ].map((match) =>
+        match[1]
+          .replace(/<[^>]+>/g, "")
+          .replaceAll("&lt;", "<")
+          .replaceAll("&gt;", ">")
+          .replaceAll("&quot;", '"')
+          .replace(/&#(?:39|x27);/g, "'")
+          .replaceAll("&amp;", "&"),
+      );
+      for (const [, code] of guide.matchAll(/~~~python\n([\s\S]*?)\n~~~/g))
+        assert.ok(snippets.includes(code.trim()), id);
       assert.ok(guide.startsWith("# " + text + "\n"), id);
     }
   }

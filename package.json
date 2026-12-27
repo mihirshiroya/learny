@@ -9,6 +9,11 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.3"
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "astro": "^7.5.3",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.4",
+    "markdown-it": "^15.2.2"
   }
 }
