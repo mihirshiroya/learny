@@ -19,3 +19,74 @@ footer {
   font-weight: 850;
   margin-right: auto;
 }
+:root {
+  --ink: #191936;
+  --bg: #f7f8fd;
+  --card: white;
+  --line: #dfdfef;
+  --accent: #4338ca;
+  --soft: #eeedff;
+  --green: #11663d;
+  color: var(--ink);
+  background: var(--bg);
+  accent-color: var(--accent);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+article {
+  max-width: 800px;
+  margin: auto;
+}
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 20px 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+}
+label,
+[data-ids] {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+}
+label {
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+}
+input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  scroll-margin: 150px;
+}
+label small {
+  margin-left: auto;
+  color: var(--green);
+}
+label:not(:has(:checked)) small {
+  display: none;
+}
+progress {
+  flex: 1;
+  width: 0;
+  height: 14px;
+}
+:focus-visible,
+input:target {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

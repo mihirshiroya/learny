@@ -1,0 +1,14 @@
+---
+const { module: m } = Astro.props;
+---
+
+<section>
+  <h2>{m.title}</h2>
+  {m.steps.map((s) => (
+    <label>
+      <input type="checkbox" id={s.id} data-step />
+      {s.text}
+      <small>✓ Done</small>
+    </label>
+  ))}
+</section>

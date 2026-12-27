@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import Checklist from "../../components/Checklist.astro";
+import Bar from "../../components/ProgressBar.astro";
+import { phases, path } from "../../data/course";
+export function getStaticPaths() {
+  return phases.map((p, i) => ({ params: { id: p.id }, props: { p, i } }));
+}
+const { p, i } = Astro.props;
+---
+
+<Base title={p.title} description={p.goal}>
+  <article>
+    <b>
+      PHASE 0{i} · WEEK{i ? "S" : ""} {p.weeks}
+    </b>
+    <h1>{p.title}</h1>
+    <p>{p.goal}</p>
+    <Bar list={[p]} />
+    {p.modules.map((m) => (
+      <Checklist module={m} />
+    ))}
+    <section>
+      <h2>Learn from</h2>
+      {p.resources.map((r) => (
+        <p>
+          <a href={r.url}>{r.title} ↗</a>
+        </p>
+      ))}
+    </section>
+    <nav>
+      {i > 0 && <a href={path(phases[i - 1])}>← Previous phase</a>}
+      {i < 9 && <a href={path(phases[i + 1])}>Next phase →</a>}
+    </nav>
+  </article>
+</Base>
